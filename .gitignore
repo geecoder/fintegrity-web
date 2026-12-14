@@ -29,3 +29,9 @@ npm-debug.log*
 .DS_Store
 *.local
 Fintegrity website redesign/
+
+# Screenshots and local tooling
+.shots/
+.claude/settings.json
+.claude/settings.local.json
+/WEBSITE-REBUILD-BRIEF.md

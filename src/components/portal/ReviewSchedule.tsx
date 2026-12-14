@@ -29,7 +29,7 @@ export default function ReviewSchedule({ rows }: { rows: ReviewRow[] }) {
                 <td className={s.strong}>{r.customer}</td>
                 <td>{r.risk}</td>
                 <td className={`${s.hideSm} ${s.mono}`}>{r.lastReview}</td>
-                <td className={s.mono}>{r.due}</td>
+                <td className={s.mono}>{r.due.replace(" ", "\u00a0")}</td>
                 <td><ReviewState state={r.state} /></td>
               </tr>
             ))}

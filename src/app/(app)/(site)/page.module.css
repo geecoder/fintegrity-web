@@ -5,6 +5,8 @@
 .heroGrid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 32px clamp(24px, 4vw, 56px); align-items: center; }
 .heroCopy { display: grid; gap: 26px; justify-items: start; }
 .h1 { max-width: 12ch; }
+/* On phones the headline grows to fill the measure, so it (not the lead) stays the LCP element. */
+@media (max-width: 600px) { .h1 { font-size: min(46px, calc((100vw - 48px) / 7.6)); } }
 .lead { max-width: 40ch; }
 .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-family: var(--fg-font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-text-2); }
 .heroArt { min-width: 0; }

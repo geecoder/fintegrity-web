@@ -7,7 +7,7 @@ import Confirm from '@/components/ui/Confirm'
 import LeadForm, { type LeadField } from '@/components/forms/LeadForm'
 import CheckConfirm from '@/components/campaign/CheckConfirm'
 import TrackedLink from '@/components/analytics/TrackedLink'
-import { API_DOCS_URL, SITE_URL } from '@/lib/config'
+import { API_DOCS_URL, SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
 const TITLE = 'Request Sandbox Access to the Decision API'
@@ -17,7 +17,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/sandbox` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/sandbox` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/sandbox` },
 }
 
 const FIELDS: LeadField[] = [

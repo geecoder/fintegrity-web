@@ -13,7 +13,7 @@ import ReadingPath from '@/components/hub/ReadingPath'
 import { AREAS, CHECKLIST } from '@/components/hub/baseline'
 import ChecklistForm from '@/components/campaign/ChecklistForm'
 import { BASELINE } from '@/lib/site'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
 // The days figure is computed on the server; refresh it hourly.
@@ -26,7 +26,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/baseline-standards` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/baseline-standards` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/baseline-standards` },
 }
 
 export default function BaselineStandardsPage() {

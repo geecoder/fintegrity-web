@@ -9,7 +9,7 @@ import LeadForm, { type LeadField } from '@/components/forms/LeadForm'
 import CheckConfirm from '@/components/campaign/CheckConfirm'
 import { PlatformStack, SeatsBoard, TradeLedger, NinetyDays } from '@/components/campaign/FoundingPartners'
 import { BASELINE, FOUNDING_PARTNERS } from '@/lib/site'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
 export const revalidate = 3600
@@ -26,7 +26,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/founding-partners` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/founding-partners` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/founding-partners` },
 }
 
 // NEEDS COMPLIANCE REVIEW: licence categories offered in the form.

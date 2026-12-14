@@ -7,7 +7,7 @@ import Confirm, { Fact } from '@/components/ui/Confirm'
 import Monogram from '@/components/trust/Monogram'
 import FactRows from '@/components/trust/FactRows'
 import { COMPANY, FOUNDERS } from '@/lib/site'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
 const TITLE = 'About Fintegrity: founders and company'
@@ -17,7 +17,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/about` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/about` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/about` },
 }
 
 const PRINCIPLES = [

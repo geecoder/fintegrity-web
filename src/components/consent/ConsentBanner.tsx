@@ -95,7 +95,7 @@ export default function ConsentBanner() {
     <>
       {/* ── Consent banner ── */}
       {panel === 'banner' && (
-        <div className={styles.banner} role="dialog" aria-label="Cookie consent" aria-modal="true">
+        <div className={`${styles.banner} fg-no-print`} role="dialog" aria-label="Cookie consent" aria-modal="true">
           <div className={`${styles.inner} ${styles.bannerInner}`}>
             <p className={styles.text}>
               We use cookies to understand how people use Fintegrity and to improve the site.
@@ -119,7 +119,7 @@ export default function ConsentBanner() {
 
       {/* ── Customize panel ── */}
       {panel === 'customize' && (
-        <div className={`${styles.banner} ${styles.customize}`} role="dialog" aria-label="Cookie preferences" aria-modal="true">
+        <div className={`${styles.banner} ${styles.customize} fg-no-print`} role="dialog" aria-label="Cookie preferences" aria-modal="true">
           <div className={styles.inner}>
             <div className={styles.head}>
               <span className={styles.title}>Cookie preferences</span>

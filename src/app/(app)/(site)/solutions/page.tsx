@@ -5,7 +5,7 @@ import Section from '@/components/ui/Section'
 import Em from '@/components/ui/Em'
 import CtaBand from '@/components/ui/CtaBand'
 import { SEGMENTS } from '@/lib/site'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from '@/components/solutions/Solutions.module.css'
 
 const TITLE = 'AML Solutions by Business Model'
@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/solutions` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/solutions` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/solutions` },
 }
 
 export default function SolutionsPage() {

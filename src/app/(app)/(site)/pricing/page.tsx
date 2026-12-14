@@ -6,7 +6,7 @@ import Em from '@/components/ui/Em'
 import ButtonLink from '@/components/ui/ButtonLink'
 import CtaBand from '@/components/ui/CtaBand'
 import Confirm from '@/components/ui/Confirm'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
 const TITLE = 'Pricing: quoted to your volume'
@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/pricing` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/pricing` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/pricing` },
 }
 
 const DRIVERS = [

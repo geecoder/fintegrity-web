@@ -4,7 +4,7 @@ import Em from '@/components/ui/Em'
 import Confirm from '@/components/ui/Confirm'
 import DemoForm from '@/components/demo/DemoForm'
 import { isIntent, type DemoIntent } from '@/components/demo/intents'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
 const TITLE = 'Book a Demo'
@@ -14,7 +14,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/demo` },
-  openGraph: { title: 'Book a Fintegrity demo', description: DESCRIPTION, url: `${SITE_URL}/demo` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: 'Book a Fintegrity demo', description: DESCRIPTION, url: `${SITE_URL}/demo` },
 }
 
 const HEADLINES: Record<DemoIntent, { pre: string; em: string; lede: string }> = {

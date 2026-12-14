@@ -4,7 +4,7 @@ import DaysLeft, { formatDate } from '@/components/ui/DaysLeft'
 import ChecklistForm from '@/components/campaign/ChecklistForm'
 import ChecklistPreview from '@/components/campaign/ChecklistPreview'
 import { BASELINE } from '@/lib/site'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
 export const revalidate = 3600
@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/baseline-ready` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/baseline-ready` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/baseline-ready` },
 }
 
 const BENEFITS = [

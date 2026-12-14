@@ -7,7 +7,7 @@ import CtaBand from '@/components/ui/CtaBand'
 import Confirm from '@/components/ui/Confirm'
 import FactRows from '@/components/trust/FactRows'
 import TrackedLink from '@/components/analytics/TrackedLink'
-import { CONTACT_EMAIL, SITE_URL } from '@/lib/config'
+import { CONTACT_EMAIL, SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
 const TITLE = 'Security at Fintegrity'
@@ -17,7 +17,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/security` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/security` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/security` },
 }
 
 // The privacy policy names this mailbox for data protection requests.

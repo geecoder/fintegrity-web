@@ -6,7 +6,7 @@ import Em from '@/components/ui/Em'
 import FactRows from '@/components/trust/FactRows'
 import TrackedLink from '@/components/analytics/TrackedLink'
 import { COMPANY } from '@/lib/site'
-import { CONTACT_EMAIL, LINKEDIN_URL, SITE_URL } from '@/lib/config'
+import { CONTACT_EMAIL, LINKEDIN_URL, SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
 const TITLE = 'Contact Fintegrity'
@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/contact` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/contact` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/contact` },
 }
 
 const ROUTES = [

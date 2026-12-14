@@ -10,7 +10,7 @@ import CountdownChip from '@/components/ui/CountdownChip'
 import PortalView from '@/components/solutions/PortalView'
 import { SEGMENT_COPY, getSegment } from '@/components/solutions/segments'
 import { SEGMENTS } from '@/lib/site'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from '@/components/solutions/Solutions.module.css'
 
 export const dynamicParams = false
@@ -31,7 +31,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: s.metaTitle,
     description: s.metaDescription,
     alternates: { canonical: url },
-    openGraph: { title: s.metaTitle, description: s.metaDescription, url },
+    openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: s.metaTitle, description: s.metaDescription, url },
   }
 }
 

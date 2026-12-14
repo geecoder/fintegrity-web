@@ -40,9 +40,10 @@ export default function ConsentBanner() {
       // Re-apply stored consent to GTM (in case page was refreshed)
       applyAndDispatch(stored)
       if (stored.analytics === 'granted') initMixpanel()
-      setAnalyticsOn(stored.analytics === 'granted')
-      setAdvertisingOn(stored.advertising === 'granted')
+      // Toggle state is re-read from storage in openSettings() when the panel opens.
     } else {
+      // Stored consent is only readable in the browser, after mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPanel('banner')
     }
   }, [])
@@ -56,7 +57,6 @@ export default function ConsentBanner() {
     }
     window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpenRequest)
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpenRequest)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   function accept(analytics: boolean, advertising: boolean, action: ConsentAction) {

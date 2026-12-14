@@ -4,7 +4,7 @@ import { Suspense } from 'react'
 import { Lora, Inter, JetBrains_Mono } from 'next/font/google'
 import ConsentBanner from '@/components/consent/ConsentBanner'
 import PageViewTracker from '@/components/analytics/PageViewTracker'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import './globals.css'
 
 // ── Fonts ──────────────────────────────────────────────────────────────────
@@ -59,8 +59,9 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Fintegrity',
     locale: 'en_NG',
+    images: [DEFAULT_OG_IMAGE],
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', images: [DEFAULT_OG_IMAGE.url] },
   robots: { index: true, follow: true },
   icons: {
     icon: [

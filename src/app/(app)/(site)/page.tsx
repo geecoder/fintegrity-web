@@ -23,7 +23,7 @@ import CodePair from '@/components/product/CodeSample'
 import DocsLink from '@/components/product/DocsLink'
 import { TX_REQUEST_CURL, TX_RESPONSE_HELD } from '@/components/product/api-samples'
 import { COMPANY, FOUNDERS, FOUNDING_PARTNERS, SEGMENTS } from '@/lib/site'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
 // The countdown and the "today" marker are computed on the server; refresh hourly.
@@ -37,7 +37,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: SITE_URL },
-  openGraph: { title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: SITE_URL },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: SITE_URL },
 }
 
 export default function HomePage() {

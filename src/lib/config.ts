@@ -11,3 +11,6 @@ export const DEVELOPER_DOCS_URL = API_DOCS_URL
 
 // The raw calendar link is only used on /thank-you after the demo form (one booking flow).
 export const BOOKING_URL = 'https://calendar.app.google/LFgyb9Bj2fe5VqJw8'
+
+/** Default share image (1200×630). Pages that set their own openGraph must include it. */
+export const DEFAULT_OG_IMAGE = { url: '/og/default', width: 1200, height: 630, alt: 'Fintegrity: prove every transaction was checked.' }

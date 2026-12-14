@@ -21,7 +21,7 @@ import AlertQueue from '@/components/portal/AlertQueue'
 import CaseView from '@/components/portal/CaseView'
 import EvidencePack from '@/components/portal/EvidencePack'
 import { ALERT_ROWS, CASE, EVIDENCE } from '@/components/portal/fixtures'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import p from '@/components/product/product.module.css'
 
 const PATH = '/products/transaction-monitoring'
@@ -32,7 +32,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}${PATH}` },
-  openGraph: { title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: `${SITE_URL}${PATH}` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: `${SITE_URL}${PATH}` },
 }
 
 const STEPS = [

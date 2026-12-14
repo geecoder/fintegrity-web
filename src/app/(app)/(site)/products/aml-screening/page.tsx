@@ -18,7 +18,7 @@ import ScreeningDemo from '@/components/screening/ScreeningDemo'
 import WatchlistHits from '@/components/portal/WatchlistHits'
 import CustomerRecord from '@/components/portal/CustomerRecord'
 import { HITS } from '@/components/portal/fixtures'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import p from '@/components/product/product.module.css'
 
 const PATH = '/products/aml-screening'
@@ -29,7 +29,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}${PATH}` },
-  openGraph: { title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: `${SITE_URL}${PATH}` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: `${SITE_URL}${PATH}` },
 }
 
 const STEPS = [

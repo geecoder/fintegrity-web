@@ -1,0 +1,25 @@
+# Fintegrity
+
+> Fintegrity is the real-time decision and evidence layer for CBN-regulated fintechs in Nigeria. It checks every transaction before money moves, returns one decision (CLEAR, FLAGGED, HELD_FOR_REVIEW or BLOCKED), and keeps a versioned record an examiner can follow. Fintegrity provides technology, not legal or compliance advice. Based in Lagos. RC 9642721.
+
+## Products
+- [Transaction monitoring](https://www.getfintegrity.com/products/transaction-monitoring): a decision before the money moves; fail-closed by default (held for review, never cleared).
+- [Decision API](https://www.getfintegrity.com/products/transaction-monitoring/decision-api): POST /oauth/token, then POST /v1/transactions. Docs: https://api.dev.getfintegrity.com/docs
+- [AML screening](https://www.getfintegrity.com/products/aml-screening): customers and counterparties against sanctions and PEP lists.
+- [Verification](https://www.getfintegrity.com/products/verification): identity and business verification for Nigerian fintechs.
+- [Customer lifecycle](https://www.getfintegrity.com/products/customer-lifecycle): one risk rating per customer, reviewed on time.
+
+## CBN Baseline Standards for Automated AML
+- [Hub: dates, capability areas and checklist](https://www.getfintegrity.com/baseline-standards)
+- [Baseline Ready series](https://www.getfintegrity.com/blog/series/baseline-ready)
+- [The Baseline Ready checklist](https://www.getfintegrity.com/baseline-ready)
+
+## Segments
+- [Solutions](https://www.getfintegrity.com/solutions): digital wallets, fintechs, payment service providers, remittance, banks, crypto businesses.
+
+## Company
+- [About](https://www.getfintegrity.com/about)
+- [Security](https://www.getfintegrity.com/security)
+- [Pricing](https://www.getfintegrity.com/pricing)
+- [Book a demo](https://www.getfintegrity.com/demo)
+- [Sandbox access](https://www.getfintegrity.com/sandbox)

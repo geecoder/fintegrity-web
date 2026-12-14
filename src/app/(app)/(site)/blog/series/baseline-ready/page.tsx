@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { getSeriesEpisodes } from '@/lib/blog-posts'
 import { BASELINE_READY, episodeLabel } from '@/lib/blog-series'
 import { BASELINE } from '@/lib/site'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import DaysLeft, { formatDate } from '@/components/ui/DaysLeft'
 import Em from '@/components/ui/Em'
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     'A ten-part series on the CBN Baseline Standards for automated AML: one question an examiner could ask, a plain answer and a self-test.',
   alternates: { canonical: PAGE_URL },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: 'Baseline Ready: 10 questions before the AML deadline',
     description: '10 weeks, 10 questions your AML system must answer before the deadline.',
     url: PAGE_URL,

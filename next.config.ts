@@ -11,6 +11,9 @@ const config: NextConfig = {
   outputFileTracingRoot: __dirname,
   outputFileTracingIncludes: {
     '/blog/**': ['./content/blog/**/*', './src/components/blog/og-fonts/*'],
+    '/**/opengraph-image': ['./src/components/blog/og-fonts/*'],
+    '/opengraph-image': ['./src/components/blog/og-fonts/*'],
+    '/og/**': ['./src/components/blog/og-fonts/*'],
   },
 
   async redirects() {

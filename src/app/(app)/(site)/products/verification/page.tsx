@@ -20,7 +20,7 @@ import IdentityCard from '@/components/illustrations/IdentityCard'
 import ProdVerification from '@/components/illustrations/ProdVerification'
 import VerificationHistory from '@/components/portal/VerificationHistory'
 import { VERIFICATIONS } from '@/components/portal/fixtures'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import p from '@/components/product/product.module.css'
 import s from './page.module.css'
 
@@ -32,7 +32,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}${PATH}` },
-  openGraph: { title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: `${SITE_URL}${PATH}` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: `${SITE_URL}${PATH}` },
 }
 
 export default function VerificationPage() {

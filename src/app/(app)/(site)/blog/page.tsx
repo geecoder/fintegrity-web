@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { DEFAULT_OG_IMAGE } from '@/lib/config'
 import Link from 'next/link'
 import { getAllPosts, getSeriesEpisodes } from '@/lib/blog-posts'
 import { BASELINE_READY } from '@/lib/blog-series'
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     'Regulatory breakdowns, technical guides and the Baseline Ready series from Fintegrity, written for compliance teams and fintech founders in Nigeria.',
   alternates: { canonical: 'https://www.getfintegrity.com/blog' },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: 'The Fintegrity blog',
     description: 'Regulatory breakdowns, technical guides and the Baseline Ready series, written for compliance teams in Nigeria.',
     url: 'https://www.getfintegrity.com/blog',

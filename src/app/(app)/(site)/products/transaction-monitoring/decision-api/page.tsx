@@ -15,7 +15,7 @@ import DocsLink from '@/components/product/DocsLink'
 import {
   DECISION_ACTIONS, ENDPOINTS, SANDBOX_HOST, TOKEN_REQUEST, TOKEN_RESPONSE, TX_REQUEST_CURL, TX_RESPONSE_HELD,
 } from '@/components/product/api-samples'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import p from '@/components/product/product.module.css'
 
 const PATH = '/products/transaction-monitoring/decision-api'
@@ -26,7 +26,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}${PATH}` },
-  openGraph: { title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: `${SITE_URL}${PATH}` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: `${SITE_URL}${PATH}` },
 }
 
 const SWITCH = `switch (result.system_action) {

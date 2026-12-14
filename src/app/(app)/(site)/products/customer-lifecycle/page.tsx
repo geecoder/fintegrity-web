@@ -19,7 +19,7 @@ import IsoSteps from '@/components/illustrations/IsoSteps'
 import CustomerRecord from '@/components/portal/CustomerRecord'
 import ReviewSchedule from '@/components/portal/ReviewSchedule'
 import { REVIEWS } from '@/components/portal/fixtures'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import p from '@/components/product/product.module.css'
 
 const PATH = '/products/customer-lifecycle'
@@ -30,7 +30,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}${PATH}` },
-  openGraph: { title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: `${SITE_URL}${PATH}` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: `${TITLE} | Fintegrity`, description: DESCRIPTION, url: `${SITE_URL}${PATH}` },
 }
 
 const STEPS = [

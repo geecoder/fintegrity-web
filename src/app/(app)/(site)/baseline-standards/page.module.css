@@ -1,0 +1,44 @@
+.hero { padding-top: clamp(48px, 7vw, 96px); }
+.heroGrid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: end; }
+.heroText { display: grid; gap: 24px; justify-items: start; }
+.heroFigure { border-top: 2px solid var(--fg-text); padding-top: 20px; }
+.figureLabel { margin-top: 14px; font-size: 16px; line-height: 1.5; color: var(--fg-text-2); max-width: 30ch; }
+.figureSub { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--fg-hair); font-size: 15px; color: var(--fg-text-2); }
+.figureSub strong { color: var(--fg-text); font-weight: 600; }
+@media (max-width: 860px) { .heroGrid { grid-template-columns: minmax(0, 1fr); } }
+
+.twoCol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.stack { display: grid; gap: 20px; align-content: start; }
+.headRow { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: end; margin-bottom: 40px; }
+.mapGrid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.formGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+@media (max-width: 860px) { .twoCol, .headRow, .mapGrid, .formGrid { grid-template-columns: minmax(0, 1fr); } }
+
+.note { margin-top: 20px; max-width: 70ch; }
+.whatWeDo { margin-top: clamp(56px, 7vw, 96px); }
+
+.qList { margin: 8px 0 0; padding-left: 1.6em; color: var(--fg-text); font-size: 16.5px; line-height: 1.5; }
+.qList li + li { margin-top: 8px; }
+.qList li::marker { color: var(--fg-accent); font-family: var(--fg-font-mono); font-size: 13px; }
+
+.formPanel { padding: clamp(24px, 3.5vw, 40px); display: grid; gap: 12px; border-radius: var(--fg-r-2); }
+.formPanel > form, .formPanel > div:last-child { margin-top: 8px; }
+
+.sources { display: grid; gap: 10px; max-width: 80ch; }
+
+/* ── Eight areas table ─────────────────────────────────────────────────── */
+.areas { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fg-text); }
+.area {
+  display: grid; grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--fg-gutter);
+  padding: 22px 0; border-bottom: 1px solid var(--fg-hair);
+}
+.areaN { font-family: var(--fg-font-sans); font-weight: 800; font-size: 28px; letter-spacing: -0.04em; color: var(--fg-accent); font-variant-numeric: tabular-nums; line-height: 1; }
+.areaName { font-size: 19px; font-weight: 600; color: var(--fg-text); line-height: 1.3; }
+.areaPlain { margin-top: 6px; font-size: 16px; line-height: 1.55; color: var(--fg-text-2); }
+.areaOwner { font-size: 15.5px; line-height: 1.55; color: var(--fg-text); }
+.areaOwnerCell :global(.fg-label) { display: block; margin-bottom: 6px; }
+@media (max-width: 760px) {
+  .area { grid-template-columns: 44px minmax(0, 1fr); row-gap: 12px; }
+  .areaOwnerCell { grid-column: 2; }
+}
+

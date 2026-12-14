@@ -24,7 +24,7 @@ const FIELDS: LeadField[] = [
   { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email', required: true },
   { name: 'company', label: 'Company', autoComplete: 'organization', required: true },
   {
-    name: 'role', label: 'Your role', type: 'select', required: true,
+    name: 'role', label: 'Role', type: 'select', required: true,
     options: ['Engineer', 'Engineering lead or CTO', 'Product', 'Compliance', 'Founder or executive', 'Other'],
   },
 ]

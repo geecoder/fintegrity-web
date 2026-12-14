@@ -28,7 +28,7 @@ export function PlatformStack() {
   return (
     <svg
       className={styles.stack}
-      viewBox="0 0 720 470"
+      viewBox="0 0 790 470"
       role="img"
       aria-label={`Four product layers, from bottom to top: verification, AML screening, transaction monitoring and customer lifecycle. Five seats sit on top; ${FOUNDING_PARTNERS.seatsOpen} are open.`}
     >

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
-import styles from './page.module.css'
+import styles from '@/components/legal/Legal.module.css'
 
 // The privacy policy names a dedicated DPO mailbox, distinct from the
 // general CONTACT_EMAIL used elsewhere on the site — keep it verbatim.

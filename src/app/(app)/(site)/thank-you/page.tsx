@@ -1,52 +1,50 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { BOOKING_URL } from '@/lib/config'
+import Em from '@/components/ui/Em'
+import Confirm from '@/components/ui/Confirm'
+import BookingLink from '@/components/analytics/BookingLink'
+import CheckConfirm from '@/components/campaign/CheckConfirm'
+import { CONTACT_EMAIL } from '@/lib/config'
 import styles from './page.module.css'
 
 export const metadata: Metadata = {
-  title: 'Thank you — demo request received',
+  title: 'Request received',
   robots: { index: false, follow: false },
 }
 
-const WHILE_YOU_WAIT = [
-  { href: '/products/transaction-monitoring/decision-api', label: 'See the compliance decision API' },
-  { href: '/products/transaction-monitoring', label: 'Explore transaction monitoring' },
-  { href: '/blog', label: 'Read the Fintegrity blog' },
+const NEXT = [
+  { href: '/baseline-standards', label: 'The CBN Baseline Standards: dates and the eight areas' },
+  { href: '/products/transaction-monitoring', label: 'How transaction monitoring decides before money moves' },
+  { href: '/security', label: 'Security at Fintegrity' },
 ]
 
 export default function ThankYouPage() {
   return (
-    <div className={styles.wrap}>
-      <div className={styles.inner}>
-        <div className={styles.icon} aria-hidden="true">✓</div>
-        <h1 className={styles.h1}>Demo request received</h1>
-        <p className={styles.body}>
-          Thanks for getting in touch. We&rsquo;ll review your request and follow up within one business day to
-          confirm a time that works.
+    <section className={`fg-surface-ledger ${styles.page}`}>
+      <div className={`fg-container fg-container-narrow ${styles.inner}`}>
+        <CheckConfirm />
+        <h1 className="fg-h1">Request received. <Em>Now pick a time.</Em></h1>
+        <p className="fg-body">
+          Choose a slot that suits you and the call is booked. If none of the times work, write to{' '}
+          <a className="fg-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will find one. We reply to every request within <Confirm>response time (D7)</Confirm>.
         </p>
-        <p className={styles.note}>
-          If you&rsquo;d rather pick a time right now, you can book directly using the calendar below.
-        </p>
-        <div className={styles.actions}>
-          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={styles.btnPrimary}>
-            Pick a time now <span aria-hidden="true">→</span>
-          </a>
-          <Link href="/" className={styles.btnGhost}>
-            Back to home
-          </Link>
+        <div className="fg-btn-row">
+          <BookingLink source="thank-you-page" className="fg-btn fg-btn-primary">
+            Pick a time <span aria-hidden="true">→</span>
+          </BookingLink>
+          <Link href="/" className="fg-btn fg-btn-secondary">Back to home</Link>
         </div>
+        <p className="fg-caption">The calendar opens in a new tab.</p>
 
-        <div className={styles.whileCard}>
-          <div className={styles.whileLabel}>While you wait</div>
-          <div className={styles.whileLinks}>
-            {WHILE_YOU_WAIT.map((link) => (
-              <Link key={link.href} href={link.href}>
-                {link.label} →
-              </Link>
+        <div className={styles.next}>
+          <p className="fg-label">While you wait</p>
+          <ul>
+            {NEXT.map((n) => (
+              <li key={n.href}><Link href={n.href} className="fg-arrow-link">{n.label} <span aria-hidden="true">→</span></Link></li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

@@ -1,126 +1,78 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
-import { CONTACT_EMAIL, BOOKING_URL } from '@/lib/config'
+import Section from '@/components/ui/Section'
+import Em from '@/components/ui/Em'
+import FactRows from '@/components/trust/FactRows'
 import TrackedLink from '@/components/analytics/TrackedLink'
+import { COMPANY } from '@/lib/site'
+import { CONTACT_EMAIL, LINKEDIN_URL, SITE_URL } from '@/lib/config'
 import styles from './page.module.css'
 
+const TITLE = 'Contact Fintegrity'
+const DESCRIPTION = 'Book a demo, ask for a quote or the security pack, request sandbox access, apply as a Founding Partner, or write to us. Each route reaches the right person.'
+
 export const metadata: Metadata = {
-  title: 'Contact',
-  description:
-    'Get in touch with Fintegrity Technologies Limited. We\'re a small team building in public with our design partners. Reach out about partnerships, press, or general enquiries.',
-  alternates: { canonical: 'https://www.getfintegrity.com/contact' },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/contact` },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/contact` },
 }
+
+const ROUTES = [
+  { need: 'See the platform', how: 'A 30-minute walkthrough on transactions like yours.', href: '/demo?intent=walkthrough', cta: 'Book a demo' },
+  { need: 'Get a price', how: 'A quote built on your volume and the products you need.', href: '/demo?intent=quote', cta: 'Request a quote' },
+  { need: 'Pass a security review', how: 'The security pack and a call with your reviewer.', href: '/demo?intent=security', cta: 'Request security pack' },
+  { need: 'Try the API', how: 'Sandbox credentials for your engineers.', href: '/sandbox', cta: 'Request sandbox access' },
+  { need: 'Join the first cohort', how: 'Five seats, ninety days, founders on call.', href: '/founding-partners', cta: 'Apply as a Founding Partner' },
+  { need: 'Check where you stand', how: 'The ten-question Baseline Ready checklist.', href: '/baseline-ready', cta: 'Get the checklist' },
+]
 
 export default function ContactPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: 'Contact', href: '/contact' }]} />
 
-      <header className={styles.hero}>
-        <div className="fg-container">
-          <div className={styles.eyebrow}>Contact</div>
-          <h1 className={styles.h1}>Get in touch</h1>
-          <p className={styles.lede}>
-            We&rsquo;re a small, focused team. The fastest way to reach us is email. For product questions and
-            demos, the booking link below goes directly to the founder.
-          </p>
+      <Section surface="ledger" className={styles.hero}>
+        <div className={styles.heroText}>
+          <p className="fg-label">Contact</p>
+          <h1 className="fg-h1">Tell us what you need. <Em>We route it from there.</Em></h1>
         </div>
-      </header>
+      </Section>
 
-      <section className={styles.section}>
-        <div className={`fg-container ${styles.grid}`}>
-          <div>
-            <div className={styles.method}>
-              <div className={styles.methodIcon} aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="4" width="20" height="16" rx="2" stroke="var(--fg-green-700)" strokeWidth="1.8" />
-                  <path d="M2 8l10 6 10-6" stroke="var(--fg-green-700)" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </div>
-              <div>
-                <h3 className={styles.methodTitle}>General enquiries</h3>
-                <p className={styles.methodBody}>
-                  For partnerships, press, and general questions:{' '}
-                  <TrackedLink href={`mailto:${CONTACT_EMAIL}`} event="Contact Link Clicked" eventProps={{ method: 'email', location: 'contact-general' }}>{CONTACT_EMAIL}</TrackedLink>
-                </p>
-              </div>
-            </div>
+      <Section surface="white" aria-label="Routes by need">
+        <ul className={styles.routes}>
+          {ROUTES.map((r) => (
+            <li key={r.need} className={styles.route}>
+              <h2 className={styles.need}>{r.need}</h2>
+              <p className={styles.how}>{r.how}</p>
+              <Link href={r.href} className="fg-arrow-link">{r.cta} <span aria-hidden="true">→</span></Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-            <div className={styles.method}>
-              <div className={styles.methodIcon} aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <rect x="3" y="4" width="18" height="16" rx="2" stroke="var(--fg-green-700)" strokeWidth="1.8" />
-                  <path d="M3 9h18M9 9v11" stroke="var(--fg-green-700)" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </div>
-              <div>
-                <h3 className={styles.methodTitle}>Product demos</h3>
-                <p className={styles.methodBody}>
-                  Want to see the platform? <Link href="/demo">Book a demo</Link> or use the calendar link:{' '}
-                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                    schedule directly →
-                  </a>
-                </p>
-              </div>
-            </div>
-
-            <div className={styles.method}>
-              <div className={styles.methodIcon} aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="9" stroke="var(--fg-green-700)" strokeWidth="1.8" />
-                  <path
-                    d="M8.5 9c.5-1.5 2-2.5 3.5-2.5 2 0 3.5 1.5 3.5 3 0 2-2 3-3.5 3v1.5"
-                    stroke="var(--fg-green-700)"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="12" cy="18" r=".5" fill="var(--fg-green-700)" stroke="var(--fg-green-700)" strokeWidth=".5" />
-                </svg>
-              </div>
-              <div>
-                <h3 className={styles.methodTitle}>Press and media</h3>
-                <p className={styles.methodBody}>
-                  Press enquiries: <TrackedLink href={`mailto:${CONTACT_EMAIL}`} event="Contact Link Clicked" eventProps={{ method: 'email', location: 'contact-press' }}>{CONTACT_EMAIL}</TrackedLink>. Please include your
-                  publication and deadline.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div className={styles.detailsCard}>
-              <div className={styles.eyebrow} style={{ marginBottom: 0 }}>Company details</div>
-              <dl className={styles.detailsList}>
-                {[
-                  ['Legal name', 'Fintegrity Technologies Limited'],
-                  ['Registered in', 'Nigeria (CAC)'],
-                  ['Headquarters', 'Lagos, Nigeria'],
-                  ['Founded', '2026'],
-                  ['Stage', 'Early-stage, active development'],
-                  ['Contact email', CONTACT_EMAIL],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <dt className={styles.detailLabel}>{label}</dt>
-                    <dd className={`${styles.detailValue} fg-num`}>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            <div className={styles.partnerCard}>
-              <p>
-                Want to work with us? We&rsquo;re always open to conversations with compliance engineers, fintech
-                founders building in the AML space, and qualified compliance professionals interested in the design
-                partner programme.
-              </p>
-              <Link href="/demo" className={styles.btnPrimary}>
-                Book a conversation <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
+      <Section surface="ledger" label="Everything else">
+        <div className={styles.twoCol}>
+          <FactRows
+            label="Email routes"
+            rows={[
+              { k: 'General, partnerships and press', v: <TrackedLink className="fg-link" href={`mailto:${CONTACT_EMAIL}`} event="Contact Link Clicked" eventProps={{ method: 'email', location: 'contact-general' }}>{CONTACT_EMAIL}</TrackedLink> },
+              { k: 'Personal data requests', v: <TrackedLink className="fg-link" href="mailto:privacy@getfintegrity.com" event="Contact Link Clicked" eventProps={{ method: 'email', location: 'contact-privacy' }}>privacy@getfintegrity.com</TrackedLink> },
+              { k: 'Security issues', v: <Link className="fg-link" href="/security#disclosure">How to report a vulnerability</Link> },
+              { k: 'LinkedIn', v: <TrackedLink className="fg-link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" event="Outbound Link Clicked" eventProps={{ location: 'contact-linkedin' }}>Fintegrity on LinkedIn</TrackedLink> },
+            ]}
+          />
+          <FactRows
+            label="Company details"
+            rows={[
+              { k: 'Legal name', v: COMPANY.legalName },
+              { k: 'RC number', v: <span className="fg-num">{COMPANY.rcNumber}</span> },
+              { k: 'Headquarters', v: `${COMPANY.city}, ${COMPANY.country}` },
+            ]}
+          />
         </div>
-      </section>
+      </Section>
     </>
   )
 }

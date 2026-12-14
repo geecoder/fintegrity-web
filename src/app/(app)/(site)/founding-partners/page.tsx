@@ -47,7 +47,7 @@ const FIELDS: LeadField[] = [
   { name: 'lastName', label: 'Last name', autoComplete: 'family-name', required: true, half: true },
   { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email', required: true },
   { name: 'company', label: 'Institution', autoComplete: 'organization', required: true },
-  { name: 'role', label: 'Your role', autoComplete: 'organization-title', required: true },
+  { name: 'role', label: 'Role', autoComplete: 'organization-title', required: true },
   { name: 'licence', label: 'Licence type', type: 'select', options: LICENCES, required: true },
   { name: 'stage', label: 'How monitoring runs today', type: 'select', options: ['Manual review', 'Overnight or batch', 'Real time', 'Not in place yet'] },
   { name: 'notes', label: 'The one thing you most want fixed', type: 'textarea' },

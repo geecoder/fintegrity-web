@@ -42,3 +42,10 @@
   .areaOwnerCell { grid-column: 2; }
 }
 
+
+/* The white form panel sits inside a navy section: restore light-surface input borders and error colour. */
+.formPanel :global(.fg-form) :global(.fg-input),
+.formPanel :global(.fg-form) :global(.fg-select),
+.formPanel :global(.fg-form) :global(.fg-textarea) { border-color: var(--fg-rule); }
+.formPanel :global(.fg-form) :global(.fg-input):focus { border-color: var(--fg-emerald); }
+.formPanel :global(.fg-form) :global(.fg-field-error) { color: var(--fg-blocked-fg); }

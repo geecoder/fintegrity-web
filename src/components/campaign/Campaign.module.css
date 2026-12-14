@@ -21,7 +21,7 @@
 .successTitle { margin-top: 4px; }
 
 /* ── Checklist preview (from the checklist ad) ─────────────────────────── */
-.preview { background: var(--fg-navy); color: var(--fg-paper-ink); padding: clamp(24px, 3vw, 40px); }
+.preview { margin: 0; background: var(--fg-navy); color: var(--fg-paper-ink); padding: clamp(24px, 3vw, 40px); }
 .previewTitle { font-family: var(--fg-font-serif); font-weight: 600; font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -0.02em; line-height: 1.15; }
 .previewTitle em { font-style: italic; font-weight: 500; color: var(--fg-emerald-navy); }
 .previewList { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--fg-rule-navy); }

@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import { getStoredConsent, openCookieSettings, type ConsentPreferences } from '@/lib/consent'
-import styles from './page.module.css'
+import styles from '@/components/legal/Legal.module.css'
 
 /**
  * Client-side panel for the /cookie-settings page. Reads the same stored
@@ -10,20 +10,27 @@ import styles from './page.module.css'
  * dispatches the event ConsentBanner listens for to reopen its own
  * "customize" panel — no second, parallel consent UI.
  */
+const SERVER = '__server__'
+
+function subscribe(onChange: () => void) {
+  window.addEventListener('fintegrity:consent', onChange)
+  window.addEventListener('storage', onChange)
+  return () => {
+    window.removeEventListener('fintegrity:consent', onChange)
+    window.removeEventListener('storage', onChange)
+  }
+}
+
+function readSnapshot(): string {
+  return JSON.stringify(getStoredConsent())
+}
+
 export default function CookieSettingsPanel() {
-  const [stored, setStored] = useState<ConsentPreferences | null>(null)
-  const [hydrated, setHydrated] = useState(false)
-
-  useEffect(() => {
-    setStored(getStoredConsent())
-    setHydrated(true)
-
-    function onConsentChange(e: Event) {
-      setStored((e as CustomEvent<ConsentPreferences>).detail)
-    }
-    window.addEventListener('fintegrity:consent', onConsentChange)
-    return () => window.removeEventListener('fintegrity:consent', onConsentChange)
-  }, [])
+  // Read the stored choice as an external store: the server snapshot is
+  // "unknown" so hydration matches, then the browser value takes over.
+  const snapshot = useSyncExternalStore(subscribe, readSnapshot, () => SERVER)
+  const hydrated = snapshot !== SERVER
+  const stored = hydrated ? (JSON.parse(snapshot) as ConsentPreferences | null) : null
 
   const analyticsGranted = stored?.analytics === 'granted'
   const advertisingGranted = stored?.advertising === 'granted'

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import Em from '@/components/ui/Em'
-import Confirm from '@/components/ui/Confirm'
 import DemoForm from '@/components/demo/DemoForm'
 import { isIntent, type DemoIntent } from '@/components/demo/intents'
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
+import { FOUNDERS } from '@/lib/site'
 import styles from './page.module.css'
+
+const CEO = FOUNDERS[0]
 
 const TITLE = 'Book a Demo'
 const DESCRIPTION = 'See Fintegrity decide, enforce and prove on transaction shapes like yours. A 30-minute call with the team that builds it.'
@@ -53,11 +55,11 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
             </div>
             <div>
               <dt>Who you speak to</dt>
-              <dd>A founder or a senior engineer, not a sales rep. <Confirm>who runs demo calls (D7)</Confirm></dd>
+              <dd>{CEO.name}, our co-founder and CEO, not a sales rep.</dd>
             </div>
             <div>
               <dt>What happens after you send this</dt>
-              <dd>You pick a time on the next page. We reply within <Confirm>response time (D7)</Confirm>.</dd>
+              <dd>You pick a time on the next page. We reply within 2 business days.</dd>
             </div>
           </dl>
         </div>

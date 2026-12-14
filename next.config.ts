@@ -3,6 +3,9 @@ import type { NextConfig } from 'next'
 const config: NextConfig = {
   trailingSlash: false,
 
+  // Inline CSS into the HTML so first paint is not blocked on stylesheet requests (mobile LCP).
+  experimental: { inlineCss: true },
+
   // Blog routes read MDX and OG fonts from disk at request time; make sure
   // Vercel's file trace ships them.
   outputFileTracingRoot: __dirname,

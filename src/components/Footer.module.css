@@ -16,10 +16,8 @@
   max-width: calc(var(--fg-container) + 2 * var(--fg-pad-x)); margin-inline: auto;
   height: clamp(64px, 13vw, 168px); overflow: hidden;
 }
-.giant span {
-  font-family: var(--fg-font-sans); font-weight: 800; letter-spacing: -0.055em; line-height: 0.78;
-  font-size: clamp(88px, 18.5vw, 236px); color: rgba(238, 243, 236, 0.09); white-space: nowrap; transform: translateY(18%);
-}
+.giant svg { display: block; width: 100%; height: 100%; }
+.giantText { font-family: var(--fg-font-sans); font-weight: 800; letter-spacing: -0.055em; font-size: 248px; fill: rgba(238, 243, 236, 0.09); }
 @media (max-width: 960px) {
   .top { grid-template-columns: minmax(0, 1fr); }
   .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }

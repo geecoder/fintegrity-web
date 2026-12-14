@@ -44,6 +44,7 @@
 
   /* ---- Type families (set by next/font in the root layout) ------------- */
   --fg-font-serif: var(--font-lora), Georgia, 'Times New Roman', serif;
+  --fg-font-serif-italic: var(--font-lora-italic), var(--font-lora), Georgia, serif;
   --fg-font-sans:  var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fg-font-mono:  var(--font-mono), ui-monospace, 'SF Mono', Menlo, monospace;
 

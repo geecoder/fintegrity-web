@@ -65,7 +65,7 @@
 }
 .score { display: flex; align-items: baseline; gap: 8px; margin: 0 !important; }
 .scoreFigure { font-weight: 800; font-size: 64px; line-height: 0.9; letter-spacing: -0.04em; color: var(--fg-navy); }
-.scoreOf { font-family: var(--fg-font-serif); font-style: italic; font-size: 20px; color: var(--fg-slate); }
+.scoreOf { font-family: var(--fg-font-serif-italic); font-style: italic; font-size: 20px; color: var(--fg-slate); }
 .bands { list-style: none; padding: 0 !important; margin: 0 !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .band, .bandOn {
   display: grid; gap: 4px; padding-top: 8px; border-top: 3px solid var(--fg-rule); margin: 0 !important;

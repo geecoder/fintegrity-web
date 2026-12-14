@@ -11,13 +11,9 @@ import './globals.css'
 // Self-hosted through next/font, only the weights the brand sheet uses.
 // Lora: headlines (600) and the one italic emerald phrase (italic 400/500).
 // Inter: text (400/500), labels (600), figures (800). JetBrains Mono: labels, code.
-const lora = Lora({
-  subsets: ['latin'],
-  variable: '--font-lora',
-  display: 'swap',
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-})
+const lora = Lora({ subsets: ['latin'], variable: '--font-lora', display: 'swap', weight: ['600'], style: ['normal'] })
+// Italic is a separate instance so its file is preloaded too: hero lead lines are italic.
+const loraItalic = Lora({ subsets: ['latin'], variable: '--font-lora-italic', display: 'swap', weight: ['400', '500'], style: ['italic'], preload: true })
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', weight: ['400', '500', '600', '800'] })
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', weight: ['500'] })
 
@@ -84,7 +80,7 @@ export const metadata: Metadata = {
 // page, the printable checklist) can sit outside it.
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${lora.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${lora.variable} ${loraItalic.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULTS_SCRIPT }} />
         {GTM_ID && (

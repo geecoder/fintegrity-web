@@ -1,6 +1,6 @@
 .fig { margin: 0; display: grid; gap: 40px; }
 .line { display: grid; gap: 18px; }
-.gap { display: flex; align-items: center; gap: 18px; padding-inline: 24px; font-family: var(--fg-font-serif); font-style: italic; font-size: 22px; color: var(--fg-text-2); }
+.gap { display: flex; align-items: center; gap: 18px; padding-inline: 24px; font-family: var(--fg-font-serif-italic); font-style: italic; font-size: 22px; color: var(--fg-text-2); }
 .gap i { flex: 1; height: 1px; background: var(--fg-hair); position: relative; }
 .gap i:first-child::before, .gap i:last-child::after { content: ''; position: absolute; top: -8px; width: 1px; height: 17px; background: var(--fg-hair); }
 .gap i:first-child::before { left: 0; }
@@ -17,6 +17,6 @@
 .right { text-align: right; }
 .rows { margin: 0; border-top: 1px solid var(--fg-hair); }
 .rows div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--fg-hair); align-items: baseline; }
-.rows dt { font-family: var(--fg-font-serif); font-style: italic; font-size: 24px; color: var(--fg-em-color); }
+.rows dt { font-family: var(--fg-font-serif-italic); font-style: italic; font-size: 24px; color: var(--fg-em-color); }
 .rows dd { margin: 0; font-size: var(--fg-body-lg); color: var(--fg-text); }
 @media (max-width: 520px) { .rows div { grid-template-columns: 80px minmax(0, 1fr); } .gap { font-size: 18px; padding-inline: 12px; } }

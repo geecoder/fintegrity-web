@@ -11,14 +11,14 @@
 .crumbs a { color: var(--fg-text-2); }
 .crumbs a:hover { color: var(--fg-text); text-decoration: underline; text-underline-offset: 3px; }
 .seriesName {
-  font-family: var(--fg-font-serif); font-style: italic; font-weight: 500; font-size: clamp(20px, 2vw, 26px);
+  font-family: var(--fg-font-serif-italic); font-style: italic; font-weight: 500; font-size: clamp(20px, 2vw, 26px);
   padding-bottom: 12px; border-bottom: 2px solid var(--fg-hair); color: var(--fg-text);
 }
 
 .countdown { display: grid; gap: 0; }
 .days { display: flex; align-items: flex-end; gap: 12px; }
 .daysFigure { font-weight: 800; font-size: clamp(96px, 14vw, 184px); line-height: 0.76; letter-spacing: -0.065em; color: var(--fg-text); }
-.daysUnit { font-family: var(--fg-font-serif); font-style: italic; font-size: clamp(24px, 3vw, 36px); color: var(--fg-em-color); }
+.daysUnit { font-family: var(--fg-font-serif-italic); font-style: italic; font-size: clamp(24px, 3vw, 36px); color: var(--fg-em-color); }
 .bar { height: 6px; background: var(--fg-emerald); margin-top: 18px; }
 .daysTo { margin-top: 14px; font-size: 17px; font-weight: 600; color: var(--fg-text-2); }
 .banks { margin-top: 6px; font-size: 15px; color: var(--fg-text-3); }

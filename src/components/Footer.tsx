@@ -82,7 +82,9 @@ export default function Footer() {
       </div>
 
       <div className={styles.giant} aria-hidden="true">
-        <span>Fintegrity</span>
+        <svg viewBox="0 0 1000 190" preserveAspectRatio="xMinYMax meet" role="presentation" focusable="false">
+          <text x="-6" y="214" className={styles.giantText}>Fintegrity</text>
+        </svg>
       </div>
     </footer>
   )

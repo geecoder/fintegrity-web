@@ -19,7 +19,7 @@
 .askUs { font-style: italic; font-weight: 400; color: var(--fg-text-2); }
 .panel { position: sticky; top: calc(var(--fg-nav-h) + 24px); align-self: start; display: grid; gap: 12px; justify-items: start; padding: 24px 0 24px 28px; border-left: 1px solid var(--fg-hair); margin-top: 16px; }
 .panel:focus-visible { outline: 2px solid var(--fg-accent); outline-offset: 4px; }
-.asks { font-family: var(--fg-font-serif); font-style: italic; font-size: 21px; line-height: 1.4; color: var(--fg-text); margin-bottom: 12px; }
+.asks { font-family: var(--fg-font-serif-italic); font-style: italic; font-size: 21px; line-height: 1.4; color: var(--fg-text); margin-bottom: 12px; }
 .how { font-size: var(--fg-body); line-height: 1.6; color: var(--fg-text-2); }
 @media (max-width: 960px) {
   .cols { display: none; }

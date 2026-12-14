@@ -1,159 +1,185 @@
 /* ==========================================================================
-   Fintegrity — design tokens
-   Source of truth for the 2026 website rebuild.
-   Ported verbatim from the approved design handoff's DESIGN-TOKENS.css.
-   Do not add stray hex values elsewhere — if a value isn't here, it
-   shouldn't be in the build.
+   Fintegrity — design tokens (2027 rebuild)
+   Reconciled to the campaign brand sheet: handoff/graphics-src/TypeSystem.dc.html.
+   Every colour, size and duration in the codebase should trace back to here.
+   Legacy names from the 2026 build are kept at the bottom as aliases so that
+   older components keep rendering in the new palette.
    ========================================================================== */
 
 :root {
   /* ---- Brand core ------------------------------------------------------ */
-  --fg-navy:            #0A1F44;  /* primary brand ink, dark sections, primary button */
-  --fg-navy-900:        #061530;  /* deepest — code panels only */
-  --fg-navy-700:        #16305C;  /* body copy on light, nav link rest state */
-  --fg-green:           #0E9F6E;  /* brand green — accents, active states, ticks */
-  --fg-green-700:       #0B7F58;  /* eyebrows, links, button hover */
-  --fg-green-300:       #3DDCA0;  /* accents on navy */
-  --fg-green-200:       #7FE3C8;  /* swirl / chart only */
-  --fg-green-100:       #C6EEDC;  /* code strings on navy, selection */
-  --fg-green-050:       #EAF7F1;  /* CLEAR pill background */
+  --fg-navy:            #0A1F44;  /* regulator navy: dark surface, primary ink */
+  --fg-navy-900:        #061530;  /* code panels on navy */
+  --fg-navy-800:        #0F2A55;  /* raised plates on navy */
+  --fg-emerald:         #0E9F6E;  /* accent on light (large text, rules, fills) */
+  --fg-emerald-ink:     #0A7A55;  /* emerald text on light, AA at body sizes */
+  --fg-emerald-deep:    #0A6E4D;  /* hover on emerald ink */
+  --fg-emerald-navy:    #45D9A4;  /* accent on navy */
+  --fg-emerald-wash:    #E2F2EA;  /* selection, quiet highlight */
 
-  /* ---- Neutrals -------------------------------------------------------- */
-  --fg-bone:            #F7F3EC;  /* page background (default) */
-  --fg-paper:           #FFFDFA;  /* alternating section background, cards on bone */
-  --fg-paper-dim:       #FAFAF7;  /* card background on paper, table headers */
-  --fg-white:           #FFFFFF;  /* menu panels, inputs, secondary buttons */
-  --fg-ink-500:         #2F3F54;  /* lede / intro copy */
-  --fg-ink-400:         #536478;  /* secondary body copy */
-  --fg-ink-300:         #808EA3;  /* meta, captions, mono labels */
-  --fg-ink-200:         #AFB8C6;  /* body copy on navy, arrows at rest */
+  /* ---- Surfaces -------------------------------------------------------- */
+  --fg-ledger:          #EEF3EC;  /* ledger paper: default light surface */
+  --fg-white:           #FFFFFF;  /* alternate light surface, cards */
+  --fg-ledger-deep:     #E3EAE1;  /* inset on ledger (table head, input) */
 
-  /* ---- Decision-state semantics (never re-map these) ------------------- */
-  --fg-clear-bg:        #EAF7F1;  --fg-clear-fg:  #0B7F58;  /* CLEAR   */
-  --fg-flagged-bg:      #F5EEDB;  --fg-flagged-fg:#7E5F18;  /* FLAGGED */
-  --fg-held-bg:         #FBEEE7;  --fg-held-fg:   #9A3A22;  /* HELD_FOR_REVIEW */
-  --fg-blocked-bg:      #F4E1E1;  --fg-blocked-fg:#9B2C2C;  /* BLOCKED */
-  --fg-ochre:           #B48A2E;  /* "coming soon" / caution rules */
-  --fg-crimson:         #9B2C2C;
-  --fg-crimson-on-navy: #E88B8B;  /* red text on navy */
+  /* ---- Ink ------------------------------------------------------------- */
+  --fg-ink:             #0A1F44;  /* primary text on light */
+  --fg-slate:           #4A5B7A;  /* secondary text on light */
+  --fg-slate-soft:      #5E6E8A;  /* captions on light (AA on ledger) */
+  --fg-mist:            #A9B8D3;  /* secondary text on navy */
+  --fg-paper-ink:       #EEF3EC;  /* primary text on navy */
 
-  /* ---- Swirl palette (hero gradients only, never UI) -------------------- */
-  --fg-swirl-1: #0E9F6E;
-  --fg-swirl-2: #3DDCA0;
-  --fg-swirl-3: #7FE3C8;
-  --fg-swirl-4: #2FA5B8;
-  --fg-swirl-5: #4C7CE0;
-  --fg-swirl-6: #F0A93C;
-  --fg-swirl-7: #E2603A;
+  /* ---- Hairlines ------------------------------------------------------- */
+  --fg-rule:            rgba(10, 31, 68, 0.18);
+  --fg-rule-soft:       rgba(10, 31, 68, 0.10);
+  --fg-rule-navy:       rgba(238, 243, 236, 0.20);
+  --fg-rule-navy-soft:  rgba(238, 243, 236, 0.10);
 
-  /* ---- Hairlines, borders, shadows ------------------------------------- */
-  --fg-line:            rgba(10, 31, 68, 0.10);  /* default card border */
-  --fg-line-strong:     rgba(10, 31, 68, 0.14);  /* section dividers, rules */
-  --fg-line-soft:       rgba(10, 31, 68, 0.08);  /* inner row dividers */
-  --fg-line-grid:       rgba(10, 31, 68, 0.045); /* 24px background grid */
-  --fg-line-on-navy:    rgba(247, 243, 236, 0.14);
-  --fg-line-on-navy-2:  rgba(247, 243, 236, 0.18);
-  --fg-tint-on-navy:    rgba(247, 243, 236, 0.05); /* card fill on navy */
+  /* ---- Decision states (never re-map) ---------------------------------- */
+  --fg-clear-bg:        #E2F2EA;  --fg-clear-fg:   #0A6E4D;  --fg-clear-dot:   #0E9F6E;
+  --fg-flagged-bg:      #F5EEDB;  --fg-flagged-fg: #7E5F18;  --fg-flagged-dot: #B48A2E;
+  --fg-held-bg:         #FBEEE7;  --fg-held-fg:    #9A3A22;  --fg-held-dot:    #D9632F;
+  --fg-blocked-bg:      #F4E1E1;  --fg-blocked-fg: #9B2C2C;  --fg-blocked-dot: #B83A3A;
+  --fg-warning:         #B8431A;  /* "fail open" ink, used sparingly */
 
-  --fg-shadow-card:     0 2px 8px rgba(10, 31, 68, 0.06);
-  --fg-shadow-raise:    0 12px 32px rgba(10, 31, 68, 0.10), 0 2px 8px rgba(10, 31, 68, 0.05);
-  --fg-shadow-menu:     0 18px 44px rgba(10, 31, 68, 0.14), 0 2px 8px rgba(10, 31, 68, 0.06);
-  --fg-focus-ring:      0 0 0 3px rgba(14, 159, 110, 0.14);
+  /* ---- Type families (set by next/font in the root layout) ------------- */
+  --fg-font-serif: var(--font-lora), Georgia, 'Times New Roman', serif;
+  --fg-font-sans:  var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fg-font-mono:  var(--font-mono), ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* ---- Radii (deliberately tight — borders over shadows) --------------- */
-  --fg-r-0: 0;
-  --fg-r-1: 2px;   /* pills, chips, state badges */
-  --fg-r-2: 3px;   /* small mono chips */
-  --fg-r-3: 4px;   /* buttons, inputs */
-  --fg-r-4: 6px;   /* inner cards */
-  --fg-r-5: 8px;   /* outer cards, code panels, menu panels */
+  /* ---- Type scale ------------------------------------------------------ */
+  --fg-display:   clamp(40px, 6.2vw, 80px);   /* home hero */
+  --fg-h1:        clamp(36px, 4.8vw, 60px);   /* page hero */
+  --fg-h2:        clamp(30px, 3.6vw, 46px);   /* section */
+  --fg-h3:        clamp(22px, 2.2vw, 28px);   /* sub-section */
+  --fg-h4:        20px;
+  --fg-lead:      clamp(19px, 1.7vw, 22px);   /* Lora italic lead */
+  --fg-body-lg:   18px;
+  --fg-body:      17px;
+  --fg-small:     15px;
+  --fg-caption:   13.5px;
+  --fg-label:     12px;                       /* mono eyebrow */
+  --fg-label-sm:  11px;
+  --fg-figure:    clamp(56px, 8vw, 112px);    /* Inter 800 big numbers */
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --fg-container:   1200px;
+  --fg-gutter:      clamp(20px, 3vw, 24px);
+  --fg-pad-x:       clamp(20px, 4vw, 40px);
+  --fg-section-y:   clamp(72px, 9vw, 128px);
+  --fg-section-y-sm:clamp(48px, 6vw, 80px);
+  --fg-nav-h:       68px;
+  --fg-measure:     68ch;
+
+  /* ---- Radii: tight, hairlines over shadows ---------------------------- */
+  --fg-r-1: 2px;
+  --fg-r-2: 4px;
+  --fg-r-3: 6px;
   --fg-r-pill: 999px;
 
-  /* ---- Type ------------------------------------------------------------ */
-  --fg-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --fg-font-ui:      'Inter Tight', system-ui, -apple-system, sans-serif;
-  --fg-font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  /* ---- Motion ---------------------------------------------------------- */
+  --fg-ease:      cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fg-t-fast:    180ms;
+  --fg-t-mid:     280ms;
+  --fg-t-slow:    420ms;
+  --fg-focus:     0 0 0 3px rgba(14, 159, 110, 0.35);
 
-  /* Display (Fraunces 600, letter-spacing tightens as size grows) */
-  --fg-h1:        clamp(38px, 5.2vw, 68px);  /* home hero        ls -0.035em  lh 0.98 */
-  --fg-h1-page:   clamp(34px, 4.3vw, 54px);  /* inner page hero  ls -0.032em  lh 1.03 */
-  --fg-h2:        clamp(30px, 3.5vw, 44px);  /* section head     ls -0.030em  lh 1.06 */
-  --fg-h2-sm:     clamp(28px, 3.2vw, 40px);  /* sub-section      ls -0.028em  lh 1.08 */
-  --fg-h3:        clamp(24px, 2.6vw, 32px);  /* capability head  ls -0.024em  lh 1.10 */
-  --fg-h4:        22px;                      /* card head        ls -0.020em  lh 1.20 */
-  --fg-quote:     clamp(19px, 1.9vw, 23px);  /* pull-quote, Fraunces 500, lh 1.34 */
-
-  /* UI (Inter Tight) */
-  --fg-lede:      19px;    /* hero lede            lh 1.55  w400 */
-  --fg-lede-sm:   17.5px;  /* section lede         lh 1.60  w400 */
-  --fg-body:      17px;    /* article body         lh 1.68  w400 */
-  --fg-body-sm:   16px;    /* bullet body          lh 1.60 */
-  --fg-ui:        15px;    /* buttons, list items  lh 1.50 */
-  --fg-ui-sm:     14.5px;  /* nav links, card body lh 1.60 */
-  --fg-meta:      13.5px;  /* captions, footnotes  lh 1.60 */
-  --fg-micro:     12.5px;  /* badge / chip text */
-
-  /* Mono */
-  --fg-mono-lg:   12.5px;  /* code panels          lh 1.75–1.85 */
-  --fg-mono:      11.5px;  /* chips, latency, hashes */
-  --fg-mono-sm:   11px;    /* eyebrows: uppercase, ls 0.14em */
-  --fg-mono-xs:   10.5px;  /* card kickers: uppercase, ls 0.10–0.12em */
-
-  /* ---- Layout ------------------------------------------------------------ */
-  --fg-container:      1200px;
-  --fg-gutter:         clamp(20px, 3.3vw, 40px);
-  --fg-nav-h:          68px;
-  --fg-section-y:      clamp(72px, 8vw, 104px);  /* standard section padding-block */
-  --fg-section-y-lg:   clamp(88px, 9vw, 112px);  /* closing CTA sections */
-  --fg-gap-col:        clamp(32px, 5vw, 56px);   /* two-column gap */
-  --fg-grid-min-2:     330px;  /* minmax floor: 2-up  */
-  --fg-grid-min-3:     258px;  /* minmax floor: 3-up  */
-  --fg-grid-min-4:     190px;  /* minmax floor: 4-up  */
-
-  /* ---- Motion ------------------------------------------------------------ */
-  --fg-ease:        cubic-bezier(0.22, 1, 0.36, 1);  /* all UI transitions */
-  --fg-ease-inout:  cubic-bezier(0.65, 0, 0.35, 1);  /* loops, pulses */
-  --fg-t-fast:      150ms;   /* hover, colour */
-  --fg-t-mid:       220ms;   /* menus, card raise */
-  --fg-t-slow:      620ms;   /* pipeline marker travel */
+  /* ---- Legacy aliases (2026 build) — map old names to the new palette -- */
+  --fg-green:        var(--fg-emerald);
+  --fg-green-700:    var(--fg-emerald-ink);
+  --fg-green-300:    var(--fg-emerald-navy);
+  --fg-green-200:    #7FE3C8;
+  --fg-green-100:    #C6EEDC;
+  --fg-green-050:    var(--fg-clear-bg);
+  --fg-navy-700:     #16305C;
+  --fg-bone:         var(--fg-ledger);
+  --fg-paper:        var(--fg-white);
+  --fg-paper-dim:    var(--fg-ledger);
+  --fg-ink-500:      #2F3F54;
+  --fg-ink-400:      var(--fg-slate);
+  --fg-ink-300:      var(--fg-slate-soft);
+  --fg-ink-200:      var(--fg-mist);
+  --fg-ochre:        #B48A2E;
+  --fg-crimson:      #9B2C2C;
+  --fg-crimson-on-navy: #E88B8B;
+  --fg-swirl-1: #0E9F6E; --fg-swirl-2: #45D9A4; --fg-swirl-3: #7FE3C8; --fg-swirl-4: #2FA5B8;
+  --fg-swirl-5: #4C7CE0; --fg-swirl-6: #F0A93C; --fg-swirl-7: #E2603A;
+  --fg-line:            var(--fg-rule-soft);
+  --fg-line-strong:     var(--fg-rule);
+  --fg-line-soft:       rgba(10, 31, 68, 0.08);
+  --fg-line-grid:       rgba(10, 31, 68, 0.045);
+  --fg-line-on-navy:    var(--fg-rule-navy-soft);
+  --fg-line-on-navy-2:  var(--fg-rule-navy);
+  --fg-tint-on-navy:    rgba(238, 243, 236, 0.05);
+  --fg-shadow-card:     none;
+  --fg-shadow-raise:    0 1px 0 var(--fg-rule-soft);
+  --fg-shadow-menu:     0 18px 44px rgba(10, 31, 68, 0.14);
+  --fg-focus-ring:      var(--fg-focus);
+  --fg-r-0: 0; --fg-r-4: 6px; --fg-r-5: 8px;
+  --fg-font-display:    var(--fg-font-serif);
+  --fg-font-ui:         var(--fg-font-sans);
+  --fg-h1-page:   var(--fg-h1);
+  --fg-h2-sm:     clamp(26px, 3vw, 36px);
+  --fg-quote:     clamp(19px, 1.9vw, 23px);
+  --fg-lede:      19px;
+  --fg-lede-sm:   17.5px;
+  --fg-body-sm:   16px;
+  --fg-ui:        15px;
+  --fg-ui-sm:     14.5px;
+  --fg-meta:      13.5px;
+  --fg-micro:     12.5px;
+  --fg-mono-lg:   12.5px;
+  --fg-mono:      11.5px;
+  --fg-mono-sm:   11px;
+  --fg-mono-xs:   10.5px;
+  --fg-section-y-lg: var(--fg-section-y);
+  --fg-gap-col:   clamp(32px, 5vw, 56px);
+  --fg-grid-min-2: 330px; --fg-grid-min-3: 258px; --fg-grid-min-4: 190px;
+  --fg-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* --------------------------------------------------------------------------
-   Global resets used by every page
+   Resets
    -------------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--fg-bone);
-  color: var(--fg-navy);
-  font-family: var(--fg-font-ui);
+  background: var(--fg-ledger);
+  color: var(--fg-ink);
+  font-family: var(--fg-font-sans);
+  font-size: var(--fg-body);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-a       { color: var(--fg-navy); text-decoration: none; }
-a:hover { color: var(--fg-green-700); }
+a       { color: inherit; text-decoration: none; }
+img, svg { max-width: 100%; }
+img     { height: auto; }
 
-::selection { background: var(--fg-green-100); color: var(--fg-navy); }
+::selection { background: var(--fg-emerald-wash); color: var(--fg-navy); }
 
-h1, h2, h3 {
-  font-family: var(--fg-font-display);
-  text-wrap: pretty;
+h1, h2, h3, h4 {
+  font-family: var(--fg-font-serif);
+  font-weight: 600;
+  text-wrap: balance;
   margin: 0;
 }
 
-p { margin: 0; }
+p { margin: 0; text-wrap: pretty; }
 
-/* Every figure, price, latency and date is tabular. Non-negotiable. */
+:focus-visible { outline: 2px solid var(--fg-emerald); outline-offset: 3px; border-radius: 2px; }
+
 .fg-num { font-variant-numeric: tabular-nums; }
 
 /* --------------------------------------------------------------------------
-   Keyframes — the complete motion library. Names match the prototype.
+   Keyframes (legacy names kept for older components)
    -------------------------------------------------------------------------- */
 @keyframes fgSpin   { to { transform: rotate(360deg); } }
-@keyframes fgRise   { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fgRise   { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fgFade   { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fgPulse  { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .3; transform: scale(.78); } }
 @keyframes fgBar    { 0% { height: 22%; } 100% { height: 100%; } }
@@ -161,38 +187,25 @@ p { margin: 0; }
 @keyframes fgTravel { 0% { left: 0; opacity: 0; } 5% { opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
 @keyframes fgFill   { 0% { transform: scaleX(0); } 88%, 100% { transform: scaleX(1); } }
 @keyframes fgScan   { 0% { transform: translateY(-100%); } 100% { transform: translateY(1100%); } }
-@keyframes fgMenuIn { from { opacity: 0; transform: translate(-50%, -6px) scale(.985); }
-                      to   { opacity: 1; transform: translate(-50%, 0) scale(1); } }
-
-/* Hero swirl ribbon drift — three bands, different speeds/directions */
-@keyframes fgDrift1 { from { transform: translate(0,0) rotate(0deg); }    to { transform: translate(-42px, 34px) rotate(-3.2deg); } }
-@keyframes fgDrift2 { from { transform: translate(0,0) rotate(0deg); }    to { transform: translate(36px, -30px) rotate(2.6deg); } }
-@keyframes fgDrift3 { from { transform: translate(0,0) rotate(1.6deg); }  to { transform: translate(-28px, -22px) rotate(-2deg); } }
-
-/* Legacy blob drift, used on inner-page heroes */
-@keyframes fgFloatA { from { transform: translate(0,0) scale(1); }    to { transform: translate(-72px, 54px) scale(1.18); } }
-@keyframes fgFloatB { from { transform: translate(0,0) scale(1.12); } to { transform: translate(64px, -44px) scale(1); } }
-@keyframes fgFloatC { from { transform: translate(0,0) scale(1); }    to { transform: translate(44px, 64px) scale(1.22); } }
-@keyframes fgFloatD { from { transform: translate(0,0) scale(1.06); } to { transform: translate(-54px, -32px) scale(1); } }
-
-/* Step highlight for auto-advancing diagrams driven by CSS rather than state */
+@keyframes fgMenuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fgSharpen { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
 @keyframes fgNode {
-  0%, 6%    { border-color: var(--fg-line); background: #FFFFFF;            color: var(--fg-ink-400); }
-  12%, 30%  { border-color: var(--fg-green); background: var(--fg-green-050); color: var(--fg-navy); }
-  42%, 100% { border-color: var(--fg-line); background: #FFFFFF;            color: var(--fg-ink-400); }
+  0%, 6%    { border-color: var(--fg-rule-soft); background: #FFFFFF; color: var(--fg-slate); }
+  12%, 30%  { border-color: var(--fg-emerald); background: var(--fg-clear-bg); color: var(--fg-navy); }
+  42%, 100% { border-color: var(--fg-rule-soft); background: #FFFFFF; color: var(--fg-slate); }
 }
-
 @keyframes fgChainA {
   0%, 12%   { box-shadow: 0 0 0 0 rgba(14,159,110,0); }
   22%, 34%  { box-shadow: 0 0 0 3px rgba(10,31,68,0.10); }
   44%, 100% { box-shadow: 0 0 0 0 rgba(14,159,110,0); }
 }
 
-/* MANDATORY. Ship this on every page. Any element whose only height/opacity
-   comes from an animation must also declare a static resting value. */
+/* Reduced motion: no movement anywhere, final states shown. */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }

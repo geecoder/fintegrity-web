@@ -12,7 +12,8 @@ const ROOT = process.cwd()
 const DIRS = ['src', 'content']
 const EXT = /\.(tsx?|mdx?|json)$/
 const PATTERN = /\{\{CONFIRM|\[CONFIRM|<Confirm[\s>]/
-const SKIP_FILES = new Set(['src/components/ui/Confirm.tsx'])
+// Files that define placeholders, or pages production never serves.
+const SKIP_FILES = new Set(['src/components/ui/Confirm.tsx', 'src/app/(app)/(site)/styleguide/page.tsx'])
 
 const production = process.env.VERCEL_ENV === 'production' || process.env.FG_STRICT_PLACEHOLDERS === '1'
 

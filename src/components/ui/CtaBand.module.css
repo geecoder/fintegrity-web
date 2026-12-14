@@ -1,0 +1,5 @@
+.band { padding-block: clamp(72px, 9vw, 120px); }
+.inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(32px, 5vw, 72px); align-items: end; }
+.title { max-width: 16ch; }
+.side { display: grid; gap: 24px; }
+@media (max-width: 860px) { .inner { grid-template-columns: minmax(0, 1fr); } }

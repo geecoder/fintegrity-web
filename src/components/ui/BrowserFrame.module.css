@@ -1,0 +1,8 @@
+.figure { margin: 0; min-width: 0; }
+.frame { border: 1px solid var(--fg-hair); border-radius: var(--fg-r-3); background: var(--fg-white); overflow: hidden; color: var(--fg-ink); }
+.bar { display: flex; align-items: center; gap: 14px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--fg-rule-soft); background: #F6F8F5; }
+.dots { display: inline-flex; gap: 6px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: #CFD8CD; }
+.url { font-family: var(--fg-font-mono); font-size: 11px; color: var(--fg-slate-soft); letter-spacing: 0.02em; }
+.screen { position: relative; min-width: 0; }
+.caption { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; margin-top: 4px; font-size: var(--fg-caption); color: var(--fg-text-3); }

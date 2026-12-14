@@ -47,6 +47,15 @@ export const MARKETING_EVENTS = [
   'Pricing Viewed',
   'Contact Link Clicked',
   'Outbound Link Clicked',
+  // 2027 rebuild — dataLayer receives these snake_cased (checklist_form_submitted …)
+  'Checklist Form Submitted',
+  'Checklist Downloaded',
+  'Sandbox Request Submitted',
+  'Founding Partner Application Submitted',
+  'Newsletter Subscribed',
+  'Waitlist Joined',
+  'Decision Demo Interacted',
+  'Docs Link Clicked',
 ] as const
 
 export type MarketingEventName = typeof MARKETING_EVENTS[number]

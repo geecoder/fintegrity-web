@@ -1,0 +1,10 @@
+.chip { justify-self: start; width: fit-content;
+  display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  min-height: 30px; padding: 5px 13px; border: 1px solid var(--fg-hair); border-radius: var(--fg-r-pill);
+  font-family: var(--fg-font-mono); font-weight: 500; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--fg-text-2); transition: border-color var(--fg-t-fast) var(--fg-ease), color var(--fg-t-fast) var(--fg-ease);
+}
+.chip:hover { border-color: var(--fg-accent); color: var(--fg-text); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fg-accent); animation: pulse 2.4s var(--fg-ease) infinite; }
+.sep { opacity: .5; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }

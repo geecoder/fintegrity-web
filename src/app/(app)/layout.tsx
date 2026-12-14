@@ -1,29 +1,31 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Suspense } from 'react'
-import { Fraunces, Inter_Tight, JetBrains_Mono } from 'next/font/google'
+import { Lora, Inter, JetBrains_Mono } from 'next/font/google'
 import ConsentBanner from '@/components/consent/ConsentBanner'
 import PageViewTracker from '@/components/analytics/PageViewTracker'
+import { SITE_URL } from '@/lib/config'
 import './globals.css'
 
 // ── Fonts ──────────────────────────────────────────────────────────────────
-// Self-hosted via next/font — fetched and served from our own origin at
-// build time, no runtime request to Google Fonts, no FOUT.
-// CSS variables --font-fraunces, --font-inter-tight, --font-mono are set on <html>.
-const fraunces = Fraunces({
+// Self-hosted through next/font, only the weights the brand sheet uses.
+// Lora: headlines (600) and the one italic emerald phrase (italic 400/500).
+// Inter: text (400/500), labels (600), figures (800). JetBrains Mono: labels, code.
+const lora = Lora({
   subsets: ['latin'],
-  variable: '--font-fraunces',
+  variable: '--font-lora',
   display: 'swap',
-  weight: ['500', '600'],
+  weight: ['400', '500', '600'],
   style: ['normal', 'italic'],
 })
-const interTight = Inter_Tight({ subsets: ['latin'], variable: '--font-inter-tight', display: 'swap', weight: ['300', '400', '500', '600', '700'] })
-const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', weight: ['400', '500'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', weight: ['400', '500', '600', '800'] })
+const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', weight: ['500'] })
 
 // ── GTM ────────────────────────────────────────────────────────────────────
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID
 
 const CONSENT_DEFAULTS_SCRIPT = `
+document.documentElement.classList.add('fg-js');
 window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 window.gtag('consent', 'default', {
@@ -50,27 +52,19 @@ export const viewport: Viewport = {
 
 // ── Root metadata ──────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.getfintegrity.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Fintegrity — the compliance decision and evidence layer for African fintechs',
-    template: '%s — Fintegrity',
+    default: 'Real-time AML Monitoring for Nigerian Fintechs | Fintegrity',
+    template: '%s | Fintegrity',
   },
   description:
-    "We don't sell checks. We sell defensible compliance decisions. One API call before money moves returns CLEAR, FLAGGED, HELD_FOR_REVIEW, or BLOCKED — with the reasons, the rules that fired, and a pointer to an immutable, regulator-ready evidence record. Built for the CBN and NFIU regime.",
+    'Verification, AML screening and transaction monitoring for CBN-regulated fintechs. One decision before money moves, with the evidence to show for it.',
   openGraph: {
     type: 'website',
     siteName: 'Fintegrity',
     locale: 'en_NG',
-    title: 'Fintegrity — the compliance decision and evidence layer',
-    description: "We don't sell checks. We sell defensible compliance decisions — real-time, regulator-ready, built for African fintechs. Lagos, Nigeria.",
-    images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Fintegrity' }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Fintegrity — the compliance decision and evidence layer',
-    description: "We don't sell checks. We sell defensible compliance decisions — real-time, regulator-ready, built for African fintechs.",
-    images: ['/opengraph-image.png'],
-  },
+  twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true },
   icons: {
     icon: [
@@ -85,14 +79,12 @@ export const metadata: Metadata = {
 }
 
 // ── Root layout ────────────────────────────────────────────────────────────
-// Provides the HTML shell, fonts, consent, and analytics for ALL routes
-// (the marketing site).
-//
-// Nav and Footer live in src/app/(site)/layout.tsx so the Payload admin
-// (in src/app/(payload)/) never inherits them.
+// HTML shell, fonts, consent and analytics for every route. Nav and footer
+// live in (site)/layout.tsx so chrome-less routes (the checklist landing
+// page, the printable checklist) can sit outside it.
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${interTight.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${lora.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULTS_SCRIPT }} />
         {GTM_ID && (
@@ -108,8 +100,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           />
         )}
 
-        {/* (site)/layout.tsx adds Nav + <main> + Footer for marketing pages.
-            (payload)/layout.tsx is a passthrough for the admin UI. */}
         {children}
 
         <ConsentBanner />

@@ -13,10 +13,10 @@ export const COMPANY = {
   country: 'Nigeria',
 } as const
 
-/** Founders (D4). Names and roles as stated in the brief and handoff. Bios still to supply. */
+/** Co-founders (D4), confirmed by Genesis on 14 December 2026. Bios still to supply. */
 export const FOUNDERS = [
-  { slug: 'genesis-enwenyeokwu', name: 'Genesis Enwenyeokwu', role: 'Founder & CEO', initials: 'GE' },
-  { slug: 'daniel', name: '{{CONFIRM: Daniel’s full name}}', role: '{{CONFIRM: Daniel’s role}}', initials: 'D' },
+  { slug: 'genesis-enwenyeokwu', name: 'Genesis Enwenyeokwu', role: 'Co-founder & CEO', initials: 'GE' },
+  { slug: 'daniel-adebeshin', name: 'Daniel Adebeshin', role: 'Co-founder & CTO', initials: 'DA' },
 ] as const
 
 /**

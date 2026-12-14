@@ -9,7 +9,7 @@ Answer each in one line (write the answer under the question, or tell Claude Cod
 | D1 | Remove Payload CMS? | **Removed** (default). `DATABASE_URI`, `PAYLOAD_SECRET` and `R2_*` can be deleted from Vercel. |
 | D2 | Move to Lora + Inter? | **Done** (default). |
 | D3 | Endpoint and docs URL | Samples now match the published docs: `POST /oauth/token`, then `POST /v1/transactions`. The one docs link is `https://api.dev.getfintegrity.com/docs` (the only one that loads). Is there a production docs host to switch to? |
-| D4 | Founder bios, byline | Genesis is the series author; monograms, no photos. **Needed:** Daniel's full name and role, and short bios for both. |
+| D4 | Founder bios, byline | Genesis is the series author; monograms, no photos. Confirmed: Genesis Enwenyeokwu, Co-founder & CEO; Daniel Adebeshin, Co-founder & CTO. **Needed:** short bios for both. |
 | D5 | "Live in production", product availability, real figures | Nothing unconfirmed is claimed; each shows as a placeholder. **Needed:** answers in the lists below. |
 | D6 | Starting price, currency | Pricing still says "quoted"; worked example and currency are placeholders. |
 | D7 | Demo response time, who runs the call | Placeholder on /thank-you and /sandbox. |
@@ -82,7 +82,7 @@ Each can be answered in one line. Until then the page shows a visible `{{CONFIRM
 12. Is the process right: we review the request, then email credentials and a docs link?
 
 ## About (`/about`) — D4
-13. Daniel's full name and role (`FOUNDERS` in `src/lib/site.ts`).
+13. ~~Daniel's full name and role~~ Answered: Daniel Adebeshin, Co-founder & CTO.
 14. A short bio for Genesis (two or three sentences).
 15. A short bio for Daniel.
 

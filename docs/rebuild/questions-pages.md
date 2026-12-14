@@ -21,7 +21,7 @@ Each can be answered in one line. Until then the page shows a visible `{{CONFIRM
 12. Is the process right: we review the request, then email credentials and a docs link?
 
 ## About (`/about`) — D4
-13. Daniel's full name and role (`FOUNDERS` in `src/lib/site.ts`).
+13. ~~Daniel's full name and role~~ Answered: Daniel Adebeshin, Co-founder & CTO.
 14. A short bio for Genesis (two or three sentences).
 15. A short bio for Daniel.
 

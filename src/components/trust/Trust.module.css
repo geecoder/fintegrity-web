@@ -1,0 +1,13 @@
+.monogram {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  border: 2px solid var(--fg-text); border-radius: 50%;
+  font-family: var(--fg-font-serif); font-weight: 600; letter-spacing: -0.02em; color: var(--fg-text);
+  background: var(--fg-ledger);
+}
+.rows { margin: 0; border-top: 2px solid var(--fg-text); }
+.row { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: 8px var(--fg-gutter); padding: 22px 0; border-bottom: 1px solid var(--fg-hair); scroll-margin-top: 96px; }
+.rowK { font-family: var(--fg-font-serif); font-weight: 600; font-size: clamp(19px, 1.8vw, 22px); line-height: 1.25; letter-spacing: -0.01em; color: var(--fg-text); }
+.rowV { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--fg-text-2); }
+.rowV p + p { margin-top: 10px; }
+.rowV strong { color: var(--fg-text); font-weight: 600; }
+@media (max-width: 700px) { .row { grid-template-columns: minmax(0, 1fr); } }

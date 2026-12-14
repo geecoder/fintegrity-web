@@ -1,0 +1,58 @@
+/* ── Four dates timeline (on navy) ─────────────────────────────────────── */
+.dates { list-style: none; margin: 0; padding: 0; position: relative; }
+.date { position: relative; padding: 0 0 40px 52px; }
+.date:last-child { padding-bottom: 0; }
+.date::before {
+  content: ''; position: absolute; left: 11px; top: 26px; bottom: -6px; width: 2px; background: var(--fg-hair);
+}
+.date:last-child::before { display: none; }
+.dateNode {
+  position: absolute; left: 0; top: 8px; width: 24px; height: 24px; border-radius: 50%;
+  border: 3px solid var(--fg-text); background: var(--fg-navy);
+}
+.datePast .dateNode { border-color: var(--fg-mist); }
+.dateFinal .dateNode { border-color: var(--fg-accent); }
+.dateFigure {
+  font-family: var(--fg-font-sans); font-weight: 800; font-size: clamp(28px, 3.4vw, 44px);
+  letter-spacing: -0.035em; line-height: 1.05; color: var(--fg-text); font-variant-numeric: tabular-nums;
+}
+.datePast .dateFigure { color: var(--fg-mist); }
+.dateFinal .dateFigure { color: var(--fg-accent); }
+.dateWhat { font-family: var(--fg-font-serif); font-size: clamp(21px, 2vw, 26px); line-height: 1.25; color: var(--fg-text); margin-top: 6px; }
+.dateNote { font-size: 15.5px; line-height: 1.55; color: var(--fg-text-2); margin-top: 6px; max-width: 52ch; }
+
+/* ── Coverage map (port of Info2) ──────────────────────────────────────── */
+.map { border-top: 2px solid var(--fg-text); }
+.mapHead, .mapRow {
+  display: grid; grid-template-columns: 40px minmax(0, 1.25fr) 40px minmax(0, 1fr); align-items: center; column-gap: 8px;
+}
+.mapHead { padding: 14px 0 10px; font-size: 14px; font-weight: 600; color: var(--fg-text-2); }
+.mapList { list-style: none; margin: 0; padding: 0; }
+.mapRow { padding: 16px 0; border-top: 1px solid var(--fg-hair); }
+.mapRow:last-child { border-bottom: 1px solid var(--fg-hair); }
+.mapN { font-family: var(--fg-font-serif); font-style: italic; font-size: 22px; color: var(--fg-text-2); }
+.mapArea { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.3; font-weight: 500; color: var(--fg-text); }
+.mapArrow { color: var(--fg-emerald); }
+.mapProduct { font-family: var(--fg-font-serif); font-weight: 600; font-size: clamp(19px, 1.9vw, 24px); letter-spacing: -0.01em; line-height: 1.2; }
+.mapProduct a { color: var(--fg-text); border-bottom: 1px solid transparent; transition: border-color var(--fg-t-fast) var(--fg-ease); }
+.mapProduct a:hover { border-bottom-color: var(--fg-emerald); }
+.mapProduct a.mapAsk { font-style: italic; font-weight: 500; color: var(--fg-text-2); }
+.mapFoot { display: flex; align-items: center; gap: 16px; padding-top: 22px; }
+.mapFigure { font-weight: 800; font-size: 60px; letter-spacing: -0.05em; line-height: 0.86; font-variant-numeric: tabular-nums; color: var(--fg-text); }
+.mapFootText { font-size: 15px; line-height: 1.32; font-weight: 500; color: var(--fg-text-2); }
+@media (max-width: 640px) {
+  .mapHead { display: none; }
+  .mapRow { grid-template-columns: 30px minmax(0, 1fr); row-gap: 4px; }
+  .mapArrow { display: none; }
+  .mapProduct { grid-column: 2; font-size: 19px; }
+  .mapProduct::before { content: '→ '; color: var(--fg-emerald); font-family: var(--fg-font-sans); font-style: normal; }
+}
+
+/* ── Reading path ──────────────────────────────────────────────────────── */
+.path { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg-hair); counter-reset: none; }
+.pathRow { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--fg-hair); }
+.pathN { font-family: var(--fg-font-mono); font-size: 13px; letter-spacing: 0.08em; color: var(--fg-accent); padding-top: 4px; }
+.pathQ { font-family: var(--fg-font-serif); font-size: clamp(20px, 2vw, 24px); line-height: 1.25; color: var(--fg-text); letter-spacing: -0.01em; }
+.pathLink { display: inline-block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--fg-text-2); text-decoration: underline; text-decoration-color: var(--fg-hair); text-underline-offset: 3px; }
+.pathLink:hover { color: var(--fg-text); text-decoration-color: var(--fg-emerald); }
+.pathMore { margin-top: 28px; }

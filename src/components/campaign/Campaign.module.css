@@ -1,0 +1,90 @@
+/* ── Check-confirm (form success) ──────────────────────────────────────── */
+.check { display: block; }
+.checkRing {
+  stroke: var(--fg-emerald);
+  stroke-dasharray: 183; stroke-dashoffset: 183;
+  transform: rotate(-90deg); transform-origin: 32px 32px;
+  animation: ring 420ms var(--fg-ease) forwards;
+}
+.checkTick {
+  stroke: var(--fg-emerald);
+  stroke-dasharray: 44; stroke-dashoffset: 44;
+  animation: tick 300ms var(--fg-ease) 340ms forwards;
+}
+@keyframes ring { to { stroke-dashoffset: 0; } }
+@keyframes tick { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .checkRing, .checkTick { animation: none; stroke-dashoffset: 0; }
+}
+
+.success { display: grid; gap: 16px; justify-items: start; }
+.successTitle { margin-top: 4px; }
+
+/* ── Checklist preview (from the checklist ad) ─────────────────────────── */
+.preview { margin: 0; background: var(--fg-navy); color: var(--fg-paper-ink); padding: clamp(24px, 3vw, 40px); }
+.previewTitle { font-family: var(--fg-font-serif); font-weight: 600; font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -0.02em; line-height: 1.15; }
+.previewTitle em { font-style: italic; font-weight: 500; color: var(--fg-emerald-navy); }
+.previewList { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--fg-rule-navy); }
+.previewItem { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--fg-rule-navy); font-size: 16px; }
+.box { flex: none; width: 18px; height: 18px; border: 2px solid var(--fg-emerald-navy); }
+.boxOn { background: var(--fg-emerald-navy); }
+.previewMore { margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--fg-mist); }
+
+/* ── Founding Partners: seats ──────────────────────────────────────────── */
+.seats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 20px); }
+.seat {
+  aspect-ratio: 1 / 1; border: 2px solid var(--fg-text); padding: clamp(8px, 1.4vw, 16px);
+  display: flex; flex-direction: column; justify-content: space-between;
+  opacity: 0; transform: translateY(8px);
+  animation: seatIn 420ms var(--fg-ease) forwards; animation-delay: calc(var(--i) * 90ms + 120ms);
+}
+.seatN { font-family: var(--fg-font-serif); font-weight: 600; font-size: clamp(24px, 3.4vw, 44px); line-height: 1; }
+.seatState { font-size: clamp(11px, 1.2vw, 15px); font-weight: 700; color: var(--fg-accent); }
+.seatTaken { background: var(--fg-text); color: var(--fg-ledger); }
+.seatTaken .seatState { color: var(--fg-ledger); }
+@keyframes seatIn { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .seat { animation: none; opacity: 1; transform: none; } }
+.fitRows { margin-top: 36px; border-top: 1px solid var(--fg-hair); }
+.fitRow { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--fg-hair); }
+.fitKey { font-family: var(--fg-font-serif); font-style: italic; font-size: 22px; color: var(--fg-accent); line-height: 1.3; }
+.fitVal { font-size: 18px; line-height: 1.5; color: var(--fg-text); }
+@media (max-width: 560px) { .fitRow { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+/* ── Founding Partners: the trade ──────────────────────────────────────── */
+.trade { border-top: 3px solid var(--fg-text); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tradeCol { padding-top: 28px; }
+.tradeCol + .tradeCol { border-left: 2px solid var(--fg-text); padding-left: clamp(20px, 4vw, 48px); }
+.tradeCol:first-child { padding-right: clamp(20px, 4vw, 48px); }
+.tradeHead { font-family: var(--fg-font-serif); font-style: italic; font-weight: 600; font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.02em; color: var(--fg-text); padding-bottom: 18px; border-bottom: 1px solid var(--fg-hair); }
+.tradeHeadGet { color: var(--fg-accent); }
+.tradeList { list-style: none; margin: 0; padding: 0; }
+.tradeList li { padding: 18px 0; border-bottom: 1px solid var(--fg-hair); font-size: 18px; line-height: 1.45; color: var(--fg-text); }
+@media (max-width: 720px) {
+  .trade { grid-template-columns: minmax(0, 1fr); }
+  .tradeCol + .tradeCol { border-left: 0; padding-left: 0; margin-top: 24px; }
+  .tradeCol:first-child { padding-right: 0; }
+}
+
+/* ── Founding Partners: ninety days bar ───────────────────────────────── */
+.bar { display: grid; grid-template-columns: 14fr 46fr 30fr; gap: 6px; }
+.barSeg { min-width: 0; }
+.barTick { font-size: 14px; font-weight: 700; color: var(--fg-text-2); display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.barFill { height: clamp(40px, 5vw, 64px); margin-top: 10px; transform-origin: left center; transform: scaleX(0); animation: grow 700ms var(--fg-ease) forwards; animation-delay: calc(var(--i) * 260ms); }
+.barConnect { background: var(--fg-navy); }
+.barRun { background: var(--fg-emerald); }
+.barProve { background: #7FCDAE; }
+.barName { margin-top: 12px; font-family: var(--fg-font-serif); font-style: italic; font-weight: 600; font-size: clamp(18px, 2vw, 26px); color: var(--fg-text); }
+@keyframes grow { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .barFill { animation: none; transform: none; } }
+.phases { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--fg-hair); }
+.phase { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--fg-hair); }
+.phaseDays { font-family: var(--fg-font-serif); font-size: clamp(22px, 2.2vw, 28px); color: var(--fg-accent); line-height: 1.2; }
+.phaseBody { font-size: 18px; line-height: 1.55; color: var(--fg-text); max-width: 62ch; }
+.phaseBody strong { font-weight: 600; }
+@media (max-width: 560px) { .phase { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+/* ── Founding Partners: platform stack (announcement card) ─────────────── */
+.stack { width: 100%; max-width: 520px; height: auto; display: block; }
+.stackCube { animation: cubeIn 420ms var(--fg-ease) both; animation-delay: calc(var(--i) * 110ms + 300ms); }
+@keyframes cubeIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .stackCube { animation: none; } }

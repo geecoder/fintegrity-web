@@ -1,0 +1,17 @@
+.page { padding-block: clamp(40px, 6vw, 88px) clamp(56px, 8vw, 112px); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: 'copy form' 'benefits form'; column-gap: clamp(32px, 6vw, 96px); row-gap: 24px; align-items: start; }
+.copy { grid-area: copy; }
+.benefitsCol { grid-area: benefits; }
+.formCol { grid-area: form; }
+.copy { display: grid; gap: 24px; justify-items: start; }
+.lede { max-width: 46ch; }
+.benefits { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg-hair); width: 100%; }
+.benefits li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--fg-hair); }
+.benefitKey { font-family: var(--fg-font-serif); font-style: italic; font-size: 21px; line-height: 1.3; color: var(--fg-accent); }
+.benefitVal { font-size: 17px; line-height: 1.55; color: var(--fg-text); }
+.formCol { display: grid; gap: 24px; }
+.formPanel { padding: clamp(24px, 3.5vw, 40px); display: grid; gap: 18px; border: 1px solid var(--fg-rule-soft); border-radius: var(--fg-r-2); }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'form' 'benefits'; row-gap: 32px; }
+  .benefits li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

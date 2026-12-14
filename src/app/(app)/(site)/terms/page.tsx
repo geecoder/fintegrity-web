@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
-import styles from './page.module.css'
+import styles from '@/components/legal/Legal.module.css'
 
 export const metadata: Metadata = {
   title: 'Terms of use',

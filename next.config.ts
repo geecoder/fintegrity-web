@@ -3,6 +3,13 @@ import type { NextConfig } from 'next'
 const config: NextConfig = {
   trailingSlash: false,
 
+  // Blog routes read MDX and OG fonts from disk at request time; make sure
+  // Vercel's file trace ships them.
+  outputFileTracingRoot: __dirname,
+  outputFileTracingIncludes: {
+    '/blog/**': ['./content/blog/**/*', './src/components/blog/og-fonts/*'],
+  },
+
   async redirects() {
     return [
       {
@@ -21,22 +28,23 @@ const config: NextConfig = {
       { source: '/rules-engine', destination: '/products/transaction-monitoring#rules', permanent: true },
       { source: '/audit-trail-and-reporting', destination: '/products/transaction-monitoring#evidence', permanent: true },
       { source: '/compliance-decisioning-api', destination: '/products/transaction-monitoring/decision-api', permanent: true },
-      { source: '/transaction-screening', destination: '/products/payment-screening', permanent: true },
+      { source: '/transaction-screening', destination: '/products/aml-screening', permanent: true },
       { source: '/fraud-monitoring', destination: '/products/transaction-monitoring', permanent: true },
       { source: '/customer-risk-profiling', destination: '/products/customer-lifecycle', permanent: true },
       { source: '/developer-api', destination: 'https://api.dev.getfintegrity.com/docs', permanent: true },
       { source: '/resources', destination: '/blog', permanent: true },
 
-      // Six business-model sub-pages collapse into one /solutions page with an
-      // in-page switcher, deep-linked by hash (brief §10).
-      { source: '/solutions/digital-wallets', destination: '/solutions#wallets', permanent: true },
-      { source: '/solutions/fintechs', destination: '/solutions#fintechs', permanent: true },
-      { source: '/solutions/payment-service-providers', destination: '/solutions#psps', permanent: true },
-      { source: '/solutions/remittance-companies', destination: '/solutions#remittance', permanent: true },
-      { source: '/solutions/banks', destination: '/solutions#banks', permanent: true },
-      { source: '/solutions/crypto-businesses', destination: '/solutions#crypto', permanent: true },
+      // Segment pages are real pages again; only retired slugs redirect.
       { source: '/solutions/embedded-finance', destination: '/solutions', permanent: true },
-      { source: '/solutions/microfinance-banks', destination: '/solutions#banks', permanent: true },
+      { source: '/solutions/microfinance-banks', destination: '/solutions/banks', permanent: true },
+
+      // 2027 rebuild
+      { source: '/products/payment-screening', destination: '/products/aml-screening', permanent: true },
+      { source: '/screening', destination: '/products/aml-screening', permanent: true },
+      { source: '/kyc', destination: '/products/verification', permanent: true },
+      { source: '/checklist', destination: '/baseline-ready', permanent: true },
+      { source: '/baseline-ready-series', destination: '/blog/series/baseline-ready', permanent: true },
+      { source: '/cbn-baseline-standards', destination: '/baseline-standards', permanent: true },
     ]
   },
 

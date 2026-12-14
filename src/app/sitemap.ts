@@ -1,43 +1,38 @@
 import type { MetadataRoute } from 'next'
-import { BLOG_POSTS } from '@/lib/blog'
+import { SITE_URL } from '@/lib/config'
+import { SEGMENTS } from '@/lib/site'
+import { getSitemapEntries } from '@/lib/blog-posts'
 
-// Only indexable pages are included. Stub/coming-soon pages (robots: noindex)
-// and /thank-you, /cookie-settings are excluded.
-// Update lastModified when page content is significantly changed.
+// Real lastModified per page: change the date beside a page when its content
+// changes. Never new Date() — that stamps every page on every build.
+// Out of the sitemap on purpose (noindex): /case-studies, /partners, /thank-you,
+// /cookie-settings, /styleguide, /baseline-ready/checklist, gated series posts.
+const PAGES: { path: string; updated: string; priority: number; freq: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
+  { path: '', updated: '2026-12-14', priority: 1, freq: 'weekly' },
+  { path: '/baseline-standards', updated: '2026-12-14', priority: 0.95, freq: 'weekly' },
+  { path: '/products/transaction-monitoring', updated: '2026-12-14', priority: 0.9, freq: 'monthly' },
+  { path: '/products/transaction-monitoring/decision-api', updated: '2026-12-14', priority: 0.8, freq: 'monthly' },
+  { path: '/products/aml-screening', updated: '2026-12-14', priority: 0.9, freq: 'monthly' },
+  { path: '/products/verification', updated: '2026-12-14', priority: 0.9, freq: 'monthly' },
+  { path: '/products/customer-lifecycle', updated: '2026-12-14', priority: 0.8, freq: 'monthly' },
+  { path: '/solutions', updated: '2026-12-14', priority: 0.8, freq: 'monthly' },
+  ...SEGMENTS.map((s) => ({ path: s.href, updated: '2026-12-14', priority: 0.75, freq: 'monthly' as const })),
+  { path: '/baseline-ready', updated: '2026-12-14', priority: 0.85, freq: 'monthly' },
+  { path: '/founding-partners', updated: '2026-12-14', priority: 0.8, freq: 'monthly' },
+  { path: '/sandbox', updated: '2026-12-14', priority: 0.7, freq: 'monthly' },
+  { path: '/about', updated: '2026-12-14', priority: 0.7, freq: 'monthly' },
+  { path: '/security', updated: '2026-12-14', priority: 0.7, freq: 'monthly' },
+  { path: '/pricing', updated: '2026-12-14', priority: 0.7, freq: 'monthly' },
+  { path: '/demo', updated: '2026-12-14', priority: 0.8, freq: 'monthly' },
+  { path: '/contact', updated: '2026-12-14', priority: 0.5, freq: 'yearly' },
+  { path: '/privacy', updated: '2026-08-20', priority: 0.2, freq: 'yearly' },
+  { path: '/terms', updated: '2026-08-20', priority: 0.2, freq: 'yearly' },
+  { path: '/cookie-policy', updated: '2026-08-20', priority: 0.2, freq: 'yearly' },
+]
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://www.getfintegrity.com'
-
   return [
-    { url: base, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
-
-    // Products
-    { url: `${base}/products/transaction-monitoring`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${base}/products/transaction-monitoring/decision-api`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${base}/products/payment-screening`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${base}/products/customer-lifecycle`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-
-    // Use cases
-    { url: `${base}/solutions`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.85 },
-
-    // Company pages
-    { url: `${base}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${base}/pricing`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${base}/security`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/contact`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.6 },
-    { url: `${base}/demo`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.85 },
-
-    // Legal
-    { url: `${base}/privacy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${base}/terms`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${base}/cookie-policy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
-
-    // Blog
-    { url: `${base}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.75 },
-    ...BLOG_POSTS.map((post) => ({
-      url: `${base}/blog/${post.slug}`,
-      lastModified: new Date(post.publishedAt),
-      changeFrequency: 'yearly' as const,
-      priority: 0.7,
-    })),
+    ...PAGES.map((p) => ({ url: `${SITE_URL}${p.path}`, lastModified: p.updated, changeFrequency: p.freq, priority: p.priority })),
+    ...getSitemapEntries().map((e) => ({ url: e.url, lastModified: e.lastModified, changeFrequency: 'monthly' as const, priority: 0.7 })),
   ]
 }

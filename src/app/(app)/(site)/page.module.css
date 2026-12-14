@@ -31,7 +31,7 @@
 .heroInner {
   position: relative;
   z-index: 1;
-  padding: clamp(72px, 9vw, 128px) 0 clamp(56px, 6vw, 88px);
+  padding-block: clamp(72px, 9vw, 128px) clamp(56px, 6vw, 88px);
 }
 
 .heroContent { max-width: 620px; }

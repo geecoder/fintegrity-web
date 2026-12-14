@@ -44,3 +44,7 @@
 .fg-skip-link:focus {
   transform: translate(-50%, 12px);
 }
+
+/* Decorative hero washes and long tokens must never widen the page on mobile.
+   clip (not hidden) keeps position: sticky working. */
+html, body { overflow-x: clip; }

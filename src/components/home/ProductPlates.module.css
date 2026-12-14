@@ -18,5 +18,7 @@
 @media (max-width: 520px) {
   .plates { grid-template-columns: minmax(0, 1fr); }
   .plates li + li { border-left: 0; border-top: 1px solid var(--fg-hair); }
-  .link, .plates li:nth-child(3) .link { padding-left: 0; }
+  .link, .plates li:nth-child(3) .link { padding-left: 0; grid-template-columns: 72px minmax(0, 1fr); column-gap: 16px; padding-bottom: 20px; }
+  .svg { grid-row: 1 / span 3; width: 72px; }
+  .link > :not(svg) { grid-column: 2; }
 }

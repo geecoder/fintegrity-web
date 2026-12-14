@@ -41,22 +41,22 @@ export default function AlertQueue({ rows, title = 'Alerts', filters = ['Held fo
           <thead>
             <tr>
               <th scope="col">Alert</th>
-              <th scope="col">Rule</th>
+              <th scope="col" className={s.hideSm}>Rule</th>
               <th scope="col">Decision</th>
               <th scope="col" className={s.hideSm}>Segment</th>
               <th scope="col" className={s.hideSm}>Age</th>
-              <th scope="col">State</th>
+              <th scope="col" className={s.hideSm}>State</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r, i) => (
               <tr key={r.reference} className={i === active ? s.rowActive : undefined}>
-                <td><span className={s.mono}>{r.reference}</span><br /><span className={s.muted}>{r.customer}</span></td>
-                <td><span className={s.strong}>{r.rule}</span><br /><span className={`${s.mono} ${s.muted}`}>{r.ruleCode}</span></td>
-                <td><DecisionPill decision={r.decision} /></td>
+                <td><span className={`${s.mono} ${s.nowrap}`}>{r.reference}</span><br /><span className={s.muted}>{r.customer}</span><span className={s.showSm}>{r.rule}</span></td>
+                <td className={s.hideSm}><span className={s.strong}>{r.rule}</span><br /><span className={`${s.mono} ${s.muted}`}>{r.ruleCode}</span></td>
+                <td><DecisionPill decision={r.decision} /><span className={s.showSm}><ReviewState state={r.state} /></span></td>
                 <td className={s.hideSm}>{r.segment}</td>
                 <td className={`${s.hideSm} ${s.mono}`}>{r.age}</td>
-                <td><ReviewState state={r.state} /></td>
+                <td className={s.hideSm}><ReviewState state={r.state} /></td>
               </tr>
             ))}
           </tbody>

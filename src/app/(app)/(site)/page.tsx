@@ -7,6 +7,7 @@ import ButtonLink from '@/components/ui/ButtonLink'
 import CountdownChip from '@/components/ui/CountdownChip'
 import BrowserFrame from '@/components/ui/BrowserFrame'
 import WhatWeDo from '@/components/ui/WhatWeDo'
+import { WHAT_WE_DO_ROWS } from '@/components/product/what-we-do'
 import Confirm, { Fact } from '@/components/ui/Confirm'
 import DecisionGate from '@/components/illustrations/DecisionGate'
 import FourDates from '@/components/home/FourDates'
@@ -205,7 +206,7 @@ export default function HomePage() {
           </ul>
         </div>
         <div className={styles.whatWeDo}>
-          <WhatWeDo />
+          <WhatWeDo rows={WHAT_WE_DO_ROWS} />
         </div>
       </Section>
 

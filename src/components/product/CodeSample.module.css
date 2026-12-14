@@ -20,6 +20,7 @@
   /* a thin always-visible scrollbar is the horizontal-scroll cue (no fade gradients) */
   scrollbar-width: thin; scrollbar-color: rgba(169, 184, 211, 0.45) transparent;
 }
+.pre code { font: inherit; }
 .pre:focus-visible { outline: 2px solid var(--fg-emerald-navy); outline-offset: -2px; }
 .tall { max-height: 440px; }
 .source { font-size: var(--fg-caption); color: var(--fg-text-3); }

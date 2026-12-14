@@ -6,6 +6,8 @@ export interface Reading { href: string; title: string; kind: string }
 /** Related Baseline Ready episodes plus the hub. A hairline list, not cards. */
 export default function RelatedReading({ items }: { items: Reading[] }) {
   return (
+    <>
+    <h2 className="fg-visually-hidden">Related reading</h2>
     <ul className={styles.reading}>
       {items.map((r) => (
         <li key={r.href}>
@@ -17,6 +19,7 @@ export default function RelatedReading({ items }: { items: Reading[] }) {
         </li>
       ))}
     </ul>
+    </>
   )
 }
 

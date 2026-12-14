@@ -15,9 +15,8 @@ import styles from './DecisionGate.module.css'
 
 const V: IsoView = { cx: 300, cy: 268, s: 34 }
 const RAIL = box(V, -6.4, 6.4, -0.55, 0.55, 0, 0.16)
-const POST_BACK = box(V, -0.12, 0.12, -1.5, -1.26, 0.16, 1.15)
-const POST_FRONT = box(V, -0.12, 0.12, 1.26, 1.5, 0.16, 1.15)
-const BEAM = box(V, -0.12, 0.12, -1.5, 1.5, 1.15, 1.32)
+const POST_BACK = box(V, -0.14, 0.14, -1.2, -0.92, 0.16, 1.75)
+const POST_FRONT = box(V, -0.14, 0.14, 0.92, 1.2, 0.16, 1.75)
 const PLATE_NAMES = ['Verification', 'AML screening', 'Customer lifecycle', 'Transaction monitoring']
 const PLATES = PLATE_NAMES.map((name, i) => ({ name, ...box(V, -1.35, 1.35, -1.35, 1.35, 1.75 + i * 0.62, 1.93 + i * 0.62) }))
 const TOKEN = box(V, -0.36, 0.36, -0.36, 0.36, 0.16, 0.88)
@@ -71,9 +70,9 @@ export default function DecisionGate() {
       <div className={styles.field} aria-hidden="true" />
       <svg
         className={styles.svg}
-        viewBox="0 0 600 440"
+        viewBox="0 70 600 360"
         width="600"
-        height="440"
+        height="360"
         role="img"
         aria-label="A payment travels a rail to a gate under four stacked plates: verification, AML screening, customer lifecycle and transaction monitoring. It leaves as Clear, Flagged, Held for review or Blocked."
       >
@@ -103,17 +102,14 @@ export default function DecisionGate() {
           <polygon points={POST_FRONT.left} fill="#0A6E4D" />
           <polygon points={POST_FRONT.right} fill="#0C855C" />
           <polygon points={POST_FRONT.top} fill="#45D9A4" />
-          <polygon points={BEAM.left} fill="#0A6E4D" />
-          <polygon points={BEAM.right} fill="#0C855C" />
-          <polygon points={BEAM.top} fill="#45D9A4" />
         </g>
 
         <g key={`p${step}`}>
           {PLATES.map((p, i) => (
             <g key={p.name} className={styles.plate} style={{ '--i': i } as CSSProperties}>
-              <polygon points={p.left} fill="#0B2350" stroke="rgba(169,184,211,0.28)" strokeWidth="1" />
-              <polygon points={p.right} fill="#0F2A55" stroke="rgba(169,184,211,0.28)" strokeWidth="1" />
-              <polygon points={p.top} fill="#16306A" stroke="rgba(169,184,211,0.42)" strokeWidth="1" />
+              <polygon points={p.left} fill="#12295A" stroke="rgba(169,184,211,0.45)" strokeWidth="1" />
+              <polygon points={p.right} fill="#183470" stroke="rgba(169,184,211,0.45)" strokeWidth="1" />
+              <polygon points={p.top} fill="#22407D" stroke="rgba(169,184,211,0.7)" strokeWidth="1" />
               <polygon className={styles.lit} points={p.top} fill="#45D9A4" />
             </g>
           ))}

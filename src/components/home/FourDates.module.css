@@ -12,7 +12,7 @@
 .when { font-family: var(--fg-font-sans); font-weight: 800; font-size: 17px; letter-spacing: -0.01em; color: var(--fg-text); font-variant-numeric: tabular-nums; }
 .what { font-size: 15px; line-height: 1.4; color: var(--fg-text-2); }
 .todayMark { position: absolute; left: -1px; top: -46px; width: 2px; height: 92px; background: var(--fg-emerald); }
-.todayMark::after { content: ''; position: absolute; left: -5px; top: 40px; width: 12px; height: 12px; border-radius: 50%; background: var(--fg-emerald); box-shadow: 0 0 0 5px rgba(14, 159, 110, 0.18); }
+.todayMark::after { content: ''; position: absolute; left: -5px; top: 40px; width: 12px; height: 12px; border-radius: 50%; background: var(--fg-emerald); outline: 5px solid rgba(14, 159, 110, 0.18); }
 .todayLabel { position: absolute; top: 54px; left: -1px; display: grid; gap: 4px; width: max-content; padding-left: 10px; border-left: 2px solid var(--fg-emerald); }
 .todayLabel :global(.fg-label) { color: var(--fg-accent); }
 .todayDays { font-size: 15px; color: var(--fg-text-2); }
@@ -25,7 +25,7 @@
   .date, .today { position: relative; top: auto; left: auto; padding: 0 0 26px; }
   .dot { left: -28px; top: 3px; }
   .label, .below .label, .end .label, .date:first-child .label { position: static; text-align: left; max-width: none; }
-  .todayMark { left: -36px; top: 0; width: 18px; height: 2px; }
+  .todayMark { left: -29px; top: 10px; width: 18px; height: 2px; }
   .todayMark::after { left: 3px; top: -5px; }
   .todayLabel { position: static; padding-left: 12px; }
 }

@@ -3,6 +3,7 @@ import Section from '@/components/ui/Section'
 import Em from '@/components/ui/Em'
 import BrowserFrame from '@/components/ui/BrowserFrame'
 import WhatWeDo from '@/components/ui/WhatWeDo'
+import { WHAT_WE_DO_ROWS } from '@/components/product/what-we-do'
 import CtaBand from '@/components/ui/CtaBand'
 import Confirm from '@/components/ui/Confirm'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
@@ -119,7 +120,7 @@ export default function AmlScreeningPage() {
       </Section>
 
       <Section surface="white">
-        <WhatWeDo />
+        <WhatWeDo rows={WHAT_WE_DO_ROWS} />
       </Section>
 
       <Section surface="ledger" label="Related reading">

@@ -3,6 +3,7 @@ import Section from '@/components/ui/Section'
 import Em from '@/components/ui/Em'
 import BrowserFrame from '@/components/ui/BrowserFrame'
 import WhatWeDo from '@/components/ui/WhatWeDo'
+import { WHAT_WE_DO_ROWS } from '@/components/product/what-we-do'
 import CtaBand from '@/components/ui/CtaBand'
 import Confirm from '@/components/ui/Confirm'
 import LeadForm from '@/components/forms/LeadForm'
@@ -168,7 +169,7 @@ export default function VerificationPage() {
           </div>
           <CodePair method="POST" path="/v1/verifications" request={VERIFY_REQUEST} response={VERIFY_RESPONSE} stacked source="From the published API reference. Sandbox test IDs only; the phone number is always masked." />
         </div>
-        <div className={s.whatWeDo}><WhatWeDo /></div>
+        <div className={s.whatWeDo}><WhatWeDo rows={WHAT_WE_DO_ROWS} /></div>
       </Section>
 
       <Section surface="ledger" label="Related reading">

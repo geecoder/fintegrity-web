@@ -5,6 +5,7 @@ import Em from '@/components/ui/Em'
 import StatePill from '@/components/ui/StatePill'
 import BrowserFrame from '@/components/ui/BrowserFrame'
 import WhatWeDo from '@/components/ui/WhatWeDo'
+import { WHAT_WE_DO_ROWS } from '@/components/product/what-we-do'
 import CtaBand from '@/components/ui/CtaBand'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import SoftwareAppJsonLd from '@/components/json-ld/SoftwareAppJsonLd'
@@ -156,7 +157,7 @@ export default function TransactionMonitoringPage() {
       </Section>
 
       <Section surface="ledger">
-        <WhatWeDo />
+        <WhatWeDo rows={WHAT_WE_DO_ROWS} />
       </Section>
 
       <Section surface="white" label="Related reading">

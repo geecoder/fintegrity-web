@@ -86,7 +86,7 @@ export const metadata: Metadata = {
 
 // ── Root layout ────────────────────────────────────────────────────────────
 // Provides the HTML shell, fonts, consent, and analytics for ALL routes
-// (both the marketing site and the Payload admin).
+// (the marketing site).
 //
 // Nav and Footer live in src/app/(site)/layout.tsx so the Payload admin
 // (in src/app/(payload)/) never inherits them.

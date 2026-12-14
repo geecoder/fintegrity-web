@@ -1,0 +1,35 @@
+/* Three ways in: unequal tiles divided by hairlines */
+.ways { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto; border-top: 1px solid var(--fg-text); }
+.wayBulk { grid-row: 1 / span 2; display: grid; gap: 14px; align-content: start; padding: 28px clamp(20px, 3vw, 40px) 28px 0; border-right: 1px solid var(--fg-hair); }
+.way { display: grid; gap: 12px; align-content: start; justify-items: start; padding: 28px 0 28px clamp(20px, 3vw, 40px); border-bottom: 1px solid var(--fg-hair); }
+.way:nth-child(3) { border-bottom: 0; }
+.wayWide { grid-column: 1 / -1; padding-top: 40px; border-top: 1px solid var(--fg-hair); }
+.art { max-width: 460px; margin-top: 8px; }
+@media (max-width: 860px) {
+  .ways { grid-template-columns: minmax(0, 1fr); }
+  .wayBulk { grid-row: auto; border-right: 0; border-bottom: 1px solid var(--fg-hair); padding-right: 0; }
+  .way { padding-left: 0; }
+  .way:nth-child(3) { border-bottom: 1px solid var(--fg-hair); }
+}
+
+/* What is checked */
+.checks { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--fg-hair); }
+.checks li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--fg-hair); align-items: baseline; }
+.checks b { font-family: var(--fg-font-mono); font-weight: 500; font-size: 15px; letter-spacing: 0.04em; color: var(--fg-accent); }
+.checks span { color: var(--fg-text-2); }
+.note { font-size: var(--fg-small); }
+.waitlist { display: grid; gap: 16px; align-content: start; padding-left: clamp(0px, 4vw, 48px); border-left: 1px solid var(--fg-hair); }
+@media (max-width: 960px) { .waitlist { padding: 32px 0 0; border-left: 0; border-top: 1px solid var(--fg-hair); } }
+
+/* One record */
+.record { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; position: relative; }
+.record li { display: grid; gap: 6px; align-content: start; padding: 18px 16px; border: 1px solid var(--fg-hair); margin: 0 -1px -1px 0; background: var(--fg-white); }
+.record b { font-weight: 600; color: var(--fg-text); }
+.record span { font-size: 15px; color: var(--fg-text-2); }
+.recordSource { grid-column: 1 / -1; background: var(--fg-navy) !important; border-color: var(--fg-navy) !important; position: relative; margin-bottom: 28px !important; }
+.recordSource b { color: var(--fg-paper-ink); }
+.recordSource span { color: var(--fg-mist); }
+.recordSource::after { content: ''; position: absolute; left: 50%; bottom: -29px; width: 1px; height: 28px; background: var(--fg-text); }
+@media (max-width: 640px) { .record { grid-template-columns: minmax(0, 1fr); } }
+
+.whatWeDo { margin-top: clamp(56px, 7vw, 96px); }

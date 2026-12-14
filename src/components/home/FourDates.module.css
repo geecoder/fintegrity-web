@@ -1,0 +1,31 @@
+.wrap { display: grid; gap: 40px; }
+.track { list-style: none; margin: 0; padding: 0; position: relative; height: 230px; }
+.track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--fg-text); }
+.date, .today { position: absolute; top: 50%; left: calc(var(--pos) * 100%); }
+.dot { position: absolute; left: -8px; top: -7px; width: 16px; height: 16px; border-radius: 50%; background: var(--fg-ledger); border: 2px solid var(--fg-text); }
+.past .dot { background: var(--fg-text); }
+.date:last-child .dot { background: var(--fg-emerald); border-color: var(--fg-emerald); }
+.label { position: absolute; bottom: 22px; display: grid; gap: 4px; width: max-content; max-width: 190px; }
+.below .label { bottom: auto; top: 22px; }
+.end .label { right: -8px; text-align: right; }
+.date:first-child .label { left: -8px; }
+.when { font-family: var(--fg-font-sans); font-weight: 800; font-size: 17px; letter-spacing: -0.01em; color: var(--fg-text); font-variant-numeric: tabular-nums; }
+.what { font-size: 15px; line-height: 1.4; color: var(--fg-text-2); }
+.todayMark { position: absolute; left: -1px; top: -46px; width: 2px; height: 92px; background: var(--fg-emerald); }
+.todayMark::after { content: ''; position: absolute; left: -5px; top: 40px; width: 12px; height: 12px; border-radius: 50%; background: var(--fg-emerald); outline: 5px solid rgba(14, 159, 110, 0.18); }
+.todayLabel { position: absolute; top: 54px; left: -1px; display: grid; gap: 4px; width: max-content; padding-left: 10px; border-left: 2px solid var(--fg-emerald); }
+.todayLabel :global(.fg-label) { color: var(--fg-accent); }
+.todayDays { font-size: 15px; color: var(--fg-text-2); }
+.todayDays b { font-weight: 800; color: var(--fg-text); }
+.after { max-width: 62ch; font-size: var(--fg-body); color: var(--fg-text-2); }
+
+@media (max-width: 860px) {
+  .track { height: auto; display: grid; gap: 0; padding-left: 28px; }
+  .track::before { left: 7px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; }
+  .date, .today { position: relative; top: auto; left: auto; padding: 0 0 26px; }
+  .dot { left: -28px; top: 3px; }
+  .label, .below .label, .end .label, .date:first-child .label { position: static; text-align: left; max-width: none; }
+  .todayMark { left: -29px; top: 10px; width: 18px; height: 2px; }
+  .todayMark::after { left: 3px; top: -5px; }
+  .todayLabel { position: static; padding-left: 12px; }
+}

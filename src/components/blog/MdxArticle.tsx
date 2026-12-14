@@ -5,7 +5,7 @@ import remarkGfm from 'remark-gfm'
 import rehypeSlug from 'rehype-slug'
 import DaysLeft from '@/components/ui/DaysLeft'
 import Callout from '@/components/ui/Callout'
-import Confirm from '@/components/ui/Confirm'
+import ConfirmPlaceholder from '@/components/ui/Confirm'
 import { BASELINE } from '@/lib/site'
 import type { MdxPost } from '@/lib/mdx'
 import { getSeriesEpisodes } from '@/lib/blog-posts'
@@ -50,7 +50,7 @@ function componentsFor(post: MdxPost) {
     ChecklistCta,
     ProductCta,
     WalkthroughCta,
-    Confirm: ({ children }: { children: ReactNode }) => <Confirm>{textOf(children).trim()}</Confirm>,
+    Confirm: ({ children }: { children: ReactNode }) => <ConfirmPlaceholder>{textOf(children).trim()}</ConfirmPlaceholder>,
   }
 }
 

@@ -1,7 +1,4 @@
 /* ── Prose rhythm ─────────────────────────────────────────────────────── */
-.prose > * + * { margin-top: 22px; }
-.prose > h2 { margin-top: 64px; }
-.prose > h2:first-child { margin-top: 0; }
 
 .h2 {
   margin: 0;
@@ -15,7 +12,6 @@
 }
 
 .p {
-  margin: 0;
   font-size: var(--fg-body);
   line-height: 1.7;
   color: var(--fg-navy-700);
@@ -204,3 +200,8 @@
   line-height: 1.8;
   overflow-x: auto;
 }
+
+/* Block rhythm. Last in the file so it wins over the blocks' own margin: 0. */
+.prose > * + * { margin-top: 22px; }
+.prose > h2 { margin-top: 64px; }
+.prose > h2:first-child { margin-top: 0; }

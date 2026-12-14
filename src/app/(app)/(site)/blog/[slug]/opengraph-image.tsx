@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og'
+import { notFound } from 'next/navigation'
 import { getBlogPost } from '@/lib/blog'
 import { getAllSlugs } from '@/lib/blog-posts'
 import { getMdxPost } from '@/lib/mdx'
@@ -72,6 +73,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params
   const mdx = getMdxPost(slug)
   const legacy = mdx ? undefined : getBlogPost(slug)
+  // Posts held back by the publishing gate get no share image either.
+  if (!mdx && !legacy) notFound()
   const title = mdx?.title ?? legacy?.title ?? 'Fintegrity blog'
   const navy = !mdx || mdx.tone === 'navy'
   const bg = navy ? NAVY : PAPER

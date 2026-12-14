@@ -113,7 +113,7 @@ export default function BaselineReadyHubPage() {
                   <span className={`${styles.num} fg-num`}>{String(p.episode).padStart(2, '0')}</span>
                   <span className={styles.main}>
                     <span className={styles.question}>{p.question}</span>
-                    <span className={styles.title}>{p.title}</span>
+                    {p.servable && <span className={styles.title}>{p.title}</span>}
                   </span>
                   <span className={status === 'Published' ? styles.statusDone : styles.status}>{status}</span>
                 </>

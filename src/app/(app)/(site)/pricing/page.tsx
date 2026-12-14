@@ -20,6 +20,23 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/pricing` },
 }
 
+/**
+ * D6 worked example. A simple, illustrative sample requested by Genesis on 14 December 2026.
+ * The unit rates are made up to show how a quote is built; they are not Fintegrity's prices.
+ */
+const naira = (n: number) => `₦${n.toLocaleString('en-NG')}`
+
+const EXAMPLE_LINES = [
+  { item: 'Transaction monitoring', detail: '500,000 transactions decided × ₦2', amount: 500_000 * 2 },
+  { item: 'AML screening', detail: '25,000 screens (new customers and rescreening) × ₦30', amount: 25_000 * 30 },
+  { item: 'Verification', detail: '20,000 identity checks × ₦50', amount: 20_000 * 50 },
+  { item: 'Customer lifecycle', detail: 'Not used in this example', amount: 0 },
+  { item: 'Users', detail: '6 analyst seats: 5 included, 1 extra × ₦25,000', amount: 25_000 },
+  { item: 'Sandbox', detail: 'Included', amount: 0 },
+]
+const EXAMPLE_MONTHLY = EXAMPLE_LINES.reduce((sum, l) => sum + l.amount, 0)
+const EXAMPLE_ONE_OFF = 1_500_000
+
 const DRIVERS = [
   { title: 'Decision volume', body: 'The main driver. Pricing follows the number of transactions and checks the platform decides on, not the number of people who log in.' },
   { title: 'Products', body: 'Verification, AML screening, transaction monitoring and customer lifecycle. You pay for the ones you use; they share one portal and one customer record.' },
@@ -73,10 +90,36 @@ export default function PricingPage() {
         <div className={styles.twoCol}>
           <div className={styles.stack}>
             <h2 className="fg-h2">What a quote <Em>looks like.</Em></h2>
-            <p className="fg-body">An example for a typical mid-sized payment company, line by line.</p>
+            <p className="fg-body">
+              A made-up mid-sized payment company: 500,000 transactions a month, 20,000 new customers a month, three of the
+              four products and six analysts in the portal. Here is how its quote would be built, line by line.
+            </p>
+            <p className={styles.sampleNote}>
+              <strong>This is a simple sample.</strong> The rates are illustrative, chosen to show how a quote is put together.
+              They are not our prices, and your quote will depend on your own volume and mix.
+            </p>
           </div>
           <div className={styles.example}>
-            <p><Confirm>worked example: volume, products, users and the resulting monthly figure (D6)</Confirm></p>
+            <p className={styles.exampleTag}>Sample quote · illustrative figures</p>
+            <dl className={styles.lines}>
+              {EXAMPLE_LINES.map((l) => (
+                <div key={l.item} className={styles.line}>
+                  <dt className={styles.lineItem}>{l.item}</dt>
+                  <dd className={styles.lineDetail}>{l.detail}</dd>
+                  <dd className={styles.lineAmount}>{naira(l.amount)}</dd>
+                </div>
+              ))}
+              <div className={`${styles.line} ${styles.total}`}>
+                <dt className={styles.lineItem}>Monthly total</dt>
+                <dd className={styles.lineDetail}>Billed monthly</dd>
+                <dd className={styles.lineAmount}>{naira(EXAMPLE_MONTHLY)}</dd>
+              </div>
+              <div className={styles.line}>
+                <dt className={styles.lineItem}>Implementation</dt>
+                <dd className={styles.lineDetail}>One-off: onboarding and rule configuration</dd>
+                <dd className={styles.lineAmount}>{naira(EXAMPLE_ONE_OFF)}</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </Section>

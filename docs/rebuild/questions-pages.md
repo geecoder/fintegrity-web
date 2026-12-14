@@ -39,7 +39,7 @@ Each can be answered in one line. Until then the page shows a visible `{{CONFIRM
 
 ## Pricing (`/pricing`) — D6
 26. Billing currency: naira, dollars or both?
-27. A worked example we can publish (volume, products, users, the resulting monthly figure), or keep "quoted" only and remove the example section?
+27. ~~Worked example~~ Answered 14 Dec 2026: simple illustrative sample on /pricing; see OPEN-QUESTIONS.md.
 
 ## Hub and checklist
 28. Should the checklist PDF be regenerated after compliance review of the dates? Run `node scripts/build-checklist-pdf.mjs` against a running site and commit the new PDF.

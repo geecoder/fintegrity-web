@@ -11,7 +11,7 @@ Answer each in one line (write the answer under the question, or tell Claude Cod
 | D3 | Endpoint and docs URL | Samples now match the published docs: `POST /oauth/token`, then `POST /v1/transactions`. The one docs link is `https://api.dev.getfintegrity.com/docs` (the only one that loads). Is there a production docs host to switch to? |
 | D4 | Founder bios, byline | Genesis is the series author; monograms, no photos. Confirmed: Genesis Enwenyeokwu, Co-founder & CEO; Daniel Adebeshin, Co-founder & CTO. **Needed:** short bios for both. |
 | D5 | "Live in production", product availability, real figures | Nothing unconfirmed is claimed; each shows as a placeholder. **Needed:** answers in the lists below. |
-| D6 | Starting price, currency | Pricing still says "quoted"; worked example and currency are placeholders. |
+| D6 | Starting price, currency | Pricing still says "quoted". Illustrative sample quote added 14 Dec 2026, in naira; billing currency still a placeholder. |
 | D7 | Demo response time, who runs the call | Answered 14 Dec 2026: Genesis runs demo calls; reply within 2 business days. |
 | D8 | Eight areas vs "12 requirements" | Old post left unchanged and flagged. Decide before approving any series article. |
 | D9 | Publish all ten at once or weekly | All ten are built and held behind the review gate; each goes live when its line is set to `reviewStatus: approved`. |
@@ -100,7 +100,7 @@ Each can be answered in one line. Until then the page shows a visible `{{CONFIRM
 
 ## Pricing (`/pricing`) — D6
 26. Billing currency: naira, dollars or both?
-27. A worked example we can publish (volume, products, users, the resulting monthly figure), or keep "quoted" only and remove the example section?
+27. ~~Worked example~~ Answered 14 Dec 2026: show a simple sample, clearly labelled as illustrative. The rates on /pricing (₦2 per transaction, ₦30 per screen, ₦50 per identity check, ₦25,000 per extra seat, ₦1.5m implementation) are made up. Genesis to check they are not misleadingly low or high.
 
 ## Hub and checklist
 28. Should the checklist PDF be regenerated after compliance review of the dates? Run `node scripts/build-checklist-pdf.mjs` against a running site and commit the new PDF.

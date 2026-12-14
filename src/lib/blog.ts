@@ -1,4 +1,11 @@
-export type BlogCategory = 'Compliance' | 'Product' | 'Regulation' | 'Engineering'
+/**
+ * The 13 posts written before the 2027 rebuild. Bodies are typed block arrays
+ * in src/content/blog/*.ts rendered by ArticleBody. Client-safe: listings that
+ * mix these with the MDX posts live in src/lib/blog-posts.ts (server only).
+ */
+import type { BlogCategory } from './blog-types'
+
+export type { BlogCategory }
 
 export interface BlogPost {
   slug: string

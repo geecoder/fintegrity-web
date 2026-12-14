@@ -55,7 +55,9 @@ function decisionFromCode(code: string): DecisionState | null {
 }
 
 export default function ArticleBody({ blocks }: Props) {
-  let quoteIndex = 0
+  // Alternate quote styles by position among quotes (computed up front, no mutation during render).
+  const quoteOrder = new Map<number, number>()
+  blocks.forEach((b, i) => { if (b.type === 'quote') quoteOrder.set(i, quoteOrder.size) })
 
   return (
     <div className={styles.prose}>
@@ -100,8 +102,7 @@ export default function ArticleBody({ blocks }: Props) {
             )
 
           case 'quote': {
-            const isNavy = quoteIndex % 2 === 1
-            quoteIndex += 1
+            const isNavy = (quoteOrder.get(i) ?? 0) % 2 === 1
             return (
               <blockquote key={i} className={isNavy ? styles.quoteNavy : styles.quoteBone}>
                 <p>{renderInline(block.text)}</p>

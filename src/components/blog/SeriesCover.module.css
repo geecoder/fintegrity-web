@@ -1,0 +1,92 @@
+/* Baseline Ready cover. Sizes follow the cover's own width (container query),
+   so the same markup works as the article header and as a listing tile. */
+.cover {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  color: var(--fg-text);
+  overflow: hidden;
+}
+.hero { padding: 0; background: transparent; }
+.card {
+  height: 100%;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--fg-hair);
+  border-radius: var(--fg-r-1);
+}
+.card.light { background: var(--fg-ledger); }
+
+.grid { display: grid; gap: 28px; flex: 1; }
+
+.left { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+.series {
+  font-family: var(--fg-font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(16px, 3.4cqi, 26px);
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--fg-hair);
+}
+
+.titleBlock { display: grid; gap: 14px; }
+.title {
+  font-family: var(--fg-font-serif);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.06;
+  font-size: clamp(22px, 7.2cqi, 56px);
+  color: var(--fg-text);
+  text-wrap: balance;
+}
+.question {
+  font-size: clamp(15px, 3cqi, 22px);
+  line-height: 1.4;
+  color: var(--fg-text-2);
+  max-width: 40ch;
+}
+
+.right { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.days { display: flex; align-items: flex-end; gap: 10px; margin: 0; }
+.figure {
+  font-family: var(--fg-font-sans);
+  font-weight: 800;
+  font-size: clamp(56px, 22cqi, 212px);
+  line-height: 0.76;
+  letter-spacing: -0.065em;
+  color: var(--fg-text);
+}
+.unit {
+  font-family: var(--fg-font-serif);
+  font-style: italic;
+  font-size: clamp(18px, 4.4cqi, 36px);
+  color: var(--fg-em-color);
+  padding-bottom: 2px;
+}
+.bar { height: 6px; background: var(--fg-emerald); margin-top: 16px; }
+.to { margin-top: 12px; font-size: clamp(13px, 2.4cqi, 19px); font-weight: 600; color: var(--fg-text-2); }
+
+.segments { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.seg, .segOn { height: 4px; border-radius: 1px; background: var(--fg-hair); }
+.segOn { background: var(--fg-accent); }
+
+/* Card tiles: title smaller, figure smaller, no question. */
+.card .title { font-size: clamp(19px, 8cqi, 28px); line-height: 1.12; }
+.card .figure { font-size: clamp(44px, 22cqi, 72px); }
+.card .question { display: none; }
+.card .series { font-size: 15px; padding-bottom: 10px; }
+.card .to { font-size: 12.5px; }
+.card .bar { height: 4px; margin-top: 10px; }
+.card .left { gap: 18px; }
+
+/* Wide: the two-column layout of the 1200 x 630 board. */
+@container (min-width: 720px) {
+  .hero .grid { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); column-gap: 56px; }
+  .hero .left { justify-content: space-between; gap: 48px; }
+  .hero .right { padding-bottom: 4px; }
+  .hero .bar { margin-right: calc(-1 * var(--fg-pad-x)); }
+  .hero .title { font-size: clamp(36px, 5cqi, 56px); }
+  .hero .figure { font-size: clamp(120px, 17cqi, 212px); }
+}

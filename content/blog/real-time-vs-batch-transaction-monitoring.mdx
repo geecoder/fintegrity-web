@@ -1,0 +1,70 @@
+---
+title: "Real-time vs batch transaction monitoring: what \"near real time\" means in practice"
+seoTitle: "Real-time vs batch transaction monitoring"
+description: "In many institutions monitoring first sees a transfer the morning after. What the CBN's real time or near real time expectation means in practice."
+slug: real-time-vs-batch-transaction-monitoring
+series: baseline-ready
+episode: 2
+question: "Does your monitoring look before the money moves?"
+emphasis: "near real time"
+category: Compliance
+author: genesis-enwenyeokwu
+publishedAt: "2026-12-14"
+contentType: regulatory
+reviewStatus: pending
+cta: checklist
+product: transaction-monitoring
+tone: navy
+figures: [product-transaction-monitoring]
+related: [real-time-vs-batch-aml]
+---
+
+A transfer between two Nigerian accounts completes in seconds. In many institutions, the first time any monitoring system looks at that transfer is the following morning, when an overnight report runs.
+
+{/* NEEDS COMPLIANCE REVIEW: real time or near real time expectation; non-bank deadline */}
+That gap is the subject of this article. The CBN Baseline Standards expect automated monitoring in real time or near real time, and <DaysLeft /> days remain for non-bank institutions to get there.
+
+## How batch monitoring works
+
+Batch monitoring was designed for a slower system. Transactions are collected through the day, loaded into a monitoring tool overnight, and checked against rules. Analysts arrive to a list of alerts about yesterday.
+
+Nothing is wrong with the rules. The problem is the order of events: the money has gone before the question is asked.
+
+## What changes when the check comes first
+
+When monitoring sits in the payment path, the system has options a report never has. It can let the payment through. It can let it through and mark it for review. It can pause it until a person decides. It can stop it.
+
+Fintegrity's transaction monitoring returns exactly those four answers on every transaction: Clear, Flagged, Held for review or Blocked. The first two let money move. The last two do not.
+
+<Figure src="product-transaction-monitoring" alt="Illustration titled Transaction monitoring: a decision before the money moves. Payments travel along a rail and stop at a gate, where one is held and the rest pass." caption="Transaction monitoring: a decision before the money moves." />
+
+## The latency question
+
+The usual objection is speed. Customers expect instant transfers, and nobody wants a compliance check to slow them down.
+
+It is a fair concern with a practical answer. Most transactions are routine and should clear without a person ever seeing them. A real-time system earns its place on the small share that are not routine, and on those a short pause is the point.
+
+## Near real time is not a loophole
+
+{/* NEEDS COMPLIANCE REVIEW: interpretation of "near real time" */}
+"Near real time" allows for checks that complete moments after a transaction, where checking before is not technically possible. It does not describe a report that runs the next day. If the delay is measured in hours, the system is a batch system.
+
+## This week's self-test
+
+<SelfTest>
+1. Pick yesterday's largest outgoing transaction.
+2. Find the moment your monitoring first looked at it.
+3. Was that before or after the money moved?
+
+If it was after, you have a reporting tool, not a control.
+</SelfTest>
+
+<ChecklistCta>
+**Download the Baseline Ready checklist** to work through all 10 questions with your team.
+</ChecklistCta>
+
+<SeriesNav />
+
+---
+
+*Fintegrity provides technology, not legal or compliance advice.*

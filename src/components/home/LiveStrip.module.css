@@ -100,3 +100,12 @@
   .strip { animation: none; opacity: 1; }
   .bar { animation: none; height: 40% !important; }
 }
+
+.staticLine {
+  font-family: var(--fg-font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #0A1F44;
+  max-width: 26ch;
+}

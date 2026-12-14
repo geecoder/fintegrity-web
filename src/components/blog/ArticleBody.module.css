@@ -33,7 +33,7 @@
 /* ── Numbered points — mono 01/02/03 gutter ──────────────────────────── */
 .numberedList { display: flex; flex-direction: column; gap: 18px; }
 
-.numberedRow { display: grid; grid-template-columns: 26px 1fr; gap: 12px; }
+.numberedRow { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
 
 .numberedIndex {
   font-family: var(--fg-font-mono);
@@ -42,13 +42,13 @@
   padding-top: 6px;
 }
 
-.numberedText { margin: 0; font-size: 17px; line-height: 1.65; color: var(--fg-navy-700); }
+.numberedText { overflow-wrap: anywhere; margin: 0; font-size: 17px; line-height: 1.65; color: var(--fg-navy-700); }
 .numberedText strong { font-weight: 600; color: var(--fg-navy); }
 
 /* ── Plain bullet list ────────────────────────────────────────────────── */
 .bulletList { display: flex; flex-direction: column; gap: 18px; list-style: none; padding: 0; margin: 0; }
 
-.bulletRow { display: grid; grid-template-columns: 26px 1fr; gap: 12px; }
+.bulletRow { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
 
 .bulletMarker {
   width: 6px;

@@ -7,8 +7,10 @@ import styles from './page.module.css'
 export const metadata: Metadata = {
   title: 'Case studies',
   description:
-    'How Fintegrity design partners are building defensible compliance infrastructure and satisfying CBN AML/CFT requirements in production.',
+    'Illustrative examples of the compliance problems Fintegrity is built to solve for Nigerian fintechs and banks.',
   alternates: { canonical: 'https://www.getfintegrity.com/case-studies' },
+  // Examples are illustrative, not named customers: keep out of search.
+  robots: { index: false, follow: true },
 }
 
 // Verbatim from the live /case-studies page — content is a deliberate
@@ -60,8 +62,8 @@ export default function CaseStudiesPage() {
           <div className={styles.eyebrow}>Case studies</div>
           <h1 className={styles.h1}>Compliance infrastructure in the wild</h1>
           <p className={styles.lede}>
-            How Fintegrity design partners are building defensible compliance infrastructure and satisfying CBN
-            AML/CFT requirements in production.
+            Illustrative examples of the problems Fintegrity is built to solve. They describe typical
+            institutions, not named customers, and the figures are illustrative.
           </p>
         </div>
       </header>
@@ -72,12 +74,9 @@ export default function CaseStudiesPage() {
             {CASE_STUDIES.map((cs) => (
               <article className={styles.card} key={cs.title}>
                 <div>
-                  <span className={styles.kicker}>{cs.kicker}</span>
+                  <span className={styles.kicker}>{cs.kicker} · Illustrative example</span>
                   <h2 className={styles.cardTitle}>{cs.title}</h2>
                   <p className={styles.cardBody}>{cs.body}</p>
-                  <span className={styles.readMore}>
-                    Read case study <span aria-hidden="true">→</span>
-                  </span>
                 </div>
 
                 <div className={styles.stats}>

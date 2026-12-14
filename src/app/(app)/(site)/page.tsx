@@ -128,7 +128,7 @@ export default function HomePage() {
               <div className={styles.cardFooter}>
                 <span className={`${styles.statePill} ${styles.stateClear}`}>CLEAR</span>
                 <span className={`${styles.statePill} ${styles.stateFlagged}`}>FLAGGED</span>
-                <span className={`${styles.statePill} ${styles.stateHeld}`}>HELD</span>
+                <span className={`${styles.statePill} ${styles.stateHeld}`}>HELD_FOR_REVIEW</span>
                 <span className={`${styles.statePill} ${styles.stateBlocked}`}>BLOCKED</span>
               </div>
             </div>

@@ -1,13 +1,4 @@
-'use client'
-
-import { useEffect, useState } from 'react'
 import styles from './LiveStrip.module.css'
-
-// HERO-SPEC.md §5.2 — reproduce this behaviour exactly. Start value 128409,
-// step every 900ms by 1-4 inclusive, en-US grouping. This is sandbox
-// telemetry, never production volume — the caption says so on purpose.
-const START = 128409
-const INTERVAL_MS = 900
 
 const BARS: { color: string; delayMs: number }[] = [
   { color: '#0E9F6E', delayMs: 0 },
@@ -25,30 +16,16 @@ const BARS: { color: string; delayMs: number }[] = [
 const LEGEND: { label: string; dot: string }[] = [
   { label: 'CLEAR', dot: '#0E9F6E' },
   { label: 'FLAGGED', dot: '#B48A2E' },
-  { label: 'HELD', dot: '#B4472B' },
+  { label: 'HELD_FOR_REVIEW', dot: '#B4472B' },
   { label: 'BLOCKED', dot: '#9B2C2C' },
 ]
 
 export default function LiveStrip() {
-  const [decided, setDecided] = useState(START)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const timer = setInterval(() => {
-      setDecided((n) => n + 1 + Math.floor(Math.random() * 4))
-    }, INTERVAL_MS)
-    return () => clearInterval(timer)
-  }, [])
-
   return (
     <div className={styles.strip}>
-      <div className={styles.cell} aria-label="Decisions evidenced in sandbox, updating live">
-        <div className={styles.counterRow}>
-          <span className={`${styles.counter} fg-num`} aria-hidden="true">{decided.toLocaleString('en-US')}</span>
-          <span className={styles.counterArrow} aria-hidden="true">▲</span>
-        </div>
-        <div className={styles.caption}>decisions evidenced in sandbox</div>
+      <div className={styles.cell}>
+        <div className={styles.staticLine}>Every decision, written to an append-only evidence trail.</div>
+        <div className={styles.caption}>Four outcomes, one record</div>
       </div>
 
       <div className={styles.divider} />

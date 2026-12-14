@@ -6,7 +6,7 @@ import TrackedLink from '@/components/analytics/TrackedLink'
 import styles from './page.module.css'
 
 export const metadata: Metadata = {
-  title: 'Compliance Decision API — Fintegrity',
+  title: 'Compliance Decision API',
   description:
     'One call. Four states. A record you can defend. POST /v1/decide returns a synchronous, idempotent compliance decision with the evidence already written.',
   alternates: {

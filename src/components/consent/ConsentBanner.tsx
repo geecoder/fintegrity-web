@@ -7,8 +7,8 @@
  *   - The lib/consent.ts module handles storage, GTM Consent Mode, and broadcasting.
  *
  * On first visit: banner appears.
- * After choice: banner hides; a small "Cookie preferences" affordance remains.
- * Returns to show on clicking the affordance.
+ * After choice: banner hides. Preferences reopen from the footer "Cookie Settings" link
+ * and /cookie-settings (the floating button overlapped footer and mobile content).
  */
 
 import { useState, useEffect } from 'react'
@@ -30,7 +30,6 @@ export default function ConsentBanner() {
   const [panel, setPanel] = useState<Panel>('hidden')
   const [analyticsOn, setAnalyticsOn] = useState(false)
   const [advertisingOn, setAdvertisingOn] = useState(false)
-  const [showAffordance, setShowAffordance] = useState(false)
 
   // Hydrate consent state on mount
   useEffect(() => {
@@ -43,7 +42,6 @@ export default function ConsentBanner() {
       if (stored.analytics === 'granted') initMixpanel()
       setAnalyticsOn(stored.analytics === 'granted')
       setAdvertisingOn(stored.advertising === 'granted')
-      setShowAffordance(true)
     } else {
       setPanel('banner')
     }
@@ -75,7 +73,6 @@ export default function ConsentBanner() {
     setAnalyticsOn(analytics)
     setAdvertisingOn(advertising)
     setPanel('hidden')
-    setShowAffordance(true)
   }
 
   function openSettings() {
@@ -85,7 +82,6 @@ export default function ConsentBanner() {
       setAdvertisingOn(stored.advertising === 'granted')
     }
     setPanel('customize')
-    setShowAffordance(false)
   }
 
   // Lets the footer's "Cookie Settings" link (and any other page) reopen the
@@ -133,7 +129,6 @@ export default function ConsentBanner() {
                 onClick={() => {
                   const stored = getStoredConsent()
                   setPanel(stored ? 'hidden' : 'banner')
-                  setShowAffordance(!!stored)
                 }}
               >
                 ✕
@@ -193,12 +188,6 @@ export default function ConsentBanner() {
         </div>
       )}
 
-      {/* ── Persistent Cookie Settings affordance ── */}
-      {showAffordance && panel === 'hidden' && (
-        <button className={styles.affordance} onClick={openSettings} aria-label="Open cookie preferences">
-          Cookie preferences
-        </button>
-      )}
     </>
   )
 }

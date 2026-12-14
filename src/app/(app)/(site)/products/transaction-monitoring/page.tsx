@@ -4,7 +4,7 @@ import PipelineInfographic from '@/components/product/PipelineInfographic'
 import styles from './page.module.css'
 
 export const metadata: Metadata = {
-  title: 'Transaction monitoring — Fintegrity',
+  title: 'Transaction monitoring',
   description:
     'Real-time AML transaction monitoring for financial institutions. Every transaction is evaluated before money moves — with evidence assembled automatically.',
   alternates: { canonical: 'https://www.getfintegrity.com/products/transaction-monitoring' },

@@ -33,6 +33,6 @@
     "typescript": "^5"
   },
   "engines": {
-    "node": ">=20.18.3 <21"
+    "node": "26.x"
   }
 }

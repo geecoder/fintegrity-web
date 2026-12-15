@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Suspense } from 'react'
-import { Lora, Inter, JetBrains_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import ConsentBanner from '@/components/consent/ConsentBanner'
 import PageViewTracker from '@/components/analytics/PageViewTracker'
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import './globals.css'
 
 // ── Fonts ──────────────────────────────────────────────────────────────────
-// Self-hosted through next/font, only the weights the brand sheet uses.
+// Self-hosted from ./fonts (latin subset, woff2, SIL Open Font Licence), so the build never
+// fetches from Google Fonts. Only the weights the brand sheet uses.
 // Lora: headlines (600) and the one italic emerald phrase (italic 400/500).
-// Inter: text (400/500), labels (600), figures (800). JetBrains Mono: labels, code.
-const lora = Lora({ subsets: ['latin'], variable: '--font-lora', display: 'swap', weight: ['600'], style: ['normal'] })
+// Inter (variable): text (400/500), labels (600), figures (800). JetBrains Mono: labels, code.
+const lora = localFont({ src: './fonts/lora-600.woff2', weight: '600', style: 'normal', variable: '--font-lora', display: 'swap', adjustFontFallback: 'Times New Roman' })
 // Italic is a separate instance so its file is preloaded too: hero lead lines are italic.
-const loraItalic = Lora({ subsets: ['latin'], variable: '--font-lora-italic', display: 'swap', weight: ['400', '500'], style: ['italic'], preload: true })
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', weight: ['400', '500', '600', '800'] })
-const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', weight: ['500'] })
+const loraItalic = localFont({ src: './fonts/lora-italic-400-500.woff2', weight: '400 500', style: 'italic', variable: '--font-lora-italic', display: 'swap', preload: true, adjustFontFallback: 'Times New Roman' })
+const inter = localFont({ src: './fonts/inter-400-800.woff2', weight: '400 800', style: 'normal', variable: '--font-inter', display: 'swap', adjustFontFallback: 'Arial' })
+const jetbrainsMono = localFont({ src: './fonts/jetbrains-mono-500.woff2', weight: '500', style: 'normal', variable: '--font-mono', display: 'swap', adjustFontFallback: false })
 
 // ── GTM ────────────────────────────────────────────────────────────────────
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID

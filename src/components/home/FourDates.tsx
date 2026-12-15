@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { BASELINE } from '@/lib/site'
-import { daysUntil, formatDate } from '@/components/ui/DaysLeft'
+import DaysLeft, { daysUntil, formatDate } from '@/components/ui/DaysLeft'
 import PlayWhenVisible from '@/components/motion/PlayWhenVisible'
 import styles from './FourDates.module.css'
 
@@ -37,7 +37,7 @@ export default function FourDates() {
               <span className={styles.todayMark} aria-hidden="true" />
               <span className={styles.todayLabel}>
                 <span className="fg-label">Today · {today}</span>
-                <span className={styles.todayDays}><b className="fg-num">{left.toLocaleString('en-GB')}</b> days to {formatDate(BASELINE.othersDeadline)}</span>
+                <span className={styles.todayDays}><b><DaysLeft to={BASELINE.othersDeadline} /></b> days to {formatDate(BASELINE.othersDeadline)}</span>
               </span>
             </li>
           ) : (

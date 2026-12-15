@@ -1,5 +1,5 @@
 import { BASELINE } from '@/lib/site'
-import { formatDate, daysUntil } from '@/components/ui/DaysLeft'
+import DaysLeft, { formatDate, daysUntil } from '@/components/ui/DaysLeft'
 import PlayWhenVisible from '@/components/motion/PlayWhenVisible'
 import styles from './Hub.module.css'
 
@@ -25,7 +25,7 @@ export default function FourDates() {
             <p className={styles.dateWhat}>{r.what}</p>
             <p className={styles.dateNote}>
               {r.note}
-              {!past && <> <span className="fg-num">{left.toLocaleString('en-GB')}</span> days from today.</>}
+              {!past && <> <DaysLeft to={r.date} /> days from today.</>}
             </p>
           </li>
         )

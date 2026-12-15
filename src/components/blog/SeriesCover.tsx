@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { BASELINE } from '@/lib/site'
 import { BASELINE_READY, episodeLabel } from '@/lib/blog-series'
-import { daysUntil, formatDate } from '@/components/ui/DaysLeft'
+import DaysLeft, { daysUntil, formatDate } from '@/components/ui/DaysLeft'
 import styles from './SeriesCover.module.css'
 
 interface SeriesCoverProps {
@@ -58,9 +58,7 @@ export default function SeriesCover({
         </div>
         <div className={styles.right}>
           <p className={styles.days}>
-            <span className={`${styles.figure} fg-num`} data-days-left={BASELINE.othersDeadline}>
-              {days.toLocaleString('en-GB')}
-            </span>
+            <span className={styles.figure}><DaysLeft to={BASELINE.othersDeadline} /></span>
             <span className={styles.unit}>{days === 1 ? 'day' : 'days'}</span>
           </p>
           <div className={styles.bar} aria-hidden="true" />

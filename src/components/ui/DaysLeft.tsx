@@ -1,4 +1,5 @@
 import { BASELINE } from '@/lib/site'
+import LiveDays from './LiveDays'
 
 const DAY = 24 * 60 * 60 * 1000
 
@@ -12,17 +13,11 @@ export function daysUntil(isoDate: string, now: Date = new Date()): number {
 }
 
 /**
- * Server component: the live number of days to a deadline. Routes that use it
- * export `revalidate = 3600` so the figure never goes stale.
+ * The number of days to a deadline. Rendered on the server (routes revalidate hourly) and
+ * kept current in the browser by LiveDays, which rolls over at midnight Lagos time.
  */
 export default function DaysLeft({ to = BASELINE.othersDeadline, unit = false }: { to?: string; unit?: boolean }) {
-  const n = daysUntil(to)
-  return (
-    <span className="fg-num" data-days-left={to}>
-      {n.toLocaleString('en-GB')}
-      {unit ? (n === 1 ? ' day' : ' days') : ''}
-    </span>
-  )
+  return <LiveDays to={to} initial={daysUntil(to)} unit={unit} />
 }
 
 export function formatDate(iso: string): string {

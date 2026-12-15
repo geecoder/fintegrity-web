@@ -5,7 +5,7 @@
  *
  * Env vars (Vercel → Settings → Environment Variables):
  *   NEXT_PUBLIC_HUBSPOT_PORTAL_ID              shared portal ID (already set for the demo form)
- *   HUBSPOT_CHECKLIST_FORM_ID                  /baseline-ready, hub and series checklist forms
+ *   HUBSPOT_CHECKLIST_FORM_ID                  hub and series checklist forms
  *   HUBSPOT_SANDBOX_FORM_ID                    /sandbox
  *   HUBSPOT_FOUNDING_PARTNERS_FORM_ID          /founding-partners
  *   HUBSPOT_VERIFICATION_WAITLIST_FORM_ID      /products/verification "Tell us where you operate"

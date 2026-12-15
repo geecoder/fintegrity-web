@@ -12,9 +12,11 @@ import SoftwareAppJsonLd from '@/components/json-ld/SoftwareAppJsonLd'
 import ProductHero from '@/components/product/ProductHero'
 import ExaminerQuestion from '@/components/product/ExaminerQuestion'
 import RelatedReading, { READING } from '@/components/product/RelatedReading'
-import CodePair from '@/components/product/CodeSample'
+import CodePair, { CodeBlock } from '@/components/product/CodeSample'
+import ApiSteps from '@/components/product/ApiSteps'
+import ButtonLink from '@/components/ui/ButtonLink'
 import DocsLink from '@/components/product/DocsLink'
-import { DECISION_ACTIONS, TX_REQUEST_CURL, TX_RESPONSE_HELD } from '@/components/product/api-samples'
+import { DECISION_ACTIONS, SANDBOX_HOST, TOKEN_REQUEST, TOKEN_RESPONSE, TX_REQUEST_CURL, TX_RESPONSE_HELD } from '@/components/product/api-samples'
 import ProdTransactionMonitoring from '@/components/illustrations/ProdTransactionMonitoring'
 import IsoSteps from '@/components/illustrations/IsoSteps'
 import AlertQueue from '@/components/portal/AlertQueue'
@@ -44,6 +46,26 @@ const STEPS = [
   { title: 'The record stays', tag: 'screening_id', body: 'Every screening, alert and case is recorded before the answer returns to your system.' },
 ]
 
+const SWITCH = `switch (result.system_action) {
+  case 'COMPLETE':
+    return payments.complete(payment.id)
+  case 'HOLD_UNTIL_CLEARED':
+    return payments.hold(payment.id)
+  case 'REJECT':
+    return payments.reject(payment.id)
+  default:
+    return payments.hold(payment.id) // unknown value: fail safe
+}`
+
+const ALERT_STATES = [
+  { state: 'In Review', payment: 'Keep holding' },
+  { state: 'Escalated', payment: 'Keep holding' },
+  { state: 'Rejected (false positive)', payment: 'Release once every alert on it is cleared' },
+  { state: 'Accepted (suspicious)', payment: 'Do not release. Reject or return it under your procedure' },
+]
+
+const EVENTS = ['transaction.decision', 'alert.created', 'alert.state_changed', 'case.state_changed', 'verification.completed', 'verification.batch.completed']
+
 export default function TransactionMonitoringPage() {
   return (
     <>
@@ -52,7 +74,7 @@ export default function TransactionMonitoringPage() {
         name="Fintegrity Transaction Monitoring"
         path={PATH}
         description={DESCRIPTION}
-        features={['Pre-settlement screening with POST /v1/transactions', 'Four decisions: CLEAR, FLAGGED, HELD_FOR_REVIEW, BLOCKED', 'Rules and thresholds per currency stream and customer segment', 'Alert queue and case management', 'Webhooks for decisions, alerts and cases', 'Batch screening for settled transactions']}
+        features={['Decision API: OAuth 2.0 client credentials and POST /v1/transactions', 'System actions: COMPLETE, HOLD_UNTIL_CLEARED, REJECT', 'Idempotent retries with Idempotency-Key', 'Pre-settlement screening with POST /v1/transactions', 'Four decisions: CLEAR, FLAGGED, HELD_FOR_REVIEW, BLOCKED', 'Rules and thresholds per currency stream and customer segment', 'Alert queue and case management', 'Signed webhooks for decisions, alerts and cases', 'Batch screening for settled transactions']}
       />
 
       <ProductHero
@@ -143,17 +165,61 @@ export default function TransactionMonitoringPage() {
         </div>
       </Section>
 
-      <Section surface="white" index="06" label="For engineers">
-        <div className={p.split}>
-          <div className={p.stack}>
-            <h2 className="fg-h2">The request and <Em>the response</Em>.</h2>
-            <p className="fg-body">Authenticate with OAuth client credentials, send three objects (transaction, customer, counterparty), and act on <code className={p.codeInline}>system_action</code>. Retries with the same Idempotency-Key return the original result.</p>
-            <div className={p.links}>
-              <Link href={`${PATH}/decision-api`} className="fg-arrow-link">The decision API, step by step <span aria-hidden="true">→</span></Link>
-              <DocsLink location="tm-engineers" />
-            </div>
+      {/* The Decision API lives here: /products/transaction-monitoring/decision-api redirects to #decision-api. */}
+      <Section surface="white" index="06" label="Decision API · for engineers" id="decision-api">
+        <div className={p.head}>
+          <h2 className="fg-h2">One call. <Em>One instruction.</Em></h2>
+          <p className="fg-body">
+            Integrate once: the same API and credential serve all four products, so adding verification or screening later needs no new
+            integration. Send each transaction before it settles and act on the <code className={p.codeInline}>system_action</code> that comes
+            back. Four steps, all from the published API reference.
+          </p>
+        </div>
+        <ApiSteps
+          steps={[
+            {
+              label: 'Authenticate', tag: 'POST /oauth/token',
+              title: <>Exchange your credential for <Em>a token</Em>.</>,
+              body: <p>OAuth 2.0 client credentials. The token lasts an hour. The credential decides the environment: sandbox secrets start <code>fk_test_</code>, production secrets <code>fk_live_</code>.</p>,
+              panel: <CodePair method="POST" path="/oauth/token" request={TOKEN_REQUEST} response={TOKEN_RESPONSE} stacked />,
+            },
+            {
+              label: 'Send the payment', tag: 'POST /v1/transactions',
+              title: <>Send it <Em>before it settles</Em>.</>,
+              body: <><p>Three objects: <code>transaction</code>, <code>customer</code> and <code>counterparty</code>. Amounts are in naira, not kobo.</p><p>Retries with the same <code>Idempotency-Key</code> return the original result. The screening, its alerts and any case are recorded before the response returns.</p></>,
+              panel: <CodePair method="POST" path="/v1/transactions" request={TX_REQUEST_CURL} response={TX_RESPONSE_HELD} stacked source="The docs’ own example: a structuring rule holds an outbound NIP transfer in the sandbox." />,
+            },
+            {
+              label: 'Act on the answer', tag: 'system_action',
+              title: <>Your system reads <Em>one field</Em>.</>,
+              body: <><p>When several rules fire, the strongest wins: BLOCKED, then HELD_FOR_REVIEW, then FLAGGED, then CLEAR.</p><p>Treat any value you do not recognise as a hold.</p></>,
+              panel: <CodeBlock label="Your payment handler" meta="Node.js" code={SWITCH} />,
+            },
+            {
+              label: 'Release from a person', tag: 'alert.state_changed',
+              title: <>A release comes from <Em>a person</Em>.</>,
+              body: <><p>A held payment waits for your analysts. Release when every alert on it is Rejected; if any is Accepted, it is not released.</p><p>Missed a webhook? <code>GET /v1/alerts/{'{alert_id}'}</code> always has the current state.</p></>,
+              panel: (
+                <div className="fg-table-wrap">
+                  <table className="fg-table">
+                    <thead><tr><th scope="col">Alert state</th><th scope="col">Your held payment</th></tr></thead>
+                    <tbody>{ALERT_STATES.map((a) => (<tr key={a.state}><td>{a.state}</td><td>{a.payment}</td></tr>))}</tbody>
+                  </table>
+                </div>
+              ),
+            },
+          ]}
+        />
+        <div className={p.envStrip}>
+          <dl className={p.envList}>
+            <div><dt>Sandbox</dt><dd><code>{SANDBOX_HOST.replace('https://', '')}</code> · <code>fk_test_</code></dd></div>
+            <div><dt>Production</dt><dd><code>api.getfintegrity.com</code> · <code>fk_live_</code></dd></div>
+            <div><dt>Webhooks</dt><dd>{EVENTS.length} signed events, from <code>transaction.decision</code> to <code>case.state_changed</code></dd></div>
+          </dl>
+          <div className={p.links}>
+            <ButtonLink href="/sandbox" location="tm-api">Get sandbox access</ButtonLink>
+            <DocsLink location="tm-api">Read the full API reference</DocsLink>
           </div>
-          <CodePair method="POST" path="/v1/transactions" request={TX_REQUEST_CURL} response={TX_RESPONSE_HELD} stacked source="From the published API reference. Sandbox host, NGN stream, amounts in naira." />
         </div>
       </Section>
 

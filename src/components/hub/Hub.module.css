@@ -56,3 +56,28 @@
 .pathLink { display: inline-block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--fg-text-2); text-decoration: underline; text-decoration-color: var(--fg-hair); text-underline-offset: 3px; }
 .pathLink:hover { color: var(--fg-text); text-decoration-color: var(--fg-emerald); }
 .pathMore { margin-top: 28px; }
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+/* Dates: the line draws down, each date arrives in order; the final deadline keeps a slow pulse. */
+.date::before { transform-origin: top; transition: transform 600ms var(--fg-ease); transition-delay: calc(var(--i) * 260ms + 200ms); }
+.dateNode, .date > p { transition: opacity 420ms var(--fg-ease), transform 420ms var(--fg-ease); transition-delay: calc(var(--i) * 260ms); }
+:global(.fg-js) .dates:not([data-inview]) .date::before { transform: scaleY(0); }
+:global(.fg-js) .dates:not([data-inview]) .dateNode { opacity: 0; transform: scale(0.4); }
+:global(.fg-js) .dates:not([data-inview]) .date > p { opacity: 0; transform: translateX(-10px); }
+.dateFinal .dateNode::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--fg-accent); opacity: 0; animation: hubPulse 2.6s var(--fg-ease) 1.6s infinite; }
+@keyframes hubPulse { 0% { opacity: .8; transform: scale(.6); } 80%, 100% { opacity: 0; transform: scale(1.5); } }
+.dates[data-paused] .dateNode::after { animation-play-state: paused; }
+
+/* Coverage map: a scan runs down the eight rows; each arrow fires as its row lights. */
+.mapRow { animation: mapScan 6.4s var(--fg-ease) infinite; animation-delay: calc(var(--i) * 0.8s); }
+.mapArrow { animation: mapArrow 6.4s var(--fg-ease) infinite; animation-delay: calc(var(--i) * 0.8s); }
+@keyframes mapScan { 0%, 14%, 100% { background: transparent; } 4%, 10% { background: rgba(14, 159, 110, 0.08); } }
+@keyframes mapArrow { 0%, 14%, 100% { transform: none; } 6% { transform: translateX(6px); } }
+.mapFigure { display: inline-block; animation: mapFig 6.4s var(--fg-ease) infinite; }
+@keyframes mapFig { 0%, 90%, 100% { transform: none; color: var(--fg-text); } 95% { transform: scale(1.12); color: var(--fg-accent); } }
+.map[data-paused] .mapRow, .map[data-paused] .mapArrow, .map[data-paused] .mapFigure { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .date::before, .dateNode, .date > p { transition: none; }
+  .dateFinal .dateNode::after, .mapRow, .mapArrow, .mapFigure { animation: none; }
+}

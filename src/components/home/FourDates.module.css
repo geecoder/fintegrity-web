@@ -19,7 +19,19 @@
 .todayDays b { font-weight: 800; color: var(--fg-text); }
 .after { max-width: 62ch; font-size: var(--fg-body); color: var(--fg-text-2); }
 
+/* Motion: the line draws, the dates arrive in order, today keeps a slow pulse. */
+.track::before { transform-origin: left center; transition: transform 1100ms var(--fg-ease); }
+.date, .today { transition: opacity 420ms var(--fg-ease), translate 420ms var(--fg-ease); transition-delay: calc(250ms + var(--pos) * 950ms); }
+:global(.fg-js) .wrap:not([data-inview]) .track::before { transform: scaleX(0); }
+:global(.fg-js) .wrap:not([data-inview]) .date, :global(.fg-js) .wrap:not([data-inview]) .today { opacity: 0; translate: 0 10px; }
+.todayMark::before { content: ''; position: absolute; left: -11px; top: 34px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--fg-emerald); opacity: 0; animation: fdPulse 2.6s var(--fg-ease) 1.6s infinite; }
+@keyframes fdPulse { 0% { opacity: .8; transform: scale(.5); } 80%, 100% { opacity: 0; transform: scale(1.7); } }
+.wrap[data-paused] .todayMark::before { animation-play-state: paused; }
+
 @media (max-width: 860px) {
+  .track::before { transform-origin: center top; }
+  :global(.fg-js) .wrap:not([data-inview]) .track::before { transform: scaleY(0); }
+  .todayMark::before { left: -2px; top: -11px; }
   .track { height: auto; display: grid; gap: 0; padding-left: 28px; }
   .track::before { left: 7px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; }
   .date, .today { position: relative; top: auto; left: auto; padding: 0 0 26px; }
@@ -29,3 +41,5 @@
   .todayMark::after { left: 3px; top: -5px; }
   .todayLabel { position: static; padding-left: 12px; }
 }
+
+@media (prefers-reduced-motion: reduce) { .track::before, .date, .today { transition: none; } .todayMark::before { animation: none; } }

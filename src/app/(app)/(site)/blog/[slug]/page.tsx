@@ -84,7 +84,7 @@ function ClosingCta({ post }: { post: MdxPost }) {
         location={location}
         title={<>Get the Baseline Ready <Em>checklist</Em></>}
         body="All 10 questions on one page, to work through with your team."
-        primary={{ href: '/baseline-ready', label: 'Get the checklist' }}
+        primary={{ href: '/baseline-standards#checklist', label: 'Get the checklist' }}
         secondary={{ href: BASELINE_READY.href, label: 'Read the series' }}
       />
     )
@@ -279,7 +279,7 @@ function LegacyPostPage({ slug }: { slug: string }) {
         title={cta.title}
         body={cta.body}
         primary={{ href: '/demo', label: 'Book a demo' }}
-        secondary={{ href: '/products/transaction-monitoring/decision-api', label: 'API overview' }}
+        secondary={{ href: '/products/transaction-monitoring#decision-api', label: 'API overview' }}
       />
     </>
   )

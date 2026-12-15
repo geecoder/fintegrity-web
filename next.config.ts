@@ -33,7 +33,9 @@ const config: NextConfig = {
       { source: '/case-management', destination: '/products/transaction-monitoring#cases', permanent: true },
       { source: '/rules-engine', destination: '/products/transaction-monitoring#rules', permanent: true },
       { source: '/audit-trail-and-reporting', destination: '/products/transaction-monitoring#evidence', permanent: true },
-      { source: '/compliance-decisioning-api', destination: '/products/transaction-monitoring/decision-api', permanent: true },
+      { source: '/compliance-decisioning-api', destination: '/products/transaction-monitoring#decision-api', permanent: true },
+      // The Decision API now lives as a section of the transaction monitoring page.
+      { source: '/products/transaction-monitoring/decision-api', destination: '/products/transaction-monitoring#decision-api', permanent: true },
       { source: '/transaction-screening', destination: '/products/aml-screening', permanent: true },
       { source: '/fraud-monitoring', destination: '/products/transaction-monitoring', permanent: true },
       { source: '/customer-risk-profiling', destination: '/products/customer-lifecycle', permanent: true },
@@ -48,7 +50,9 @@ const config: NextConfig = {
       { source: '/products/payment-screening', destination: '/products/aml-screening', permanent: true },
       { source: '/screening', destination: '/products/aml-screening', permanent: true },
       { source: '/kyc', destination: '/products/verification', permanent: true },
-      { source: '/checklist', destination: '/baseline-ready', permanent: true },
+      { source: '/checklist', destination: '/baseline-standards#checklist', permanent: true },
+      // The /baseline-ready landing page was removed on 14 December 2026; the checklist lives on the hub.
+      { source: '/baseline-ready', destination: '/baseline-standards#checklist', permanent: true },
       { source: '/baseline-ready-series', destination: '/blog/series/baseline-ready', permanent: true },
       { source: '/cbn-baseline-standards', destination: '/baseline-standards', permanent: true },
     ]

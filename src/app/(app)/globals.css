@@ -251,6 +251,23 @@ html, body { overflow-x: clip; }
 .fg-js .fg-reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .fg-js .fg-reveal { opacity: 1; transform: none; } }
 
+/* A stored consent choice hides the server-rendered banner before first paint. */
+.fg-consented .fg-consent-banner { display: none; }
+
+/* Site-wide scroll reveal, driven by components/motion/MotionObserver. Only
+   elements the script marks are ever hidden; reduced motion never marks. */
+[data-rv] { transition: opacity 560ms var(--fg-ease), transform 560ms var(--fg-ease); transition-delay: var(--fg-delay, 0ms); }
+[data-rv="0"] { opacity: 0; transform: translateY(14px); }
+[data-rv-item] { transition: opacity 420ms var(--fg-ease), transform 420ms var(--fg-ease); transition-delay: var(--fg-item-delay, 0ms); }
+[data-rv-item="0"] { opacity: 0; transform: translateY(8px); }
+[data-rv] .fg-em { display: inline; transition: filter 900ms var(--fg-ease), opacity 900ms var(--fg-ease); transition-delay: calc(var(--fg-delay, 0ms) + 220ms); }
+[data-rv="0"] .fg-em { filter: blur(6px); opacity: .35; }
+@media (prefers-reduced-motion: reduce) {
+  [data-rv], [data-rv-item], [data-rv] .fg-em { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+}
+
 @media print {
   .fg-no-print { display: none !important; }
+  [data-rv], [data-rv-item] { opacity: 1 !important; transform: none !important; }
+  [data-rv] .fg-em { filter: none !important; opacity: 1 !important; }
 }

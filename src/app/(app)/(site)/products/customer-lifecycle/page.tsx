@@ -5,7 +5,6 @@ import BrowserFrame from '@/components/ui/BrowserFrame'
 import WhatWeDo from '@/components/ui/WhatWeDo'
 import { WHAT_WE_DO_ROWS } from '@/components/product/what-we-do'
 import CtaBand from '@/components/ui/CtaBand'
-import Confirm from '@/components/ui/Confirm'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import SoftwareAppJsonLd from '@/components/json-ld/SoftwareAppJsonLd'
 import ProductHero from '@/components/product/ProductHero'
@@ -71,7 +70,7 @@ export default function CustomerLifecyclePage() {
         art={<ProdCustomerLifecycle />}
         primary={{ href: '/demo', label: 'Book a demo' }}
         secondary={{ href: '#portal', label: 'See it in the portal' }}
-        note={<Confirm>availability of Customer lifecycle to customers today (D5)</Confirm>}
+        note="Available today, alongside verification, AML screening and transaction monitoring."
         location="lifecycle-hero"
       />
 

@@ -33,3 +33,16 @@
   .item > :not(.num) { grid-column: 2; }
   .num { grid-row: 1 / span 3; padding-top: 2px; }
 }
+
+/* Motion: a slow relay. Each step's block lifts and lights in turn, the rails flow, the matching number lights. */
+.wrap { --n: 4; }
+.cube { transform-box: fill-box; transform-origin: center bottom; animation: isoStepLift 6s var(--fg-ease) infinite; animation-delay: calc(var(--i) * 6s / var(--n)); }
+.cube .cubeT { animation: isoStepFill 6s var(--fg-ease) infinite; animation-delay: inherit; }
+.rail { animation: isoRail 1.2s linear infinite; }
+.num { animation: isoStepNum 6s var(--fg-ease) infinite; animation-delay: calc(var(--i) * 6s / var(--n)); }
+@keyframes isoStepLift { 0%, 18%, 100% { transform: none; } 6%, 12% { transform: translateY(-9px); } }
+@keyframes isoStepFill { 0%, 18%, 100% { } 6%, 12% { fill: var(--fg-emerald); } }
+@keyframes isoStepNum { 0%, 18%, 100% { } 6%, 12% { color: var(--fg-text); transform: scale(1.15); } }
+@keyframes isoRail { to { stroke-dashoffset: -18; } }
+.wrap[data-paused] .cube, .wrap[data-paused] .cubeT, .wrap[data-paused] .rail, .wrap[data-paused] .num { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .cube, .cube .cubeT, .rail, .num { animation: none; } }

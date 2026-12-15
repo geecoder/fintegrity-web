@@ -22,6 +22,7 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID
 
 const CONSENT_DEFAULTS_SCRIPT = `
 document.documentElement.classList.add('fg-js');
+try { var fgc = JSON.parse(localStorage.getItem('fintegrity_consent_v1') || 'null'); if (fgc && Date.now() - fgc.savedAt < 31536000000) document.documentElement.classList.add('fg-consented'); } catch (e) {}
 window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 window.gtag('consent', 'default', {

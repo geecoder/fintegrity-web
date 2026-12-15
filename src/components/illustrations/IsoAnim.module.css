@@ -1,0 +1,34 @@
+/* Motion for the isometric product illustrations (brief §4.7: cause and effect,
+   UI 180–420ms, hero sequences up to 1200ms, loops slow). Every block builds in
+   once; the blocks that carry the story keep moving. Paused off-screen by
+   PlayWhenVisible; static under reduced motion. */
+.svg { overflow: visible; }
+.block { animation: isoDrop 720ms var(--fg-ease) calc(var(--i) * 80ms) both; }
+
+/* Transaction monitoring: payments inch forward in the queue, one is held, the cleared ones flow past the gate. */
+.queue { animation: isoDrop 720ms var(--fg-ease) calc(var(--i) * 80ms) both, isoQueue 3.2s var(--fg-ease-inout) calc(1100ms + var(--i) * 140ms) infinite; }
+.pass  { animation: isoDrop 720ms var(--fg-ease) calc(var(--i) * 80ms) both, isoPass 3.2s var(--fg-ease) calc(1100ms + (var(--i) - 5) * 1600ms) infinite; }
+.alert { animation: isoDrop 720ms var(--fg-ease) calc(var(--i) * 80ms) both, isoAlert 2.4s var(--fg-ease-inout) 1200ms infinite; }
+.lift  { animation: isoDrop 720ms var(--fg-ease) calc(var(--i) * 80ms) both, isoLift 3s var(--fg-ease-inout) 1400ms infinite; }
+
+/* Verification: the check draws itself. */
+.draw { stroke-dasharray: 1; animation: isoDraw 3.6s var(--fg-ease) 900ms infinite both; }
+/* AML screening: the magnifier sweeps the lists and settles on the hit. */
+.sweep { animation: isoSweep 5.2s var(--fg-ease-inout) 900ms infinite both; }
+/* Customer lifecycle: the review ring turns. */
+.ring { animation: isoRing 2.4s linear infinite; }
+
+@keyframes isoDrop  { from { opacity: 0; transform: translateY(-28px); } to { opacity: 1; transform: none; } }
+@keyframes isoQueue { 0%, 100% { transform: none; } 45%, 60% { transform: translate(9px, 5px); } }
+@keyframes isoPass  { 0% { opacity: 0; transform: translate(-46px, -26px); } 22%, 62% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(52px, 30px); } }
+@keyframes isoAlert { 0%, 100% { transform: none; } 50% { transform: translateY(-12px); } }
+@keyframes isoLift  { 0%, 100% { transform: none; } 50% { transform: translateY(-14px); } }
+@keyframes isoDraw  { 0%, 8% { stroke-dashoffset: 1; } 34%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes isoSweep { 0%, 12% { transform: none; } 38% { transform: translate(-80px, -14px); } 64% { transform: translate(56px, 22px); } 88%, 100% { transform: none; } }
+@keyframes isoRing  { to { stroke-dashoffset: -52; } }
+
+:global([data-paused]) .block, :global([data-paused]) .draw, :global([data-paused]) .sweep, :global([data-paused]) .ring { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .block, .draw, .sweep, .ring { animation: none; }
+}

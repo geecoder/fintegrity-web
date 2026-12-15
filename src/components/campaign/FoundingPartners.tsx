@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { FOUNDING_PARTNERS } from '@/lib/site'
 import styles from './Campaign.module.css'
+import PlayWhenVisible from '@/components/motion/PlayWhenVisible'
 
 /* Visuals for /founding-partners, rebuilt in HTML and SVG from handoff/graphics/founding-partners-*.png. */
 
@@ -32,8 +33,8 @@ export function PlatformStack() {
       role="img"
       aria-label={`Four product layers, from bottom to top: verification, AML screening, transaction monitoring and customer lifecycle. Five seats sit on top; ${FOUNDING_PARTNERS.seatsOpen} are open.`}
     >
-      {plates.map((p) => (
-        <g key={p.name}>
+      {plates.map((p, pi) => (
+        <g key={p.name} className={styles.stackPlate} style={{ '--p': 3 - pi } as CSSProperties}>
           <polygon points={`${cx - w},${p.cy} ${cx},${p.cy + w * R} ${cx},${p.cy + w * R + t} ${cx - w},${p.cy + t}`} fill={p.left} />
           <polygon points={`${cx},${p.cy + w * R} ${cx + w},${p.cy} ${cx + w},${p.cy + t} ${cx},${p.cy + w * R + t}`} fill={p.right} />
           <polygon points={rhombus(cx, p.cy, w)} fill={p.top} />
@@ -45,7 +46,7 @@ export function PlatformStack() {
         const yt = y - H
         const taken = i < seatsTaken
         return (
-          <g key={i} className={styles.stackCube} style={{ '--i': i } as CSSProperties}>
+          <g key={i} className={`${styles.stackCube} ${taken ? '' : styles.stackOpen}`} style={{ '--i': i } as CSSProperties}>
             <polygon points={`${x - s},${yt} ${x},${yt + s * R} ${x},${y + s * R} ${x - s},${y}`} fill={taken ? '#0A1F44' : '#BCC8BF'} />
             <polygon points={`${x},${yt + s * R} ${x + s},${yt} ${x + s},${y} ${x},${y + s * R}`} fill={taken ? '#0F2A55' : '#D8E0D9'} />
             <polygon points={rhombus(x, yt, s)} fill={taken ? '#13305F' : '#EEF3EC'} />
@@ -60,7 +61,7 @@ export function PlatformStack() {
 export function SeatsBoard() {
   const taken = FOUNDING_PARTNERS.seats - FOUNDING_PARTNERS.seatsOpen
   return (
-    <ol className={styles.seats} aria-label={`${FOUNDING_PARTNERS.seatsOpen} of ${FOUNDING_PARTNERS.seats} seats open`}>
+    <PlayWhenVisible as="ol" className={styles.seats} aria-label={`${FOUNDING_PARTNERS.seatsOpen} of ${FOUNDING_PARTNERS.seats} seats open`}>
       {Array.from({ length: FOUNDING_PARTNERS.seats }, (_, i) => {
         const isTaken = i < taken
         return (
@@ -70,7 +71,7 @@ export function SeatsBoard() {
           </li>
         )
       })}
-    </ol>
+    </PlayWhenVisible>
   )
 }
 
@@ -91,7 +92,7 @@ export function TradeLedger() {
     'A go or no-go decision at day 90',
   ]
   return (
-    <div className={styles.trade}>
+    <PlayWhenVisible className={styles.trade}>
       <div className={styles.tradeCol}>
         <h3 className={`${styles.tradeHead} ${styles.tradeHeadGet}`}>What partners get</h3>
         <ul className={styles.tradeList}>{get.map((g) => <li key={g}>{g}</li>)}</ul>
@@ -100,7 +101,7 @@ export function TradeLedger() {
         <h3 className={styles.tradeHead}>What Fintegrity asks</h3>
         <ul className={styles.tradeList}>{ask.map((a) => <li key={a}>{a}</li>)}</ul>
       </div>
-    </div>
+    </PlayWhenVisible>
   )
 }
 
@@ -112,8 +113,9 @@ export function NinetyDays() {
     { name: 'Prove', from: '61', to: '90', cls: styles.barProve },
   ]
   return (
-    <div>
+    <PlayWhenVisible className={styles.ninety}>
       <div className={styles.bar} aria-hidden="true">
+        <span className={styles.barRunner} />
         {segs.map((s, i) => (
           <div key={s.name} className={styles.barSeg}>
             <p className={styles.barTick}><span>{s.from}</span>{i === segs.length - 1 && <span>{s.to}</span>}</p>
@@ -136,6 +138,6 @@ export function NinetyDays() {
           <p className={styles.phaseBody}><strong>Prove.</strong> We run the 24-hour evidence test on your own data: one customer, full history, start to finish. Then you decide whether to stay. There is no lock-in either way.</p>
         </li>
       </ol>
-    </div>
+    </PlayWhenVisible>
   )
 }

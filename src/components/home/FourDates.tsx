@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { BASELINE } from '@/lib/site'
 import { daysUntil, formatDate } from '@/components/ui/DaysLeft'
+import PlayWhenVisible from '@/components/motion/PlayWhenVisible'
 import styles from './FourDates.module.css'
 
 const DAY = 86_400_000
@@ -28,7 +29,7 @@ export default function FourDates() {
   const ordered = [...items.filter((i) => i.pos <= todayPos), { today: true as const }, ...items.filter((i) => i.pos > todayPos)]
 
   return (
-    <div className={styles.wrap}>
+    <PlayWhenVisible className={styles.wrap}>
       <ol className={styles.track} aria-label="The four Baseline Standards dates and today">
         {ordered.map((item) =>
           'today' in item ? (
@@ -54,6 +55,6 @@ export default function FourDates() {
         Fifteen months sit between the roadmap date and the first deadline. That is the window to choose, integrate, tune and test.{' '}
         <Link href="/baseline-standards" className="fg-link">The dates, the eight areas and the checklist</Link>
       </p>
-    </div>
+    </PlayWhenVisible>
   )
 }

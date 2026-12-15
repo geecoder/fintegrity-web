@@ -11,6 +11,7 @@ import { PlatformStack, SeatsBoard, TradeLedger, NinetyDays } from '@/components
 import { BASELINE, FOUNDING_PARTNERS } from '@/lib/site'
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
+import PlayWhenVisible from '@/components/motion/PlayWhenVisible'
 
 export const revalidate = 3600
 
@@ -79,7 +80,7 @@ export default function FoundingPartnersPage() {
               <span>Cohort starts {formatDate(STARTS)}</span>
             </p>
           </div>
-          <div className={styles.heroArt}><PlatformStack /></div>
+          <PlayWhenVisible className={styles.heroArt}><PlatformStack /></PlayWhenVisible>
         </div>
       </Section>
 

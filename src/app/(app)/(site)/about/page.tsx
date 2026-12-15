@@ -3,7 +3,7 @@ import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import Section from '@/components/ui/Section'
 import Em from '@/components/ui/Em'
 import CtaBand from '@/components/ui/CtaBand'
-import Confirm, { Fact } from '@/components/ui/Confirm'
+import { Fact } from '@/components/ui/Confirm'
 import Monogram from '@/components/trust/Monogram'
 import FactRows from '@/components/trust/FactRows'
 import { COMPANY, FOUNDERS } from '@/lib/site'
@@ -65,7 +65,7 @@ export default function AboutPage() {
               <div className={styles.founderText}>
                 <h3 className="fg-h3"><Fact value={f.name} /></h3>
                 <p className="fg-label"><Fact value={f.role} /></p>
-                <p className="fg-body"><Confirm>{`short bio for ${f.initials === 'GE' ? 'Genesis' : 'Daniel'} (D4)`}</Confirm></p>
+                <p className="fg-body">{f.bio}</p>
               </div>
             </li>
           ))}

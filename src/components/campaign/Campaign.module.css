@@ -66,7 +66,7 @@
 }
 
 /* ── Founding Partners: ninety days bar ───────────────────────────────── */
-.bar { display: grid; grid-template-columns: 14fr 46fr 30fr; gap: 6px; }
+.bar { position: relative; display: grid; grid-template-columns: 14fr 46fr 30fr; gap: 6px; }
 .barSeg { min-width: 0; }
 .barTick { font-size: 14px; font-weight: 700; color: var(--fg-text-2); display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 .barFill { height: clamp(40px, 5vw, 64px); margin-top: 10px; transform-origin: left center; transform: scaleX(0); animation: grow 700ms var(--fg-ease) forwards; animation-delay: calc(var(--i) * 260ms); }
@@ -88,3 +88,51 @@
 .stackCube { animation: cubeIn 420ms var(--fg-ease) both; animation-delay: calc(var(--i) * 110ms + 300ms); }
 @keyframes cubeIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .stackCube { animation: none; } }
+
+/* ── Motion: play on view, then a slow loop ────────────────────────────── */
+:global(.fg-js) .seats:not([data-inview]) .seat,
+:global(.fg-js) .ninety:not([data-inview]) .barFill { animation-play-state: paused; }
+.seat:not(.seatTaken) { box-shadow: 0 0 0 0 rgba(14, 159, 110, 0); }
+.seats[data-inview] .seat:not(.seatTaken) { animation: seatIn 420ms var(--fg-ease) forwards, seatOpen 3s var(--fg-ease) infinite; animation-delay: calc(var(--i) * 90ms + 120ms), calc(1.2s + var(--i) * 0.6s); }
+@keyframes seatOpen { 0%, 100% { box-shadow: 0 0 0 0 rgba(14, 159, 110, 0); } 40% { box-shadow: 0 0 0 6px rgba(14, 159, 110, 0.18); } }
+
+.barRunner { position: absolute; z-index: 1; top: 22px; bottom: 30px; left: 0; width: 2px; background: var(--fg-text); opacity: 0; pointer-events: none; }
+.ninety[data-inview] .barRunner { animation: barRun 9s linear 1.4s infinite; }
+@keyframes barRun { 0% { left: 0; opacity: 0; } 4% { opacity: 1; } 92% { left: 100%; opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.phase { transition: background-color 300ms var(--fg-ease); }
+.ninety[data-inview] .phase { animation-duration: 9s; animation-timing-function: linear; animation-delay: 1.4s; animation-iteration-count: infinite; }
+.ninety[data-inview] .phase:nth-child(1) { animation-name: phase1; }
+.ninety[data-inview] .phase:nth-child(2) { animation-name: phase2; }
+.ninety[data-inview] .phase:nth-child(3) { animation-name: phase3; }
+@keyframes phase1 { 0%, 14% { background-color: rgba(14, 159, 110, 0.07); } 15%, 100% { background-color: transparent; } }
+@keyframes phase2 { 0%, 14%, 62%, 100% { background-color: transparent; } 15%, 61% { background-color: rgba(14, 159, 110, 0.07); } }
+@keyframes phase3 { 0%, 61%, 100% { background-color: transparent; } 62%, 92% { background-color: rgba(14, 159, 110, 0.07); } }
+
+.tradeList li { transition: opacity 400ms var(--fg-ease), transform 400ms var(--fg-ease); }
+.tradeList li:nth-child(1) { --r: 0; } .tradeList li:nth-child(2) { --r: 1; } .tradeList li:nth-child(3) { --r: 2; } .tradeList li:nth-child(4) { --r: 3; } .tradeList li:nth-child(5) { --r: 4; }
+.tradeList li { transition-delay: calc(var(--r, 0) * 90ms + 120ms); }
+:global(.fg-js) .trade:not([data-inview]) .tradeList li { opacity: 0; transform: translateY(8px); }
+.trade[data-inview] .tradeList li { animation: tradeScan 7.5s var(--fg-ease) infinite; animation-delay: calc(1.4s + var(--r, 0) * 1.5s); }
+@keyframes tradeScan { 0%, 14%, 100% { background-color: transparent; } 4%, 10% { background-color: rgba(14, 159, 110, 0.07); } }
+
+.stackPlate { animation: plateBreathe 5.2s var(--fg-ease-inout) infinite; animation-delay: calc(1.2s + var(--p) * 0.35s); }
+@keyframes plateBreathe { 0%, 30%, 100% { transform: none; } 12%, 18% { transform: translateY(-6px); } }
+.stackOpen { animation: cubeIn 420ms var(--fg-ease) both, cubeBob 2.8s var(--fg-ease-inout) infinite; animation-delay: calc(var(--i) * 110ms + 300ms), calc(1.6s + var(--i) * 0.3s); }
+@keyframes cubeBob { 0%, 100% { transform: none; } 50% { transform: translateY(-6px); } }
+
+:global([data-paused]) .stackPlate, :global([data-paused]) .stackOpen, .seats[data-paused] .seat, .ninety[data-paused] .barRunner, .ninety[data-paused] .phase, .trade[data-paused] .tradeList li { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .seats[data-inview] .seat:not(.seatTaken), .barRunner, .ninety[data-inview] .phase, .trade[data-inview] .tradeList li, .stackPlate, .stackOpen { animation: none !important; }
+  .tradeList li { transition: none; }
+  .barRunner { display: none; }
+}
+
+/* Checklist preview: the two ticks land, then the next line asks the question. */
+.box { position: relative; transition: background-color 300ms var(--fg-ease); }
+.previewItem:nth-child(1) .boxOn { transition-delay: 500ms; }
+.previewItem:nth-child(2) .boxOn { transition-delay: 900ms; }
+:global(.fg-js) .preview:not([data-inview]) .boxOn { background-color: transparent; }
+.previewNext .box { animation: boxAsk 2.4s var(--fg-ease-inout) 1.6s infinite; }
+@keyframes boxAsk { 0%, 100% { box-shadow: 0 0 0 0 rgba(69, 217, 164, 0); } 50% { box-shadow: 0 0 0 5px rgba(69, 217, 164, 0.25); } }
+.preview[data-paused] .previewNext .box { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .box { transition: none; } .previewNext .box { animation: none; } }

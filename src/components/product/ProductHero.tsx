@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import PlayWhenVisible from '@/components/motion/PlayWhenVisible'
 import ButtonLink from '@/components/ui/ButtonLink'
 import styles from './product.module.css'
 
@@ -30,7 +31,7 @@ export default function ProductHero({ surface, product, title, lead, art, primar
           </div>
           {note && <p className={styles.heroNote}>{note}</p>}
         </div>
-        <div className={styles.heroArt}>{art}</div>
+        <PlayWhenVisible className={styles.heroArt}>{art}</PlayWhenVisible>
       </div>
     </section>
   )

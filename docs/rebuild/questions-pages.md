@@ -22,8 +22,8 @@ Each can be answered in one line. Until then the page shows a visible `{{CONFIRM
 
 ## About (`/about`) — D4
 13. ~~Daniel's full name and role~~ Answered: Daniel Adebeshin, Co-founder & CTO.
-14. A short bio for Genesis (two or three sentences).
-15. A short bio for Daniel.
+14. ~~A short bio for Genesis~~ Drafted 14 Dec 2026 at Genesis's request (in `src/lib/site.ts`); no invented career history.
+15. ~~A short bio for Daniel~~ Drafted 14 Dec 2026 at Genesis's request; Daniel may want to review it.
 
 ## Security (`/security`)
 16. Hosting provider and region; does client customer data stay in Nigeria?

@@ -25,7 +25,7 @@ The yellow `{{CONFIRM: …}}` chips are facts only you can supply. They are list
 - [ ] **Verification** (`/products/verification`): the identity card resolves NIN, BVN and CAC in turn.
 - [ ] **Solutions:** all six segment pages open from the Solutions menu.
 - [ ] **Baseline Standards hub** (`/baseline-standards`): the days figure, the four dates, the eight areas, the reading path and the checklist form.
-- [ ] **Checklist** (`/baseline-ready`): no menu at the top. Fill in the form, and the success message offers the PDF, which opens.
+- [ ] **Checklist** (`/baseline-standards#checklist`): fill in the form, and the success message offers the PDF, which opens. The old `/baseline-ready` landing page was removed and now redirects here.
 - [ ] **Blog** (`/blog`): the Baseline Ready rail comes first. Open episode 1: it has the cover, the "Awaiting compliance review" ribbon, the live day count, figures and a link to the next episode. Episode 10 has the interactive scorecard.
 - [ ] **Founding Partners** (`/founding-partners`): five seats, ninety days; the application form submits.
 - [ ] **Book a demo** (`/demo?intent=security`): "Security" is preselected; submitting goes to the thank-you page.

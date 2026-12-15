@@ -11,7 +11,7 @@ const FIELDS: LeadField[] = [
   { name: 'company', label: 'Company', autoComplete: 'organization', required: true },
 ]
 
-/** The Baseline Ready checklist form: four fields, then the download. Used on the hub and /baseline-ready. */
+/** The Baseline Ready checklist form: four fields, then the download. Used on the hub and in the series. */
 export default function ChecklistForm({ location }: { location: string }) {
   return (
     <LeadForm

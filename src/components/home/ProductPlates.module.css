@@ -22,3 +22,10 @@
   .svg { grid-row: 1 / span 3; width: 72px; }
   .link > :not(svg) { grid-column: 2; }
 }
+
+/* Motion: the lit plate in each stack lifts in turn, left to right. */
+.lit { animation: plateWave 4.8s var(--fg-ease) infinite; animation-delay: calc(var(--k) * 1.2s); }
+@keyframes plateWave { 0%, 22%, 100% { transform: none; } 8%, 16% { transform: translateY(-7px); } }
+.link:hover .lit { transform: translateY(-7px); animation: none; }
+.plates[data-paused] .lit { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .lit { animation: none; } }

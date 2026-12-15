@@ -9,8 +9,8 @@ Answer each in one line (write the answer under the question, or tell Claude Cod
 | D1 | Remove Payload CMS? | **Removed** (default). `DATABASE_URI`, `PAYLOAD_SECRET` and `R2_*` can be deleted from Vercel. |
 | D2 | Move to Lora + Inter? | **Done** (default). |
 | D3 | Endpoint and docs URL | Samples now match the published docs: `POST /oauth/token`, then `POST /v1/transactions`. The one docs link is `https://api.dev.getfintegrity.com/docs` (the only one that loads). Is there a production docs host to switch to? |
-| D4 | Founder bios, byline | Genesis is the series author; monograms, no photos. Confirmed: Genesis Enwenyeokwu, Co-founder & CEO; Daniel Adebeshin, Co-founder & CTO. **Needed:** short bios for both. |
-| D5 | "Live in production", product availability, real figures | Nothing unconfirmed is claimed; each shows as a placeholder. **Needed:** answers in the lists below. |
+| D4 | Founder bios, byline | Genesis is the series author; monograms, no photos. Confirmed: Genesis Enwenyeokwu, Co-founder & CEO; Daniel Adebeshin, Co-founder & CTO. Bios drafted 14 Dec 2026 (no invented history). |
+| D5 | "Live in production", product availability, real figures | Answered 14 Dec 2026: all four products live in production; Customer lifecycle available today. **Still open:** the final list of Nigerian verification checks. |
 | D6 | Starting price, currency | Pricing still says "quoted". Illustrative sample quote added 14 Dec 2026, in naira; billing currency still a placeholder. |
 | D7 | Demo response time, who runs the call | Answered 14 Dec 2026: Genesis runs demo calls; reply within 2 business days. |
 | D8 | Eight areas vs "12 requirements" | Old post left unchanged and flagged. Decide before approving any series article. |
@@ -23,14 +23,14 @@ Answer each in one line (write the answer under the question, or tell Claude Cod
 Each line is one question. Answer them inline, and someone will update the copy or swap the `<Confirm>` chip for the fact.
 
 1. Headline: keep "Prove every transaction was *checked*.", or use one of the alternates: "Meet the CBN Baseline Standards *before your deadline*." or "The compliance brain behind your *money flows*."?
-2. Facts line (D5): can we say "Live in production"? It shows as a `<Confirm>` chip.
-3. Facts line (D5): can we say "Four products, one customer record"? It shows as a `<Confirm>` chip.
-4. Customer lifecycle (D5): is it available to customers today, or should it show as coming soon?
+2. ~~"Live in production"~~ Answered 14 Dec 2026: yes, all four products are live in production.
+3. ~~"Four products, one customer record"~~ Answered 14 Dec 2026: yes.
+4. ~~Customer lifecycle availability~~ Answered 14 Dec 2026: available today.
 5. Verification (D5): which Nigerian checks are on the final list? The API guide lists NIN, BVN and CAC. The schema also lists NIN_BASIC, NIN_L2, BVN_BASIC, PHONE, PASSPORT, DRIVERS_LICENCE, VOTERS_CARD, BANK_ACCOUNT, CAC_BASIC and TIN.
 6. Virtual NIN: the brief lists it, but the API reference does not. Is it supported?
 7. Verification outside Nigeria: the API schema already lists Ghana, Kenya and South Africa types, but the site offers a waitlist. Is the waitlist still right?
-8. AML screening: which sanctions, PEP and adverse-media lists are covered, and how often is each one updated?
-9. AML screening: are existing customers rescreened automatically when lists change? If so, on what schedule? The default WhatWeDo row claims they are, so our pages pass their own rows without that claim.
+8. AML screening: ~~which lists are covered~~ Answered 14 Dec 2026: local and global sanctions, PEP and adverse-media lists. **Still open:** how often each list is updated.
+9. ~~Rescreening~~ Answered 14 Dec 2026: clients can enable ongoing monitoring, which rescreens existing customers as lists change.
 10. `POST /v1/screenings` returns `ALLOW`/`REVIEW`/`BLOCK`, not the four transaction decisions. The site shows what the docs show. Is that the intended long-term contract, or will screenings move to CLEAR/FLAGGED/HELD_FOR_REVIEW/BLOCKED?
 11. The samples leave out `legacy_decision`, which is deprecated and will be removed on 2027-04-30. Are they happy to leave it out?
 12. The samples include `latency_ms` because the schema requires it (the values come from the docs). Are they happy for it to be visible, given we make no latency claim?
@@ -83,8 +83,8 @@ Each can be answered in one line. Until then the page shows a visible `{{CONFIRM
 
 ## About (`/about`) — D4
 13. ~~Daniel's full name and role~~ Answered: Daniel Adebeshin, Co-founder & CTO.
-14. A short bio for Genesis (two or three sentences).
-15. A short bio for Daniel.
+14. ~~A short bio for Genesis~~ Drafted 14 Dec 2026 at Genesis's request (in `src/lib/site.ts`); no invented career history.
+15. ~~A short bio for Daniel~~ Drafted 14 Dec 2026 at Genesis's request; Daniel may want to review it.
 
 ## Security (`/security`)
 16. Hosting provider and region; does client customer data stay in Nigeria?

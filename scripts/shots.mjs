@@ -12,7 +12,7 @@ const base = (args.find((a) => a.startsWith('--base='))?.slice(7) ?? 'http://loc
 const only = args.find((a) => a.startsWith('--only='))?.slice(7).split(',')
 const WIDTHS = [390, 768, 1440]
 // Routes that are deliberately not in the sitemap but still need checking.
-const EXTRA = ['/case-studies', '/partners', '/thank-you', '/baseline-ready', '/styleguide', '/demo', '/sandbox', '/not-a-page']
+const EXTRA = ['/case-studies', '/partners', '/thank-you', '/styleguide', '/demo', '/sandbox', '/not-a-page']
 
 async function routes() {
   if (only) return only

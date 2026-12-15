@@ -6,6 +6,7 @@ import Em from '@/components/ui/Em'
 import CtaBand from '@/components/ui/CtaBand'
 import Confirm from '@/components/ui/Confirm'
 import FactRows from '@/components/trust/FactRows'
+import RecordChain from '@/components/motion/RecordChain'
 import TrackedLink from '@/components/analytics/TrackedLink'
 import { CONTACT_EMAIL, SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
@@ -34,8 +35,6 @@ export default function SecurityPage() {
           <div className={styles.heroText}>
             <p className="fg-label">Trust</p>
             <h1 className="fg-h1">The specifics <Em>a security reviewer asks for.</Em></h1>
-          </div>
-          <div className={styles.stack}>
             <p className="fg-body">
               This page answers the first questions in a vendor security review. The security pack goes further, and we walk
               your reviewer through it on a call.
@@ -45,6 +44,7 @@ export default function SecurityPage() {
               controls; certification has not been achieved.
             </p>
           </div>
+          <RecordChain />
         </div>
       </Section>
 

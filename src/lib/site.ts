@@ -13,10 +13,20 @@ export const COMPANY = {
   country: 'Nigeria',
 } as const
 
-/** Co-founders (D4), confirmed by Genesis on 14 December 2026. Bios still to supply. */
+/**
+ * Co-founders (D4), confirmed by Genesis on 14 December 2026. The bios were drafted at Genesis's
+ * request from what the site already states (roles, who runs demos); they claim no past employers
+ * or credentials. Swap in career detail whenever you like.
+ */
 export const FOUNDERS = [
-  { slug: 'genesis-enwenyeokwu', name: 'Genesis Enwenyeokwu', role: 'Co-founder & CEO', initials: 'GE' },
-  { slug: 'daniel-adebeshin', name: 'Daniel Adebeshin', role: 'Co-founder & CTO', initials: 'DA' },
+  {
+    slug: 'genesis-enwenyeokwu', name: 'Genesis Enwenyeokwu', role: 'Co-founder & CEO', initials: 'GE',
+    bio: 'Genesis leads Fintegrity’s direction, partnerships and the conversations with the institutions we serve, and runs every demo call. The aim is simple: compliance a regulated team can prove to an examiner, not just describe.',
+  },
+  {
+    slug: 'daniel-adebeshin', name: 'Daniel Adebeshin', role: 'Co-founder & CTO', initials: 'DA',
+    bio: 'Daniel leads engineering: the decision engine, the API and the portal compliance teams work in. Daniel’s rule for the platform is that every check runs before money moves and leaves a record anyone can follow.',
+  },
 ] as const
 
 /**

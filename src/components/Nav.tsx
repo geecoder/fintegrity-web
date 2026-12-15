@@ -107,7 +107,7 @@ export default function Nav() {
                 ))}
               </ul>
               <div className={styles.panelFoot}>
-                <Link href="/products/transaction-monitoring/decision-api" className="fg-arrow-link">Decision API for engineers <span aria-hidden="true">→</span></Link>
+                <Link href="/products/transaction-monitoring#decision-api" className="fg-arrow-link">Decision API for engineers <span aria-hidden="true">→</span></Link>
                 <Link href="/sandbox" className="fg-arrow-link">Get sandbox access <span aria-hidden="true">→</span></Link>
               </div>
             </div>
@@ -179,7 +179,7 @@ export default function Nav() {
             <p className="fg-label">Products</p>
             <ul className={styles.drawerList}>
               {PRODUCTS.map((p) => <li key={p.key}><Link href={p.href}>{p.name}</Link></li>)}
-              <li><Link href="/products/transaction-monitoring/decision-api">Decision API</Link></li>
+              <li><Link href="/products/transaction-monitoring#decision-api">Decision API</Link></li>
             </ul>
             <p className="fg-label">Solutions</p>
             <ul className={styles.drawerList}>

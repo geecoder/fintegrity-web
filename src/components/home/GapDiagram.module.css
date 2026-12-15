@@ -20,3 +20,21 @@
 .rows dt { font-family: var(--fg-font-serif-italic); font-style: italic; font-size: 24px; color: var(--fg-em-color); }
 .rows dd { margin: 0; font-size: var(--fg-body-lg); color: var(--fg-text); }
 @media (max-width: 520px) { .rows div { grid-template-columns: 80px minmax(0, 1fr); } .gap { font-size: 18px; padding-inline: 12px; } }
+
+/* Motion (6s loop): the money leaves at once; the report crawls across the gap and arrives late. */
+.now { display: grid; place-items: center; z-index: 1; }
+.coin { font-family: var(--fg-font-sans); font-weight: 800; font-size: 18px; color: var(--fg-white); animation: gapCoin 6s var(--fg-ease) infinite; }
+.progress { position: absolute; left: 48px; right: 48px; top: calc(50% - 2px); height: 4px; background: repeating-linear-gradient(90deg, var(--fg-slate-soft) 0 8px, transparent 8px 14px); transform-origin: left; animation: gapCrawl 6s linear infinite; }
+.later { z-index: 1; animation: gapLate 6s var(--fg-ease) infinite; }
+.gap i { transform-origin: center; animation: gapBracket 6s var(--fg-ease) infinite; }
+.after { animation: gapRowA 6s var(--fg-ease) infinite; }
+.before { animation: gapRowB 6s var(--fg-ease) infinite; }
+@keyframes gapCoin { 0%, 4% { transform: none; opacity: 1; } 14% { transform: translateY(-26px); opacity: 0; } 15%, 90% { transform: none; opacity: 0; } 100% { opacity: 1; } }
+@keyframes gapCrawl { 0%, 12% { transform: scaleX(0); } 78% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes gapLate { 0%, 76% { background: var(--fg-white); border-color: var(--fg-slate-soft); } 82%, 96% { background: var(--fg-held-bg, #FBEEE7); border-color: var(--fg-held-dot, #D9632F); border-style: solid; } }
+@keyframes gapBracket { 0%, 10% { transform: scaleX(0.2); opacity: .3; } 40%, 100% { transform: none; opacity: 1; } }
+@keyframes gapRowA { 0%, 76%, 100% { background: transparent; } 82%, 96% { background: var(--fg-held-bg, #FBEEE7); } }
+@keyframes gapRowB { 0%, 2%, 22%, 100% { background: transparent; } 6%, 18% { background: var(--fg-clear-bg, #E2F2EA); } }
+.fig[data-paused] .coin, .fig[data-paused] .progress, .fig[data-paused] .later, .fig[data-paused] .gap i, .fig[data-paused] .after, .fig[data-paused] .before { animation-play-state: paused; }
+.rows div { padding-inline: 10px; }
+@media (prefers-reduced-motion: reduce) { .coin, .progress, .later, .gap i, .after, .before { animation: none; } .progress { display: none; } }

@@ -39,7 +39,7 @@ const EXAMPLE_ONE_OFF = 1_500_000
 
 const DRIVERS = [
   { title: 'Decision volume', body: 'The main driver. Pricing follows the number of transactions and checks the platform decides on, not the number of people who log in.' },
-  { title: 'Products', body: 'Verification, AML screening, transaction monitoring and customer lifecycle. You pay for the ones you use; they share one portal and one customer record.' },
+  { title: 'Products', body: 'Verification, AML screening, transaction monitoring and customer lifecycle. You pay for the ones you use. You integrate once, so adding a product later is a switch, not a project; all four share one portal and one customer record.' },
   { title: 'Environments', body: 'A sandbox for integration and testing, and production. Sandbox access is available before any commercial conversation.' },
   { title: 'Users', body: 'Compliance analysts, reviewers and approvers who work cases in the portal.' },
   { title: 'Implementation', body: 'Standard onboarding and rule configuration, plus anything bespoke: migration of historical data, custom rules, extra integration support.' },

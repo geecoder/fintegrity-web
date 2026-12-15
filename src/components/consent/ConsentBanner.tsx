@@ -27,7 +27,10 @@ import styles from './ConsentBanner.module.css'
 type Panel = 'banner' | 'customize' | 'hidden'
 
 export default function ConsentBanner() {
-  const [panel, setPanel] = useState<Panel>('hidden')
+  // The banner is in the server HTML so it paints at once (it is often the largest
+  // element on first view). The head script adds `fg-consented` to <html> before
+  // paint when a choice is stored, and CSS hides it; on mount it is removed for real.
+  const [panel, setPanel] = useState<Panel>('banner')
   const [analyticsOn, setAnalyticsOn] = useState(false)
   const [advertisingOn, setAdvertisingOn] = useState(false)
 
@@ -41,10 +44,11 @@ export default function ConsentBanner() {
       applyAndDispatch(stored)
       if (stored.analytics === 'granted') initMixpanel()
       // Toggle state is re-read from storage in openSettings() when the panel opens.
-    } else {
       // Stored consent is only readable in the browser, after mount.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setPanel('banner')
+      setPanel('hidden')
+    } else {
+      document.documentElement.classList.remove('fg-consented')
     }
   }, [])
 
@@ -95,7 +99,7 @@ export default function ConsentBanner() {
     <>
       {/* ── Consent banner ── */}
       {panel === 'banner' && (
-        <div className={`${styles.banner} fg-no-print`} role="dialog" aria-label="Cookie consent" aria-modal="true">
+        <div className={`${styles.banner} fg-consent-banner fg-no-print`} role="dialog" aria-label="Cookie consent" aria-modal="true">
           <div className={`${styles.inner} ${styles.bannerInner}`}>
             <p className={styles.text}>
               We use cookies to understand how people use Fintegrity and to improve the site.

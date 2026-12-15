@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { PRODUCTS } from '@/lib/site'
+import PlayWhenVisible from '@/components/motion/PlayWhenVisible'
 import styles from './ProductPlates.module.css'
 
 const ORDER = ['verification', 'aml-screening', 'customer-lifecycle', 'transaction-monitoring'] as const
@@ -25,9 +26,9 @@ function Stack({ lit }: { lit: number }) {
 export default function ProductPlates() {
   const items = ORDER.map((k) => PRODUCTS.find((p) => p.key === k)!)
   return (
-    <ul className={styles.plates} aria-label="The four products">
+    <PlayWhenVisible as="ul" className={styles.plates} aria-label="The four products">
       {items.map((p, i) => (
-        <li key={p.key}>
+        <li key={p.key} style={{ ['--k' as string]: i }}>
           <Link href={p.href} className={styles.link}>
             <Stack lit={3 - i} />
             <span className={styles.name}>{p.name}</span>
@@ -36,6 +37,6 @@ export default function ProductPlates() {
           </Link>
         </li>
       ))}
-    </ul>
+    </PlayWhenVisible>
   )
 }

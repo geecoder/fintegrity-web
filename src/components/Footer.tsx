@@ -8,7 +8,7 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
     title: 'Products',
     links: [
       ...PRODUCTS.map((p) => ({ href: p.href, label: p.name })),
-      { href: '/products/transaction-monitoring/decision-api', label: 'Decision API' },
+      { href: '/products/transaction-monitoring#decision-api', label: 'Decision API' },
       { href: API_DOCS_URL, label: 'API docs', external: true },
     ],
   },
@@ -18,7 +18,7 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
     links: [
       { href: '/baseline-standards', label: 'Dates and requirements' },
       { href: '/blog/series/baseline-ready', label: 'Baseline Ready series' },
-      { href: '/baseline-ready', label: 'The checklist' },
+      { href: '/baseline-standards#checklist', label: 'The checklist' },
       { href: '/founding-partners', label: 'Founding Partners' },
     ],
   },

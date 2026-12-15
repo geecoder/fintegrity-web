@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { AREAS } from './baseline'
+import PlayWhenVisible from '@/components/motion/PlayWhenVisible'
 import styles from './Hub.module.css'
 
 /**
@@ -9,7 +10,7 @@ import styles from './Hub.module.css'
  */
 export default function CoverageMap() {
   return (
-    <div className={styles.map}>
+    <PlayWhenVisible className={styles.map}>
       <div className={styles.mapHead} aria-hidden="true">
         <span />
         <span>The Standards ask for</span>
@@ -17,8 +18,8 @@ export default function CoverageMap() {
         <span>In Fintegrity</span>
       </div>
       <ol className={styles.mapList} aria-label="Coverage map: each capability area and the Fintegrity product that addresses it">
-        {AREAS.map((a) => (
-          <li key={a.n} className={styles.mapRow}>
+        {AREAS.map((a, i) => (
+          <li key={a.n} className={styles.mapRow} style={{ ['--i' as string]: i }}>
             <span className={styles.mapN} aria-hidden="true">{a.n}</span>
             <span className={styles.mapArea}>{a.name}</span>
             <svg className={styles.mapArrow} aria-hidden="true" width="28" height="14" viewBox="0 0 28 14">
@@ -39,6 +40,6 @@ export default function CoverageMap() {
         <span className={styles.mapFigure}>4</span>
         <span className={styles.mapFootText}>products,<br />one portal</span>
       </div>
-    </div>
+    </PlayWhenVisible>
   )
 }

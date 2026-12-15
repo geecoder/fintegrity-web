@@ -1,5 +1,5 @@
 .hero { padding-top: clamp(48px, 7vw, 96px); }
-.heroGrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+.heroGrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .heroText { display: grid; gap: 20px; }
 .twoCol { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .stack { display: grid; gap: 18px; align-content: start; }

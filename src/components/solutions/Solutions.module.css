@@ -37,8 +37,10 @@
 .crumbs { font-family: var(--fg-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-text-3); }
 .crumbs a { color: var(--fg-text-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--fg-hair); }
 .crumbs a:hover { color: var(--fg-text); }
-.heroAside { border-top: 2px solid var(--fg-text); padding-top: 18px; display: grid; gap: 10px; }
-@media (max-width: 860px) { .heroGrid { grid-template-columns: minmax(0, 1fr); } }
+.heroFor { display: grid; gap: 10px; justify-items: start; padding-top: 18px; border-top: 1px solid var(--fg-hair); max-width: 52ch; }
+.heroFor :global(.fg-label) { margin-right: 8px; }
+.heroTicket { min-width: 0; align-self: center; padding: 8px 10px 0 0; }
+@media (max-width: 860px) { .heroGrid { grid-template-columns: minmax(0, 1fr); } .heroTicket { max-width: 520px; } }
 
 .risks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--fg-hair); }
 .risk { padding: 24px 24px 8px 0; }

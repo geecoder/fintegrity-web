@@ -1,3 +1,11 @@
+/* The naira sign from an installed system font, so ₦ never pulls Inter's 83 KB
+   latin-extended file (it held mobile LCP back by about half a second). */
+@font-face {
+  font-family: 'FgNaira';
+  src: local('Arial'), local('ArialMT'), local('Helvetica Neue'), local('HelveticaNeue'), local('Segoe UI'), local('Roboto');
+  unicode-range: U+20A6;
+}
+
 /* ==========================================================================
    Fintegrity — design tokens (2027 rebuild)
    Reconciled to the campaign brand sheet: handoff/graphics-src/TypeSystem.dc.html.
@@ -45,7 +53,7 @@
   /* ---- Type families (set by next/font in the root layout) ------------- */
   --fg-font-serif: var(--font-lora), Georgia, 'Times New Roman', serif;
   --fg-font-serif-italic: var(--font-lora-italic), var(--font-lora), Georgia, serif;
-  --fg-font-sans:  var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fg-font-sans:  'FgNaira', var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fg-font-mono:  var(--font-mono), ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* ---- Type scale ------------------------------------------------------ */

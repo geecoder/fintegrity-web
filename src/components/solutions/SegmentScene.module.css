@@ -1,0 +1,39 @@
+.wrap { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.card {
+  background: var(--fg-white); border: 1px solid var(--fg-hair); border-top: 3px solid var(--fg-navy);
+  box-shadow: 10px 10px 0 rgba(14, 32, 70, 0.07); padding: 16px 18px 10px;
+}
+.head { font-family: var(--fg-font-serif); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; color: var(--fg-ink); margin-bottom: 6px; }
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+.caption { display: flex; justify-content: space-between; gap: 12px; font-family: var(--fg-font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--fg-text-2); }
+.caption span { text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Step-driven states: [data-on] is set when the scene reaches that step. */
+.fade { opacity: 0; transition: opacity 360ms var(--fg-ease); }
+.fade[data-on] { opacity: 1; }
+.rise { opacity: 0; transform: translateY(10px); transition: opacity 360ms var(--fg-ease), transform 360ms var(--fg-ease); }
+.rise[data-on] { opacity: 1; transform: none; }
+.grow { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform 480ms var(--fg-ease); }
+.grow[data-on] { transform: scaleY(1); }
+.bar { fill: #45D9A4; transform-box: fill-box; transform-origin: bottom; transition: transform 560ms var(--fg-ease), fill 300ms var(--fg-ease); }
+.barHot { fill: #D9632F; }
+.trace { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 560ms var(--fg-ease), stroke 300ms var(--fg-ease); }
+.trace[data-on] { stroke-dashoffset: 0; }
+.ring { stroke-dasharray: 1; transition: stroke-dashoffset 560ms var(--fg-ease), stroke 300ms var(--fg-ease); }
+.tint { transition: fill 300ms var(--fg-ease), stroke 300ms var(--fg-ease); }
+.pop { opacity: 0; transform: scale(0.4); transition: opacity 260ms var(--fg-ease), transform 420ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+.pop[data-on] { opacity: 1; transform: none; }
+.stamp { opacity: 0; transform: scale(1.4); transition: opacity 240ms var(--fg-ease), transform 420ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+.stamp[data-on] { opacity: 1; transform: none; }
+.dim { transition: opacity 500ms var(--fg-ease); }
+.dim[data-on] { opacity: 0.35; }
+.drop { transform-box: fill-box; transform-origin: top; transform: scaleY(0); transition: transform 380ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+.drop[data-on] { transform: none; }
+.coin { transition: transform 680ms var(--fg-ease-inout); }
+.twinkle { animation: sceneTwinkle 2.4s var(--fg-ease-inout) infinite; }
+@keyframes sceneTwinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade, .rise, .grow, .bar, .trace, .ring, .tint, .pop, .stamp, .dim, .drop, .coin { transition: none; }
+  .twinkle { animation: none; opacity: 1; }
+}

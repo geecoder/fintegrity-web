@@ -38,7 +38,7 @@ export default function StyleguidePage() {
             <p className="fg-label">Mono label · 12px · 0.08em</p>
             <div className="fg-btn-row">
               <ButtonLink href="/demo" location="styleguide">Book a demo</ButtonLink>
-              <ButtonLink href="/baseline-ready" variant="secondary" location="styleguide">Get the checklist</ButtonLink>
+              <ButtonLink href="/baseline-standards#checklist" variant="secondary" location="styleguide">Get the checklist</ButtonLink>
             </div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <StatePill state="CLEAR" /><StatePill state="FLAGGED" /><StatePill state="HELD_FOR_REVIEW" /><StatePill state="BLOCKED" />

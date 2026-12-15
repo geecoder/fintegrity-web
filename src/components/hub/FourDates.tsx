@@ -1,5 +1,6 @@
 import { BASELINE } from '@/lib/site'
 import { formatDate, daysUntil } from '@/components/ui/DaysLeft'
+import PlayWhenVisible from '@/components/motion/PlayWhenVisible'
 import styles from './Hub.module.css'
 
 /** The four Baseline Standards dates as a vertical timeline. Server-rendered; past dates dim. */
@@ -12,13 +13,13 @@ export default function FourDates() {
     { date: BASELINE.othersDeadline, what: 'Deadline for everyone else', note: 'Full compliance for other financial institutions, 24 months after issue.' },
   ]
   return (
-    <ol className={styles.dates}>
+    <PlayWhenVisible as="ol" className={styles.dates}>
       {rows.map((r, i) => {
         const left = daysUntil(r.date)
         const past = left === 0
         const last = i === rows.length - 1
         return (
-          <li key={r.date} className={`${styles.date} ${past ? styles.datePast : ''} ${last ? styles.dateFinal : ''}`}>
+          <li key={r.date} className={`${styles.date} ${past ? styles.datePast : ''} ${last ? styles.dateFinal : ''}`} style={{ ['--i' as string]: i }}>
             <span className={styles.dateNode} aria-hidden="true" />
             <p className={styles.dateFigure}><time dateTime={r.date}>{formatDate(r.date)}</time></p>
             <p className={styles.dateWhat}>{r.what}</p>
@@ -29,6 +30,6 @@ export default function FourDates() {
           </li>
         )
       })}
-    </ol>
+    </PlayWhenVisible>
   )
 }

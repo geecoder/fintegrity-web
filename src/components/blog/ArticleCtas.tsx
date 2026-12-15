@@ -14,7 +14,7 @@ function Block({ children, href, label, location }: { children?: ReactNode; href
 
 /** In-article call to action: the Baseline Ready checklist (episodes 1 to 4). */
 export function ChecklistCta({ children }: { children?: ReactNode }) {
-  return <Block href="/baseline-ready" label="Get the checklist" location="blog-article-checklist">{children}</Block>
+  return <Block href="/baseline-standards#checklist" label="Get the checklist" location="blog-article-checklist">{children}</Block>
 }
 
 /** In-article call to action: the matching product page (episodes 5 to 8). */

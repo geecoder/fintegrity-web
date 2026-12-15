@@ -8,6 +8,7 @@ import CtaBand from '@/components/ui/CtaBand'
 import ButtonLink from '@/components/ui/ButtonLink'
 import CountdownChip from '@/components/ui/CountdownChip'
 import PortalView from '@/components/solutions/PortalView'
+import SegmentScene from '@/components/solutions/SegmentScene'
 import { SEGMENT_COPY, getSegment } from '@/components/solutions/segments'
 import { SEGMENTS } from '@/lib/site'
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
@@ -57,11 +58,13 @@ export default async function SegmentPage({ params }: Params) {
               <ButtonLink href="/demo?intent=walkthrough" location={`segment-${s.key}-hero`} eventProps={{ segment: s.key }}>Book a demo</ButtonLink>
               <ButtonLink href="#rules" variant="secondary" location={`segment-${s.key}-hero`}>See the rules</ButtonLink>
             </div>
+            <div className={styles.heroFor}>
+              <p className="fg-body-sm"><span className="fg-label">For</span> {s.audience}. {site.line}</p>
+              <CountdownChip />
+            </div>
           </div>
-          <div className={styles.heroAside}>
-            <p className="fg-label">For</p>
-            <p className="fg-body">{s.audience}. {site.line}</p>
-            <div><CountdownChip /></div>
+          <div className={styles.heroTicket}>
+            <SegmentScene segment={s.key} />
           </div>
         </div>
       </Section>
@@ -127,7 +130,6 @@ export default async function SegmentPage({ params }: Params) {
         title={<>See these rules on <Em>transactions like yours.</Em></>}
         body="A 30-minute walkthrough with the team that builds Fintegrity."
         primary={{ href: '/demo?intent=walkthrough', label: 'Book a demo' }}
-        secondary={{ href: '/baseline-ready', label: 'Get the checklist' }}
         location={`segment-${s.key}-cta`}
       />
     </>

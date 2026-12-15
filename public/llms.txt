@@ -4,7 +4,7 @@
 
 ## Products
 - [Transaction monitoring](https://www.getfintegrity.com/products/transaction-monitoring): a decision before the money moves; fail-closed by default (held for review, never cleared).
-- [Decision API](https://www.getfintegrity.com/products/transaction-monitoring/decision-api): POST /oauth/token, then POST /v1/transactions. Docs: https://api.dev.getfintegrity.com/docs
+- [Decision API](https://www.getfintegrity.com/products/transaction-monitoring#decision-api): POST /oauth/token, then POST /v1/transactions. Docs: https://api.dev.getfintegrity.com/docs
 - [AML screening](https://www.getfintegrity.com/products/aml-screening): customers and counterparties against sanctions and PEP lists.
 - [Verification](https://www.getfintegrity.com/products/verification): identity and business verification for Nigerian fintechs.
 - [Customer lifecycle](https://www.getfintegrity.com/products/customer-lifecycle): one risk rating per customer, reviewed on time.

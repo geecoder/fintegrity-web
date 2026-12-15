@@ -8,7 +8,7 @@ import CountdownChip from '@/components/ui/CountdownChip'
 import BrowserFrame from '@/components/ui/BrowserFrame'
 import WhatWeDo from '@/components/ui/WhatWeDo'
 import { WHAT_WE_DO_ROWS } from '@/components/product/what-we-do'
-import Confirm, { Fact } from '@/components/ui/Confirm'
+import { Fact } from '@/components/ui/Confirm'
 import DecisionGate from '@/components/illustrations/DecisionGate'
 import FourDates from '@/components/home/FourDates'
 import GapDiagram from '@/components/home/GapDiagram'
@@ -21,6 +21,7 @@ import EvidencePack from '@/components/portal/EvidencePack'
 import { ALERT_ROWS, CASE, EVIDENCE } from '@/components/portal/fixtures'
 import CodePair from '@/components/product/CodeSample'
 import DocsLink from '@/components/product/DocsLink'
+import IntegrateOnce from '@/components/motion/IntegrateOnce'
 import { TX_REQUEST_CURL, TX_RESPONSE_HELD } from '@/components/product/api-samples'
 import { COMPANY, FOUNDERS, FOUNDING_PARTNERS, SEGMENTS } from '@/lib/site'
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
@@ -59,14 +60,11 @@ export default function HomePage() {
             </p>
             <div className="fg-btn-row">
               <ButtonLink href="/demo" location="home-hero">Book a demo</ButtonLink>
-              <ButtonLink href="/baseline-ready" variant="secondary" location="home-hero">Get the Baseline Ready checklist</ButtonLink>
             </div>
             <p className={styles.facts}>
-              <Confirm>Live in production (D5)</Confirm>
+              <span>Live in production</span>
               <span aria-hidden="true">·</span>
-              <Confirm>Four products, one customer record (D5)</Confirm>
-              <span aria-hidden="true">·</span>
-              <span>Built in {COMPANY.city}</span>
+              <span>Four products, one customer record</span>
             </p>
           </div>
           <div className={styles.heroArt}>
@@ -148,10 +146,15 @@ export default function HomePage() {
         <div className={styles.engineers}>
           <div className={styles.head}>
             <p className="fg-label">For engineers</p>
-            <h2 className="fg-h2">One call before the <Em>money moves</Em>.</h2>
+            <h2 className="fg-h2">Integrate once. <Em>Use all four.</Em></h2>
             <p className="fg-body">
-              Send the transaction with <code className={styles.inline}>POST /v1/transactions</code> before it settles. Act on <code className={styles.inline}>system_action</code>: complete, hold until cleared, or reject. Fintegrity decides and records; your system moves the money.
+              One API, one credential and one set of signed webhooks cover verification, AML screening, transaction monitoring and
+              customer lifecycle. Start with one product and switch on the rest later, with no second integration.
             </p>
+            <p className="fg-body">
+              In the payment path it is a single call: send the transaction with <code className={styles.inline}>POST /v1/transactions</code> before it settles, then act on <code className={styles.inline}>system_action</code>. Fintegrity decides and records; your system moves the money.
+            </p>
+            <IntegrateOnce />
             <div className={styles.links}>
               <ButtonLink href="/sandbox" location="home-engineers" event="Primary CTA Clicked">Get sandbox access</ButtonLink>
               <DocsLink location="home-engineers" />

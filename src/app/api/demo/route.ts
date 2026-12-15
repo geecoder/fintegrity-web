@@ -51,7 +51,7 @@ interface DemoFormPayload {
 }
 
 const FALLBACK_ERROR =
-  'Demo request could not be submitted right now. Please email contact@getfintegrity.com directly.'
+  'Demo request could not be submitted right now. Please email gee@getfintegrity.com directly.'
 
 function isConfigured(value: string | undefined): value is string {
   return !!value && !value.startsWith('your_')

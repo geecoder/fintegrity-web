@@ -35,7 +35,7 @@ Each can be answered in one line. Until then the page shows a visible `{{CONFIRM
 22. Confirm the data protection position: Fintegrity is the processor for client customer data and offers a DPA.
 23. The sub-processor list (hosting, the verification data source described generically, email, and anything else that touches client customer data), with where each processes data.
 24. How quickly are clients told about a personal data breach?
-25. Is there a dedicated security reporting address, or is contact@getfintegrity.com right?
+25. Is there a dedicated security reporting address, or is gee@getfintegrity.com right?
 
 ## Pricing (`/pricing`) — D6
 26. Billing currency: naira, dollars or both?

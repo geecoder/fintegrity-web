@@ -84,7 +84,7 @@ export default function LeadForm({ form, fields, submitLabel, event, success, lo
       setMessage(json.error ?? 'Please check the highlighted fields.')
       setStatus('error')
     } catch {
-      setMessage('This form could not be sent just now. Please try again, or email contact@getfintegrity.com.')
+      setMessage('This form could not be sent just now. Please try again, or email gee@getfintegrity.com.')
       setStatus('error')
     }
   }

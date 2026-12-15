@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://www.getfintegrity.com'
-export const CONTACT_EMAIL = 'contact@getfintegrity.com'
+export const CONTACT_EMAIL = 'gee@getfintegrity.com'
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/getfintegrity/'
 
 // One docs URL everywhere (D3). www.api.getfintegrity.com does not resolve

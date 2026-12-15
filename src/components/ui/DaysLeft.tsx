@@ -14,7 +14,8 @@ export function daysUntil(isoDate: string, now: Date = new Date()): number {
 
 /**
  * The number of days to a deadline. Rendered on the server (routes revalidate hourly) and
- * kept current in the browser by LiveDays, which rolls over at midnight Lagos time.
+ * kept current in the browser by LiveDays, in the visitor's own time zone and rolling over
+ * at their local midnight.
  */
 export default function DaysLeft({ to = BASELINE.othersDeadline, unit = false }: { to?: string; unit?: boolean }) {
   return <LiveDays to={to} initial={daysUntil(to)} unit={unit} />

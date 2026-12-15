@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/lib/config'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.getfintegrity.com/cookie-policy' },
 }
 
-const DPO_EMAIL = 'privacy@getfintegrity.com'
+const DPO_EMAIL = CONTACT_EMAIL
 
 const COOKIE_TABLE = [
   {
@@ -169,7 +170,7 @@ export default function CookiePolicyPage() {
             We review this Policy at least annually and whenever our cookie use changes. If we make material
             changes — such as adding a new category of non-essential cookies — we will update the effective date
             and re-present the banner for fresh consent. Questions and requests may be directed to our Data
-            Protection Officer at <a href={`mailto:${DPO_EMAIL}`}>privacy@getfintegrity.com</a> or to 13B, Luis
+            Protection Officer at <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a> or to 13B, Luis
             Ubebe, Coker Estate, Shasha, Akowonjo, Lagos State, Nigeria. You may lodge a complaint at any time with
             the NDPC (ndpc.gov.ng).
           </p>

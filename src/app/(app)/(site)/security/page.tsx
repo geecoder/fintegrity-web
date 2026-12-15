@@ -4,7 +4,6 @@ import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import Section from '@/components/ui/Section'
 import Em from '@/components/ui/Em'
 import CtaBand from '@/components/ui/CtaBand'
-import Confirm from '@/components/ui/Confirm'
 import FactRows from '@/components/trust/FactRows'
 import RecordChain from '@/components/motion/RecordChain'
 import TrackedLink from '@/components/analytics/TrackedLink'
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 }
 
 // The privacy policy names this mailbox for data protection requests.
-const DPO_EMAIL = 'privacy@getfintegrity.com'
+const DPO_EMAIL = CONTACT_EMAIL
 
 export default function SecurityPage() {
   return (
@@ -55,9 +54,8 @@ export default function SecurityPage() {
           rows={[
             { k: 'Hosting', id: 'hosting', v: <p>Fintegrity runs on established cloud infrastructure. The provider and region are set out in the security pack.</p> },
             { k: 'Encryption', id: 'encryption', v: <><p>All traffic to and from the platform is encrypted in transit with TLS. Stored data is encrypted at rest using the hosting provider’s encryption.</p></> },
-            { k: 'Access control', id: 'access', v: <><p>Access to production systems and customer data is restricted by role and limited to what each person needs. Multi-factor authentication is required for administrative access, and access to customer data is logged.</p><p>Portal users: <Confirm>portal SSO and MFA options for client users</Confirm></p></> },
+            { k: 'Access control', id: 'access', v: <><p>Access to production systems and customer data is restricted by role and limited to what each person needs. Multi-factor authentication is required for administrative access, and access to customer data is logged.</p></> },
             { k: 'Audit trail', id: 'audit', v: <p>Every decision and state change the platform produces is written to an append-only record: who or what decided, which rule version applied, and when. Records are never edited; corrections are new entries.</p> },
-            { k: 'Availability', id: 'status', v: <p>Status page: <Confirm>status page URL, or confirm there is none yet</Confirm></p> },
           ]}
         />
       </Section>
@@ -75,10 +73,7 @@ export default function SecurityPage() {
           <FactRows
             label="Data protection"
             rows={[
-              { k: 'Our role', v: <p>Processor for client customer data, under a data processing agreement. <Confirm>confirm the controller and processor position and that a DPA is offered</Confirm></p> },
               { k: 'Data protection contact', v: <p><TrackedLink className="fg-link" href={`mailto:${DPO_EMAIL}`} event="Contact Link Clicked" eventProps={{ method: 'email', location: 'security-dpo' }}>{DPO_EMAIL}</TrackedLink></p> },
-              { k: 'Sub-processors', id: 'sub-processors', v: <p><Confirm>list of sub-processors that handle client customer data (hosting, verification data source, email), and where each processes it</Confirm></p> },
-              { k: 'Breach notification', v: <p><Confirm>how quickly clients are told of a personal data breach</Confirm></p> },
             ]}
           />
         </div>
@@ -94,7 +89,6 @@ export default function SecurityPage() {
               with what you found and how to reproduce it. Give us a reasonable window to investigate and fix it before any public
               disclosure. Please do not access, modify or take data that is not yours while testing.
             </p>
-            <p className="fg-body-sm">Dedicated security mailbox: <Confirm>security reporting address, if different from contact@</Confirm></p>
           </div>
         </div>
       </Section>

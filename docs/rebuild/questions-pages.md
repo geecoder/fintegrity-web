@@ -28,18 +28,18 @@ Each can be answered in one line. Until then the page shows a visible `{{CONFIRM
 ## Security (`/security`)
 16. Hosting provider and region; does client customer data stay in Nigeria?
 17. Minimum TLS version, at-rest encryption algorithm and who manages the keys.
-18. Do client portal users get SSO and MFA?
+18. ~~Do client portal users get SSO and MFA?~~ Removed from the site 15 Dec 2026 at Genesis's request.
 19. How long is evidence (the decision record) retained?
 20. Has an independent penetration test been run? When? Can a summary be shared?
-21. Is there a status page? If yes, its URL.
-22. Confirm the data protection position: Fintegrity is the processor for client customer data and offers a DPA.
-23. The sub-processor list (hosting, the verification data source described generically, email, and anything else that touches client customer data), with where each processes data.
-24. How quickly are clients told about a personal data breach?
-25. Is there a dedicated security reporting address, or is gee@getfintegrity.com right?
+21. ~~Is there a status page? If yes, its URL.~~ Removed from the site 15 Dec 2026 at Genesis's request.
+22. ~~Confirm the data protection position: Fintegrity is the processor for client customer data and offers a DPA.~~ Removed from the site 15 Dec 2026 at Genesis's request.
+23. ~~The sub-processor list (hosting, the verification data source described generically, email, and anything else that touches client customer data), with where each processes data.~~ Removed from the site 15 Dec 2026 at Genesis's request.
+24. ~~How quickly are clients told about a personal data breach?~~ Removed from the site 15 Dec 2026 at Genesis's request.
+25. ~~Security reporting address~~ Answered 15 Dec 2026: gee@getfintegrity.com is the one address for everything, including security and personal data requests (privacy@ is no longer used).
 
 ## Pricing (`/pricing`) — D6
 26. Billing currency: naira, dollars or both?
-27. ~~Worked example~~ Answered 14 Dec 2026: simple illustrative sample on /pricing; see OPEN-QUESTIONS.md.
+27. ~~Worked example~~ Superseded 15 Dec 2026: no sample prices on the site; visitors ask for a quote.
 
 ## Hub and checklist
 28. Should the checklist PDF be regenerated after compliance review of the dates? Run `node scripts/build-checklist-pdf.mjs` against a running site and commit the new PDF.

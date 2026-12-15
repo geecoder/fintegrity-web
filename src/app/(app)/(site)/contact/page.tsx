@@ -58,7 +58,7 @@ export default function ContactPage() {
             label="Email routes"
             rows={[
               { k: 'General, partnerships and press', v: <TrackedLink className="fg-link" href={`mailto:${CONTACT_EMAIL}`} event="Contact Link Clicked" eventProps={{ method: 'email', location: 'contact-general' }}>{CONTACT_EMAIL}</TrackedLink> },
-              { k: 'Personal data requests', v: <TrackedLink className="fg-link" href="mailto:privacy@getfintegrity.com" event="Contact Link Clicked" eventProps={{ method: 'email', location: 'contact-privacy' }}>privacy@getfintegrity.com</TrackedLink> },
+              { k: 'Personal data requests', v: <TrackedLink className="fg-link" href={`mailto:${CONTACT_EMAIL}`} event="Contact Link Clicked" eventProps={{ method: 'email', location: 'contact-privacy' }}>{CONTACT_EMAIL}</TrackedLink> },
               { k: 'Security issues', v: <Link className="fg-link" href="/security#disclosure">How to report a vulnerability</Link> },
               { k: 'LinkedIn', v: <TrackedLink className="fg-link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" event="Outbound Link Clicked" eventProps={{ location: 'contact-linkedin' }}>Fintegrity on LinkedIn</TrackedLink> },
             ]}

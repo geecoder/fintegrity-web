@@ -95,7 +95,6 @@ export default function ScreeningDemo({ location = 'aml-screening' }: { location
           <CodeBlock label="Response" meta="200 OK" code={s.response} tall />
         </div>
       </div>
-      <p className={styles.caption}>In the shape of the published API reference. The default threshold is 60; the business example raises it to 85.</p>
     </div>
   )
 }

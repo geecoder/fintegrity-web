@@ -20,6 +20,15 @@ const VOLUMES = [
 
 const PRODUCTS = ['Verification', 'AML screening', 'Transaction monitoring', 'Customer lifecycle']
 
+const SUBMIT: Record<DemoIntent, string> = {
+  walkthrough: 'Send and pick a time',
+  quote: 'Request my quote',
+  security: 'Request the security review',
+  partner: 'Send my application',
+  sandbox: 'Request sandbox access',
+  coverage: 'Check my countries',
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 type FieldName = 'firstName' | 'lastName' | 'email' | 'company' | 'role' | 'volume' | 'intent'
 type Errors = Partial<Record<FieldName, string>>
@@ -36,6 +45,7 @@ export default function DemoForm({ initialIntent = 'walkthrough' }: { initialInt
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
   const [message, setMessage] = useState('')
+  const [intent, setIntent] = useState<DemoIntent>(initialIntent)
   const started = useRef(false)
 
   function onStart() {
@@ -120,7 +130,15 @@ export default function DemoForm({ initialIntent = 'walkthrough' }: { initialInt
     <form className="fg-form" noValidate onSubmit={onSubmit} onFocus={onStart}>
       <div className="fg-field">
         <label className="fg-field-label" htmlFor={id('intent')}>What would you like?</label>
-        <select id={id('intent')} name="intent" className="fg-select" defaultValue={initialIntent} {...aria('intent')}>
+        <select
+          id={id('intent')} name="intent" className="fg-select" value={intent} {...aria('intent')}
+          onChange={(e) => {
+            const next = e.target.value as DemoIntent
+            setIntent(next)
+            // Keep the page's headline and "what happens next" in step with the choice.
+            router.replace(`/demo?intent=${next}`, { scroll: false })
+          }}
+        >
           {INTENTS.map((i) => <option key={i.value} value={i.value}>{i.label}</option>)}
         </select>
         {err('intent')}
@@ -174,11 +192,11 @@ export default function DemoForm({ initialIntent = 'walkthrough' }: { initialInt
 
       <fieldset className="fg-field" style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
         <legend className="fg-field-label" style={{ padding: 0, marginBottom: 7 }}>Products of interest <span className="fg-field-hint">(optional)</span></legend>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 18px' }}>
+        <div className="fg-checks">
           {PRODUCTS.map((p) => (
-            <label key={p} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, fontSize: 15.5, color: 'var(--fg-text)' }}>
-              <input type="checkbox" name="products" value={p} style={{ width: 18, height: 18, accentColor: 'var(--fg-emerald)' }} />
-              {p}
+            <label key={p} className="fg-check">
+              <input type="checkbox" name="products" value={p} />
+              <span>{p}</span>
             </label>
           ))}
         </div>
@@ -199,7 +217,7 @@ export default function DemoForm({ initialIntent = 'walkthrough' }: { initialInt
       </p>
       <div>
         <button type="submit" className="fg-btn fg-btn-primary" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending…' : <>Send and pick a time <span aria-hidden="true">→</span></>}
+          {status === 'sending' ? 'Sending…' : <>{SUBMIT[intent]} <span aria-hidden="true">→</span></>}
         </button>
       </div>
       <p role="alert" className="fg-field-error" style={{ minHeight: '1em' }}>{status === 'error' ? message : ''}</p>

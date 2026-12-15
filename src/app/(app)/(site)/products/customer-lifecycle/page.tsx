@@ -68,7 +68,7 @@ export default function CustomerLifecyclePage() {
         title={<>One risk rating per customer, <Em>reviewed on time</Em>.</>}
         lead="Rated, reviewed and kept current, so the rating is a setting your controls use, not a note in a file."
         art={<ProdCustomerLifecycle />}
-        primary={{ href: '/demo', label: 'Book a demo' }}
+        primary={{ href: '/demo?intent=walkthrough', label: 'Book a demo' }}
         secondary={{ href: '#portal', label: 'See it in the portal' }}
         note="Available today, alongside verification, AML screening and transaction monitoring."
         location="lifecycle-hero"
@@ -141,7 +141,7 @@ export default function CustomerLifecyclePage() {
       <CtaBand
         title={<>Make the rating <Em>a control</Em>.</>}
         body="See how a rating, a policy and a review date reach the payment path."
-        primary={{ href: '/demo', label: 'Book a demo' }}
+        primary={{ href: '/demo?intent=walkthrough', label: 'Book a demo' }}
         secondary={{ href: '/products/verification', label: 'Start with verification' }}
         location="lifecycle-cta"
       />

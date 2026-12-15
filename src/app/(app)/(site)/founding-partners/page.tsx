@@ -43,7 +43,7 @@ export default function FoundingPartnersPage() {
             <h1 className="fg-display">Five seats. <Em>Ninety days.</Em></h1>
             <p className="fg-lead">Get Baseline Ready on our platform, with our founders on call.</p>
             <div className="fg-btn-row">
-              <ButtonLink href="#apply" location="founding-partners-hero">Apply for a seat</ButtonLink>
+              <ButtonLink href="/demo?intent=partner" location="founding-partners-hero">Apply for a seat</ButtonLink>
               <ButtonLink href="#exchange" variant="secondary" location="founding-partners-hero">See the exchange</ButtonLink>
             </div>
             <p className={styles.heroMeta}>

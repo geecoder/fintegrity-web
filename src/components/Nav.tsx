@@ -108,7 +108,7 @@ export default function Nav() {
               </ul>
               <div className={styles.panelFoot}>
                 <Link href="/products/transaction-monitoring#decision-api" className="fg-arrow-link">Decision API for engineers <span aria-hidden="true">→</span></Link>
-                <Link href="/sandbox" className="fg-arrow-link">Get sandbox access <span aria-hidden="true">→</span></Link>
+                <Link href="/demo?intent=sandbox" className="fg-arrow-link">Get sandbox access <span aria-hidden="true">→</span></Link>
               </div>
             </div>
           </div>

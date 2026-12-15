@@ -1,14 +1,30 @@
 .page { padding-block: clamp(40px, 6vw, 88px) clamp(56px, 8vw, 112px); }
-.grid {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  grid-template-areas: 'head form' 'facts form'; column-gap: clamp(32px, 6vw, 96px); row-gap: 40px; align-items: start;
-}
-.head { grid-area: head; display: grid; gap: 20px; }
-.formPanel { grid-area: form; padding: clamp(22px, 3.5vw, 40px); border: 1px solid var(--fg-rule-soft); border-radius: var(--fg-r-2); }
-.facts { grid-area: facts; margin: 0; border-top: 1px solid var(--fg-hair); }
-.facts > div { padding: 18px 0; border-bottom: 1px solid var(--fg-hair); }
-.facts dt { font-family: var(--fg-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-accent); }
-.facts dd { margin: 6px 0 0; font-size: 16.5px; line-height: 1.55; color: var(--fg-text); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: clamp(32px, 6vw, 96px); align-items: start; }
+
+/* Left column: stays in view while the form scrolls on desktop. */
+.side { display: grid; gap: 32px; align-content: start; position: sticky; top: 96px; }
+.head { display: grid; gap: 18px; }
+.facts { margin: 0; border-top: 1px solid var(--fg-hair); }
+.facts > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--fg-hair); }
+.facts dt { font-family: var(--fg-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-accent); padding-top: 3px; }
+.facts dd { margin: 0; font-size: 16px; line-height: 1.55; color: var(--fg-text); }
+.host { display: flex; gap: 14px; align-items: center; }
+.host p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--fg-text-2); }
+.host b { color: var(--fg-text); font-weight: 600; }
+.mono { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--fg-navy); color: var(--fg-paper-ink); font-family: var(--fg-font-serif); font-weight: 600; font-size: 15px; box-shadow: 0 0 0 4px var(--fg-emerald-wash); }
+
+.formPanel { padding: clamp(22px, 3.5vw, 40px); border: 1px solid var(--fg-rule-soft); border-radius: var(--fg-r-2); box-shadow: 0 1px 2px rgba(16, 32, 64, 0.04), 0 12px 32px -18px rgba(16, 32, 64, 0.18); }
+
 @media (max-width: 900px) {
-  .grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'form' 'facts'; row-gap: 28px; }
+  .grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .side { position: static; gap: 24px; }
+  /* On phones the form comes straight after the headline; the details follow it. */
+  .side { display: contents; }
+  .head { order: 1; }
+  .formPanel { order: 2; }
+  .facts { order: 3; }
+  .host { order: 4; }
+}
+@media (max-width: 480px) {
+  .facts > div { grid-template-columns: minmax(0, 1fr); }
 }

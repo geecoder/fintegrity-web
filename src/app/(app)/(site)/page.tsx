@@ -58,7 +58,7 @@ export default function HomePage() {
               Verification, AML screening and transaction monitoring for CBN-regulated fintechs. One decision before money moves, with the evidence to show for it.
             </p>
             <div className="fg-btn-row">
-              <ButtonLink href="/demo" location="home-hero">Book a demo</ButtonLink>
+              <ButtonLink href="/demo?intent=walkthrough" location="home-hero">Book a demo</ButtonLink>
             </div>
           </div>
           <div className={styles.heroArt}>
@@ -149,7 +149,7 @@ export default function HomePage() {
             </p>
             <IntegrateOnce />
             <div className={styles.links}>
-              <ButtonLink href="/sandbox" location="home-engineers" event="Primary CTA Clicked">Get sandbox access</ButtonLink>
+              <ButtonLink href="/demo?intent=sandbox" location="home-engineers" event="Primary CTA Clicked">Get sandbox access</ButtonLink>
               <DocsLink location="home-engineers" />
             </div>
           </div>
@@ -216,7 +216,7 @@ export default function HomePage() {
             <p className="fg-body">
               A small group of institutions work with us closely for {FOUNDING_PARTNERS.days} days to get ready for the Standards. Applications open {new Date(`${FOUNDING_PARTNERS.applicationsOpen}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.
             </p>
-            <ButtonLink href="/founding-partners" location="home-founding-partners">See the programme</ButtonLink>
+            <ButtonLink href="/demo?intent=partner" location="home-founding-partners">See the programme</ButtonLink>
           </div>
           <div className={styles.seats} aria-label={`${FOUNDING_PARTNERS.seatsOpen} of ${FOUNDING_PARTNERS.seats} seats open`} role="img">
             <span className={`fg-figure ${styles.seatsFigure}`}>{FOUNDING_PARTNERS.seatsOpen}</span>

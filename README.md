@@ -10,7 +10,7 @@ The rebuild brief, content and campaign graphics are in [`handoff/`](handoff/). 
 - Design tokens in `src/styles/tokens.css`; shared primitives (`fg-*` classes) in `src/app/(app)/globals.css`; components in `src/components/ui/`. See them all at `/styleguide` (not served in production).
 - Fonts through `next/font`: Lora (headlines and the italic emerald phrase), Inter (text and figures), JetBrains Mono (labels and code).
 - Blog: Baseline Ready series as MDX in `content/blog/*.mdx`; the 13 earlier posts as typed blocks in `src/content/blog/*.ts`.
-- Forms post to HubSpot from the server (`/api/demo`, `/api/newsletter`, `/api/lead/[form]`).
+- One form, Book a demo (`/demo`), posts to HubSpot from the server (`/api/demo`). Sandbox, Founding Partners and verification coverage requests open the same form with the request preselected (`/demo?intent=sandbox|partner|coverage`).
 - Hosted on Vercel. No database, no CMS (Payload was removed in December 2026).
 - Node 20.18.3 (`.nvmrc`).
 
@@ -59,14 +59,10 @@ Each series article is `contentType: regulatory`. While `reviewStatus: pending` 
 | --- | --- |
 | `NEXT_PUBLIC_GTM_ID` | Google Tag Manager (consent-gated) |
 | `NEXT_PUBLIC_MIXPANEL_TOKEN`, `NEXT_PUBLIC_MIXPANEL_API_HOST` | Mixpanel (consent-gated) |
-| `NEXT_PUBLIC_HUBSPOT_PORTAL_ID` | HubSpot portal for every form |
+| `NEXT_PUBLIC_HUBSPOT_PORTAL_ID` | HubSpot portal |
 | `NEXT_PUBLIC_HUBSPOT_FORM_ID` | Book a demo form |
-| `NEXT_PUBLIC_HUBSPOT_NEWSLETTER_FORM_ID`, `HUBSPOT_PRIVATE_TOKEN` | Blog subscribe |
-| `HUBSPOT_SANDBOX_FORM_ID` | Sandbox access request (new) |
-| `HUBSPOT_FOUNDING_PARTNERS_FORM_ID` | Founding Partners application (new) |
-| `HUBSPOT_VERIFICATION_WAITLIST_FORM_ID` | Verification "tell us where you operate" (new) |
 
-A form whose variable is missing still shows its success message, so previews work; nothing reaches HubSpot until the variable is set. `DATABASE_URI`, `PAYLOAD_SECRET` and the `R2_*` variables are no longer used and can be deleted from Vercel.
+If either HubSpot variable is missing, the form still shows its success message, so previews work; nothing reaches HubSpot until both are set. `NEXT_PUBLIC_HUBSPOT_NEWSLETTER_FORM_ID`, `HUBSPOT_PRIVATE_TOKEN`, `HUBSPOT_SANDBOX_FORM_ID`, `HUBSPOT_FOUNDING_PARTNERS_FORM_ID` and `HUBSPOT_VERIFICATION_WAITLIST_FORM_ID` are no longer used. `DATABASE_URI`, `PAYLOAD_SECRET` and the `R2_*` variables are no longer used and can be deleted from Vercel.
 
 Vercel settings: Framework preset Next.js, Node.js version 20.x, build command `npm run build` (the default), install command `npm ci`.
 

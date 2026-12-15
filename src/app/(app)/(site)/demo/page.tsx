@@ -25,6 +25,8 @@ const HEADLINES: Record<DemoIntent, { pre: string; em: string; lede: string }> =
   quote: { pre: 'A quote built on ', em: 'your volume.', lede: 'Pricing is quoted. Tell us your volume and which products you need, and we will come back with a number built around your business.' },
   security: { pre: 'The security pack, ', em: 'and the people who wrote it.', lede: 'Ask for the security pack and a review call. We walk your security reviewer through hosting, access, encryption and data protection.' },
   partner: { pre: 'Talk to us about ', em: 'a Founding Partner seat.', lede: 'Five seats, ninety days, founders on call. Tell us about your institution and we will set up a fit call.' },
+  sandbox: { pre: 'Sandbox access for ', em: 'your engineers.', lede: 'Tell us who you are and we will send sandbox credentials to your work email, with a link to the docs.' },
+  coverage: { pre: 'Verification in ', em: 'your countries.', lede: 'Tell us where your customers are, in the message box below, and we will confirm which checks are available in each country.' },
 }
 
 export default async function DemoPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

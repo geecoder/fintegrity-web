@@ -9,7 +9,6 @@ import DaysLeft, { formatDate } from '@/components/ui/DaysLeft'
 import Em from '@/components/ui/Em'
 import BlogIndexFilter from '@/components/blog/BlogIndexFilter'
 import SeriesCover from '@/components/blog/SeriesCover'
-import Subscribe from '@/components/blog/Subscribe'
 import styles from './page.module.css'
 
 // Series cards carry the live day count.
@@ -103,11 +102,6 @@ export default function BlogIndexPage() {
         </div>
       </section>
 
-      <section className="fg-surface-white fg-section-sm">
-        <div className="fg-container">
-          <Subscribe location="blog-index" />
-        </div>
-      </section>
     </>
   )
 }

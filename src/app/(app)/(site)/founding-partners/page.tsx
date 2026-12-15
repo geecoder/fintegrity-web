@@ -5,8 +5,6 @@ import Section from '@/components/ui/Section'
 import Em from '@/components/ui/Em'
 import ButtonLink from '@/components/ui/ButtonLink'
 import DaysLeft, { formatDate } from '@/components/ui/DaysLeft'
-import LeadForm, { type LeadField } from '@/components/forms/LeadForm'
-import CheckConfirm from '@/components/campaign/CheckConfirm'
 import { PlatformStack, SeatsBoard, TradeLedger, NinetyDays } from '@/components/campaign/FoundingPartners'
 import { BASELINE, FOUNDING_PARTNERS } from '@/lib/site'
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
@@ -30,30 +28,6 @@ export const metadata: Metadata = {
   openGraph: {
     images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/founding-partners` },
 }
-
-// NEEDS COMPLIANCE REVIEW: licence categories offered in the form.
-const LICENCES = [
-  'Payment service provider (PSP / PSSP)',
-  'Mobile money operator',
-  'International money transfer operator (IMTO)',
-  'Microfinance bank',
-  'Switching and processing',
-  'Payment solution service provider',
-  'Digital lender',
-  'Commercial or merchant bank',
-  'Other, or not yet licensed',
-]
-
-const FIELDS: LeadField[] = [
-  { name: 'firstName', label: 'First name', autoComplete: 'given-name', required: true, half: true },
-  { name: 'lastName', label: 'Last name', autoComplete: 'family-name', required: true, half: true },
-  { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email', required: true },
-  { name: 'company', label: 'Institution', autoComplete: 'organization', required: true },
-  { name: 'role', label: 'Role', autoComplete: 'organization-title', required: true },
-  { name: 'licence', label: 'Licence type', type: 'select', options: LICENCES, required: true },
-  { name: 'stage', label: 'How monitoring runs today', type: 'select', options: ['Manual review', 'Overnight or batch', 'Real time', 'Not in place yet'] },
-  { name: 'notes', label: 'The one thing you most want fixed', type: 'textarea' },
-]
 
 export default function FoundingPartnersPage() {
   const open = FOUNDING_PARTNERS.seatsOpen
@@ -146,24 +120,12 @@ export default function FoundingPartnersPage() {
             <p className="fg-body-sm">Fintegrity provides technology, not legal or compliance advice.</p>
           </div>
           <div className={`fg-surface-white ${styles.formPanel}`}>
-            <LeadForm
-              form="founding-partners"
-              fields={FIELDS}
-              submitLabel="Send my application"
-              event="Founding Partner Application Submitted"
-              location="founding-partners-apply"
-              consentNote={<>We use these details to assess your application and contact you about the programme. See our <Link href="/privacy">privacy policy</Link>.</>}
-              success={
-                <div className={styles.success}>
-                  <CheckConfirm />
-                  <p className="fg-h3">Application received.</p>
-                  <p className="fg-body">
-                    Thank you. A founder reads every application. Applications close on {formatDate(CLOSES)}; fit calls
-                    follow in early March, and the cohort starts on {formatDate(STARTS)}.
-                  </p>
-                </div>
-              }
-            />
+            <h2 className="fg-h3">Apply for a seat</h2>
+            <p className="fg-body">
+              A founder reads every application. Applications close on {formatDate(CLOSES)}; fit calls follow in early March,
+              and the cohort starts on {formatDate(STARTS)}.
+            </p>
+            <div><ButtonLink href="/demo?intent=partner" location="founding-partners-apply">Apply now</ButtonLink></div>
           </div>
         </div>
       </Section>

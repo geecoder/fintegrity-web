@@ -48,10 +48,6 @@ export const MARKETING_EVENTS = [
   'Contact Link Clicked',
   'Outbound Link Clicked',
   // 2027 rebuild — dataLayer receives these snake_cased (e.g. founding_partner_application_submitted …)
-  'Sandbox Request Submitted',
-  'Founding Partner Application Submitted',
-  'Newsletter Subscribed',
-  'Waitlist Joined',
   'Decision Demo Interacted',
   'Docs Link Clicked',
 ] as const

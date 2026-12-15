@@ -3,14 +3,13 @@ import Link from 'next/link'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import Section from '@/components/ui/Section'
 import Em from '@/components/ui/Em'
-import LeadForm, { type LeadField } from '@/components/forms/LeadForm'
-import CheckConfirm from '@/components/campaign/CheckConfirm'
+import ButtonLink from '@/components/ui/ButtonLink'
 import TrackedLink from '@/components/analytics/TrackedLink'
 import { API_DOCS_URL, SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
 const TITLE = 'Request Sandbox Access to the Decision API'
-const DESCRIPTION = 'Get sandbox credentials for the Fintegrity decision API and send your first test transaction. Three fields: work email, company, role.'
+const DESCRIPTION = 'Get sandbox credentials for the Fintegrity decision API and send your first test transaction. One short form, then credentials by email.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -19,15 +18,6 @@ export const metadata: Metadata = {
   openGraph: {
     images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/sandbox` },
 }
-
-const FIELDS: LeadField[] = [
-  { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email', required: true },
-  { name: 'company', label: 'Company', autoComplete: 'organization', required: true },
-  {
-    name: 'role', label: 'Role', type: 'select', required: true,
-    options: ['Engineer', 'Engineering lead or CTO', 'Product', 'Compliance', 'Founder or executive', 'Other'],
-  },
-]
 
 export default function SandboxPage() {
   return (
@@ -57,25 +47,13 @@ export default function SandboxPage() {
           </div>
           <div className={`fg-surface-white ${styles.formPanel}`}>
             <h2 className="fg-h3">Request access</h2>
-            <LeadForm
-              form="sandbox"
-              fields={FIELDS}
-              submitLabel="Request sandbox access"
-              event="Sandbox Request Submitted"
-              location="sandbox"
-              success={
-                <div className={styles.success}>
-                  <CheckConfirm />
-                  <p className="fg-h3">Request received.</p>
-                  <p className="fg-body">What happens next:</p>
-                  <ol className={styles.next}>
-                    <li>We review the request.</li>
-                    <li>We send sandbox credentials to your work email, with a link to the docs.</li>
-                    <li>You get a token and send your first test transaction.</li>
-                  </ol>
-                </div>
-              }
-            />
+            <p className="fg-body">One short form. What happens next:</p>
+            <ol className={styles.next}>
+              <li>We review the request.</li>
+              <li>We send sandbox credentials to your work email, with a link to the docs.</li>
+              <li>You get a token and send your first test transaction.</li>
+            </ol>
+            <div><ButtonLink href="/demo?intent=sandbox" location="sandbox">Request sandbox access</ButtonLink></div>
           </div>
         </div>
       </Section>

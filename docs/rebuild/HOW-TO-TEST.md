@@ -27,7 +27,7 @@ The yellow `{{CONFIRM: …}}` chips are facts only you can supply. They are list
 - [ ] **Baseline Standards hub** (`/baseline-standards`): the days figure, the four dates, the eight areas, the coverage map and the reading path. No checklist anywhere (removed 15 Dec 2026).
 - [ ] **Old checklist links** (`/baseline-ready`, `/checklist`, `/baseline-ready/checklist`): each redirects to `/baseline-standards`.
 - [ ] **Blog** (`/blog`): the Baseline Ready rail comes first. Open episode 1: it has the cover, the "Awaiting compliance review" ribbon, the live day count, figures and a link to the next episode. Episode 10 has the interactive scorecard.
-- [ ] **Founding Partners** (`/founding-partners`): five seats, ninety days; the application form submits.
+- [ ] **Founding Partners** (`/founding-partners`): five seats, ninety days; "Apply now" opens the demo form with Founding Partners preselected.
 - [ ] **Book a demo** (`/demo?intent=security`): "Security" is preselected; submitting goes to the thank-you page.
 - [ ] **Old links still work:** `/products/payment-screening` lands on AML screening; `/solutions/banks` is a real page.
 - [ ] **Reading the copy:** anything that sounds like a promise we cannot keep is in `docs/COMPLIANCE-REVIEW.md` for review.

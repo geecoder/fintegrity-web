@@ -16,7 +16,6 @@ import ArticleScrollUI from '@/components/blog/ArticleScrollUI'
 import MdxArticle from '@/components/blog/MdxArticle'
 import SeriesCover from '@/components/blog/SeriesCover'
 import { SeriesList } from '@/components/blog/SeriesNav'
-import Subscribe from '@/components/blog/Subscribe'
 import { Byline, CrossLinks, PostJsonLd, RelatedPosts, ReviewRibbon, SaveTheCard } from '@/components/blog/ArticleParts'
 import styles from './page.module.css'
 
@@ -178,7 +177,6 @@ function MdxPostPage({ post }: { post: MdxPost }) {
               <div className={styles.after}>
                 {inSeries && <SaveTheCard episode={post.episode!} />}
                 {inSeries && <SeriesList current={post.episode} />}
-                <Subscribe location={`blog-article-${post.slug}`} compact />
                 <RelatedPosts posts={related} />
               </div>
             </div>
@@ -253,7 +251,6 @@ function LegacyPostPage({ slug }: { slug: string }) {
               <CrossLinks posts={crossLinks} />
               <ArticleBody blocks={content.blocks} />
               <div className={styles.after}>
-                <Subscribe location={`blog-article-${slug}`} compact />
                 <RelatedPosts posts={related} />
               </div>
             </div>

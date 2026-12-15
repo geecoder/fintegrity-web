@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isPersonalEmail, PERSONAL_EMAIL_ERROR } from '@/lib/email-validation'
-import { UTM_KEYS } from '@/lib/leads'
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'] as const
 
-const INTENTS = ['walkthrough', 'quote', 'security', 'partner']
+const INTENTS = ['walkthrough', 'quote', 'security', 'partner', 'sandbox', 'coverage']
 
 export const runtime = 'nodejs'
 

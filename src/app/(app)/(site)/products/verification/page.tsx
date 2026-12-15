@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Section from '@/components/ui/Section'
+import ButtonLink from '@/components/ui/ButtonLink'
 import Em from '@/components/ui/Em'
 import BrowserFrame from '@/components/ui/BrowserFrame'
 import WhatWeDo from '@/components/ui/WhatWeDo'
 import { WHAT_WE_DO_ROWS } from '@/components/product/what-we-do'
 import CtaBand from '@/components/ui/CtaBand'
-import LeadForm from '@/components/forms/LeadForm'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import SoftwareAppJsonLd from '@/components/json-ld/SoftwareAppJsonLd'
 import ProductHero from '@/components/product/ProductHero'
@@ -127,18 +127,7 @@ export default function VerificationPage() {
           <div className={s.waitlist}>
             <h3 className="fg-h3">Check your countries</h3>
             <p className="fg-body">Tell us where your customers are. We will confirm which checks are available in each country.</p>
-            <LeadForm
-              form="verification-waitlist"
-              event="Waitlist Joined"
-              location="verification-waitlist"
-              submitLabel="Check coverage"
-              fields={[
-                { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email', required: true },
-                { name: 'company', label: 'Company', autoComplete: 'organization', required: true },
-                { name: 'countries', label: 'Countries your customers are in', required: true, hint: 'For example: Ghana, Kenya' },
-              ]}
-              success={<p className="fg-body">Thank you. We will write back with the checks available in your countries.</p>}
-            />
+            <div><ButtonLink href="/demo?intent=coverage" variant="secondary" location="verification-coverage">Check coverage</ButtonLink></div>
           </div>
         </div>
       </Section>

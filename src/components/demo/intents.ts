@@ -4,6 +4,8 @@ export const INTENTS = [
   { value: 'quote', label: 'A quote for our volume' },
   { value: 'security', label: 'The security pack and a security review' },
   { value: 'partner', label: 'The Founding Partners programme' },
+  { value: 'sandbox', label: 'Sandbox access for our engineers' },
+  { value: 'coverage', label: 'Verification in our countries' },
 ] as const
 export type DemoIntent = (typeof INTENTS)[number]['value']
 

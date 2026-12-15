@@ -1,4 +1,5 @@
 import s from './portal.module.css'
+import { human } from '@/lib/human'
 
 export type VerificationStatus = 'VERIFIED' | 'NOT_VERIFIED' | 'NOT_FOUND' | 'PENDING' | 'FAILED'
 
@@ -33,7 +34,7 @@ export default function VerificationHistory({ rows, title = 'Verification histor
                 <td><span className={s.mono}>{r.reference}</span><br /><span className={s.muted}>{r.subject}</span></td>
                 <td className={s.mono}>{r.type}</td>
                 <td className={s.hideSm}>{r.match}</td>
-                <td><span className={`${s.st} ${s.mono} ${TONE[r.status]}`}>{r.status}</span></td>
+                <td><span className={`${s.st} ${TONE[r.status]}`}>{human(r.status)}</span></td>
                 <td className={`${s.hideSm} ${s.mono}`}>{r.when}</td>
               </tr>
             ))}

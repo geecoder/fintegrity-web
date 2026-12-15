@@ -164,7 +164,7 @@ export default function VerificationPage() {
         <div className={p.split}>
           <div className={p.stack}>
             <h2 className="fg-h2">A fact about an ID, <Em>not a decision</Em>.</h2>
-            <p className="fg-body"><code className={p.codeInline}>VERIFIED</code> means the ID exists. The <code className={p.codeInline}>match</code> flags say whether it matches what your customer gave you. Whether to onboard them stays with you.</p>
+            <p className="fg-body">Verified means the ID exists. The match flags say whether it matches what your customer gave you. Whether to onboard them stays with you.</p>
             <DocsLink location="verification-engineers" />
           </div>
           <CodePair method="POST" path="/v1/verifications" request={VERIFY_REQUEST} response={VERIFY_RESPONSE} stacked source="From the published API reference. Sandbox test IDs only; the phone number is always masked." />

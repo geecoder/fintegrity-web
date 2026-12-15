@@ -37,3 +37,4 @@
   .fade, .rise, .grow, .bar, .trace, .ring, .tint, .pop, .stamp, .dim, .drop, .coin { transition: none; }
   .twinkle { animation: none; opacity: 1; }
 }
+.caption .rule { text-transform: none; letter-spacing: 0; font-family: var(--fg-font-sans); font-size: 12.5px; color: var(--fg-text); }

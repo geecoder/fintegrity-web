@@ -37,7 +37,7 @@ const content: ArticleContent = {
     {
       type: 'p',
       text:
-        'The implementation pattern: before your payment handler executes a debit or credit, it makes a synchronous call to the compliance decision layer. The compliance layer evaluates the transaction — customer state, rules, patterns — and returns a decision. The payment handler acts on the decision. If the decision is BLOCKED, the transaction never executes.',
+        'The implementation pattern: before your payment handler executes a debit or credit, it makes a synchronous call to the compliance decision layer. The compliance layer evaluates the transaction — customer state, rules, patterns — and returns a decision. The payment handler acts on the decision. If the decision is Blocked, the transaction never executes.',
     },
     {
       type: 'p',
@@ -91,7 +91,7 @@ const content: ArticleContent = {
       items: [
         '**Start with the highest-risk transaction types.** Apply pre-authorisation monitoring to transfers above a threshold, withdrawals to new counterparties, or your highest-fraud-exposure flows first. Keep batch for everything else while you build confidence in the synchronous system.',
         '**Run both systems in parallel for a period.** Pre-authorisation in "observe mode" (decision is logged but not enforced) gives you a comparison baseline and confidence before you switch to enforcement.',
-        '**Define your response to each decision state upfront.** Before going live, your engineering and product teams need clear, agreed behaviour for each decision state (CLEAR/FLAGGED/HELD_FOR_REVIEW/BLOCKED) in every transaction flow.',
+        '**Define your response to each decision state upfront.** Before going live, your engineering and product teams need clear, agreed behaviour for each decision state (Clear, Flagged, Held for review or Blocked) in every transaction flow.',
         "**Tune, don't just deploy.** Default rule configurations are a starting point. High false-positive rates will undermine both your user experience and your compliance team's capacity. Plan for a tuning period with your compliance team.",
       ],
     },

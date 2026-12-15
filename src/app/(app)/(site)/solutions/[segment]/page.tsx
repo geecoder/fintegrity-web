@@ -98,7 +98,7 @@ export default async function SegmentPage({ params }: Params) {
             {s.rules.map((r, i) => (
               <li key={r.name} className={styles.rule}>
                 <span className={styles.ruleAnswers} aria-label={`Answers pattern ${i + 1}`}>{i + 1}</span>
-                <code className={styles.ruleName}>{r.name}</code>
+                <span className={styles.ruleName}>{r.name}</span>
                 <span className={styles.ruleNote}>{r.note}</span>
               </li>
             ))}

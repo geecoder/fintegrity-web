@@ -5,7 +5,7 @@ import styles from './RecordChain.module.css'
 
 const RECORDS = [
   { t: '14:02:11.204', event: 'payment.received', detail: 'TXN-48213 · ₦49,500', hash: '9f2c41', prev: '000000' },
-  { t: '14:02:11.262', event: 'decision', detail: 'HELD_FOR_REVIEW · velocity.new_account_24h v14', hash: '4a7e0b', prev: '9f2c41' },
+  { t: '14:02:11.262', event: 'decision', detail: 'Held for review · New account rule, version 14', hash: '4a7e0b', prev: '9f2c41' },
   { t: '14:03:40.018', event: 'review.assigned', detail: 'Analyst AO', hash: 'c1d093', prev: '4a7e0b' },
   { t: '14:09:52.771', event: 'review.released', detail: 'Note added · source of funds confirmed', hash: '7be3f6', prev: 'c1d093' },
   { t: '14:09:52.790', event: 'payment.released', detail: 'Money moves', hash: 'e58a2d', prev: '7be3f6' },

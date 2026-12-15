@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { human } from '@/lib/human'
 import StatePill from '@/components/ui/StatePill'
 import { CodeBlock } from '@/components/product/CodeSample'
 import { TX_SCENARIOS, json } from '@/components/product/api-samples'
@@ -62,9 +63,9 @@ export default function DecisionTheatre({ location = 'home' }: { location?: stri
           <p className={styles.note}>{s.note}</p>
           <dl className={styles.facts}>
             <div><dt>Amount</dt><dd className="fg-num">NGN {tx.tx_base_amount.toLocaleString('en-GB')}</dd></div>
-            <div><dt>system_action</dt><dd className={styles.code}>{String(s.response.system_action)}</dd></div>
-            <div><dt>Rules that fired</dt><dd>{fired.length ? fired.map((a) => `${a.rule_code} · ${a.rule_name}`).join(', ') : 'None'}</dd></div>
-            {monitored.length > 0 && <div><dt>Monitored only</dt><dd>{monitored.map((m) => `${m.rule_code} · ${m.rule_name}`).join(', ')}</dd></div>}
+            <div><dt>Instruction</dt><dd>{human(String(s.response.system_action))}</dd></div>
+            <div><dt>Rules that fired</dt><dd>{fired.length ? fired.map((a) => a.rule_name).join(', ') : 'None'}</dd></div>
+            {monitored.length > 0 && <div><dt>Monitored only</dt><dd>{monitored.map((m) => m.rule_name).join(', ')}</dd></div>}
           </dl>
         </div>
         <div className={styles.code2}>

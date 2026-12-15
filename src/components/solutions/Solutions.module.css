@@ -59,7 +59,7 @@
 .rules { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg-hair); }
 .rule { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--fg-hair); }
 .ruleAnswers { grid-column: 1; grid-row: 1 / span 2; font-family: var(--fg-font-mono); font-size: 12px; color: var(--fg-accent); padding-top: 3px; }
-.ruleName { font-family: var(--fg-font-mono); font-size: 15px; color: var(--fg-text); overflow-wrap: anywhere; }
+.ruleName { font-family: var(--fg-font-sans); font-weight: 600; font-size: 16px; color: var(--fg-text); overflow-wrap: anywhere; }
 .ruleNote { font-size: 16px; color: var(--fg-text-2); line-height: 1.5; }
 @media (max-width: 860px) { .rulesGrid { grid-template-columns: minmax(0, 1fr); } }
 

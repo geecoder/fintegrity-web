@@ -38,7 +38,7 @@ const STEPS = [
   { title: 'Rate with your model', tag: 'risk model', body: 'A risk model your team controls produces the rating. Change the model, and you can see what changed.' },
   { title: 'Apply a policy', tag: 'tier · limits', body: 'A policy sets how customers at each level are treated: their tier, and the thresholds that apply to them.' },
   { title: 'Schedule the review', tag: 'next review', body: 'Every rating gets a review date, so it is revisited instead of left to age.' },
-  { title: 'Use it in every decision', tag: 'customer_risk_level', body: 'Risk level and tier travel with each transaction, and the rules apply that segment’s thresholds.' },
+  { title: 'Use it in every decision', tag: 'risk level', body: 'Risk level and tier travel with each transaction, and the rules apply that segment’s thresholds.' },
 ]
 
 const BREAKS = [
@@ -120,7 +120,7 @@ export default function CustomerLifecyclePage() {
         <div className={p.split}>
           <div className={p.stack}>
             <h2 className="fg-h2">The rating travels <Em>with the payment</Em>.</h2>
-            <p className="fg-body">Each transaction carries the customer’s <code className={p.codeInline}>customer_risk_level</code> and <code className={p.codeInline}>customer_tier</code>. Alerts name the <code className={p.codeInline}>segment</code> whose thresholds applied, and <code className={p.codeInline}>edd_required</code> says when a rule routes the customer to enhanced due diligence.</p>
+            <p className="fg-body">Each transaction carries the customer’s risk level and tier. Alerts name the segment whose thresholds applied, and say when a rule routes the customer to enhanced due diligence.</p>
             <DocsLink location="lifecycle-engineers" />
           </div>
           <div className={p.stack} style={{ width: '100%' }}>

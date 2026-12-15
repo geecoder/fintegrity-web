@@ -8,10 +8,10 @@ export type CaseStateLabel = 'Created' | 'Investigating' | 'Escalated' | 'Report
 
 const TONE: Record<string, string> = { clear: s.clear, flagged: s.flagged, held: s.held, blocked: s.blocked }
 
-/** A decision pill at portal scale. Shows the API value (HELD_FOR_REVIEW). */
+/** A decision pill at portal scale, in words (Held for review). */
 export function DecisionPill({ decision }: { decision: DecisionCode }) {
   const d = DECISIONS.find((x) => x.code === decision)!
-  return <span className={`${s.pill} ${TONE[d.tone]}`}>{d.code}</span>
+  return <span className={`${s.pill} ${TONE[d.tone]}`}>{d.label}</span>
 }
 
 const STATE_TONE: Record<string, string> = {

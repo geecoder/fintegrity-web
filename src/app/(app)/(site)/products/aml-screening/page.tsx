@@ -34,8 +34,8 @@ export const metadata: Metadata = {
 
 const STEPS = [
   { title: 'Screen a name', tag: 'POST /v1/screenings', body: 'Any person or business, on demand from the portal or through the API, at onboarding or later.' },
-  { title: 'Score against the lists', tag: 'match_score', body: 'Sanctions, politically exposed persons and adverse media. The best match is scored from 0 to 100.' },
-  { title: 'Possible matches queue', tag: 'POSSIBLE_MATCH', body: 'Anything at or above your threshold goes to the watch-list hits queue. The default threshold is 60.' },
+  { title: 'Score against the lists', tag: 'match score', body: 'Sanctions, politically exposed persons and adverse media. The best match is scored from 0 to 100.' },
+  { title: 'Possible matches queue', tag: 'Possible match', body: 'Anything at or above your threshold goes to the watch-list hits queue. The default threshold is 60.' },
   { title: 'A named person decides', tag: 'Cleared · Escalated', body: 'The hit stays in the queue until someone clears or escalates it. Who, when and why are recorded.' },
   { title: 'It joins the record', tag: 'customer record', body: 'The result belongs to the customer’s record, beside verification, risk rating and monitoring.' },
 ]
@@ -94,7 +94,7 @@ export default function AmlScreeningPage() {
       <Section surface="white" index="04" label="For engineers">
         <div className={p.head}>
           <h2 className="fg-h2">Screen a name <Em>in one call</Em>.</h2>
-          <p className="fg-body">The same Idempotency-Key and request return the original screening instead of screening again. A MATCH or POSSIBLE_MATCH is also queued for your analysts in the portal.</p>
+          <p className="fg-body">The same Idempotency-Key and request return the original screening instead of screening again. A match or possible match is also queued for your analysts in the portal.</p>
           <DocsLink location="aml-engineers" />
         </div>
         <ScreeningDemo location="aml-screening" />

@@ -54,7 +54,7 @@ const SCENES: Record<SegmentKey, SceneDef> = {
   /* ── Digital wallets: bursts under a static limit on a fresh account ───────── */
   'digital-wallets': {
     title: 'Five transfers, each under the limit',
-    rule: 'velocity.new_account_24h',
+    rule: 'New account, burst in 24 hours',
     alt: 'A wallet opened two hours ago receives five transfers of ₦49,500. Each one is under the per-transfer limit, but the 24-hour total crosses the pattern threshold, so the next payment is held for review.',
     last: 7,
     wait: flat(7),
@@ -89,7 +89,7 @@ const SCENES: Record<SegmentKey, SceneDef> = {
             style={{ transform: `scaleY(${n / 5})` }}
           />
           <text x="374" y="290" fontSize="10.5" fill="#4A5B7A" style={MONO}>24 H TOTAL</text>
-          <Pill x={190} y={40} tone="held" label="HELD_FOR_REVIEW" on={on(6)} />
+          <Pill x={190} y={40} tone="held" label="Held for review" on={on(6)} />
         </>
       )
     },
@@ -98,7 +98,7 @@ const SCENES: Record<SegmentKey, SceneDef> = {
   /* ── Fintechs and digital banks: one customer across products ───────────────── */
   fintechs: {
     title: 'One customer, four products, one risk state',
-    rule: 'state.blocked_hard_stop',
+    rule: 'Blocked customer, hard stop',
     alt: 'One customer holds savings, transfers, cards and loans. Signals from each product feed a single risk state that rises from low to high; once the customer is blocked, every product stops at once.',
     last: 6,
     wait: flat(6),
@@ -136,7 +136,7 @@ const SCENES: Record<SegmentKey, SceneDef> = {
           />
           <text x="240" y="158" textAnchor="middle" fontSize="22" fontWeight={600} fill="#0A1F44" style={{ fontFamily: 'var(--fg-font-serif)' }}>TB</text>
           <text x="240" y="178" textAnchor="middle" fontSize="10" fill={step >= 4 ? '#9A3A22' : '#4A5B7A'} style={MONO}>RISK {risk}</text>
-          <Pill x={170} y={290} tone="blocked" label="BLOCKED" on={on(5)} />
+          <Pill x={170} y={290} tone="blocked" label="Blocked" on={on(5)} />
         </>
       )
     },
@@ -145,7 +145,7 @@ const SCENES: Record<SegmentKey, SceneDef> = {
   /* ── PSPs: one sub-merchant cycling refunds inside a normal-looking portfolio ─ */
   'payment-service-providers': {
     title: 'The portfolio looks normal. One merchant does not.',
-    rule: 'merchant.refund_cycling',
+    rule: 'Refund cycling',
     alt: 'An aggregator portfolio of twelve sub-merchants. Total volume looks flat and normal, but one sub-merchant is pairing charges with refunds. Measured per merchant, the pattern shows and the merchant is flagged.',
     last: 6,
     wait: flat(6),
@@ -183,7 +183,7 @@ const SCENES: Record<SegmentKey, SceneDef> = {
           <path className={s.trace} data-on={on(1)} pathLength={1} d={zig} fill="none" stroke="#B48A2E" strokeWidth="2.5"
             style={{ strokeDashoffset: 1 - Math.min(step, 4) / 4 } as CSSProperties} />
           <text x="320" y="262" fontSize="11.5" fill="#7E5F18" style={SANS} className={s.fade} data-on={on(4)}>Charge, refund, repeat</text>
-          <Pill x={320} y={30} tone="flagged" label="FLAGGED" on={on(5)} />
+          <Pill x={320} y={30} tone="flagged" label="Flagged" on={on(5)} />
         </>
       )
     },
@@ -192,7 +192,7 @@ const SCENES: Record<SegmentKey, SceneDef> = {
   /* ── Remittance: both legs screened, then a split payout sharing one device ─── */
   'remittance-companies': {
     title: 'Both legs screened. Then the payout splits.',
-    rule: 'beneficiary.graph_link',
+    rule: 'Linked beneficiaries',
     alt: 'A cross-border transfer: the sender and the recipient are screened at the same time. The payout then splits across three beneficiaries who turn out to share one device, so the payout is held for review.',
     last: 6,
     wait: flat(6),
@@ -233,7 +233,7 @@ const SCENES: Record<SegmentKey, SceneDef> = {
             <circle cx="461" cy="170" r="2" fill="#D9632F" />
           </g>
           <text x="462" y="200" textAnchor="end" fontSize="10.5" fill="#9A3A22" style={MONO} className={s.fade} data-on={on(4)}>ONE DEVICE</text>
-          <Pill x={300} y={282} tone="held" label="HELD_FOR_REVIEW" on={on(5)} />
+          <Pill x={300} y={282} tone="held" label="Held for review" on={on(5)} />
         </>
       )
     },
@@ -242,7 +242,7 @@ const SCENES: Record<SegmentKey, SceneDef> = {
   /* ── Banks and MFBs: the case file written at decision time, not rebuilt ───── */
   banks: {
     title: 'The case file writes itself, as it happens',
-    rule: 'evidence.append_only_write',
+    rule: 'Evidence written once, never edited',
     alt: 'A large cash deposit is decided in real time. Instead of rebuilding the story later in spreadsheets, each page of the case file is written at the moment it happens: the decision, the rule and its version, the review, and the currency transaction report.',
     last: 6,
     wait: flat(6),
@@ -288,7 +288,7 @@ const SCENES: Record<SegmentKey, SceneDef> = {
   /* ── Crypto: deposit, convert, withdraw in minutes, to a wallet on a risk list ─ */
   'crypto-businesses': {
     title: 'In and out in minutes, towards a risky wallet',
-    rule: 'counterparty.risk_list',
+    rule: 'Counterparty on a risk list',
     alt: 'Naira is deposited, converted to a digital asset and sent towards an external wallet within minutes. The destination wallet is on a risk list, so the withdrawal is blocked before it leaves.',
     last: 6,
     wait: flat(6),
@@ -325,7 +325,7 @@ const SCENES: Record<SegmentKey, SceneDef> = {
           </g>
           {/* Barrier */}
           <rect className={s.drop} data-on={on(4)} x="348" y="160" width="8" height="72" fill="#B83A3A" />
-          <Pill x={60} y={128} tone="blocked" label="BLOCKED" on={on(5)} />
+          <Pill x={60} y={128} tone="blocked" label="Blocked" on={on(5)} />
         </>
       )
     },
@@ -346,7 +346,7 @@ export default function SegmentScene({ segment }: { segment: SegmentKey }) {
         <svg viewBox="0 0 480 310" className={s.svg}>{def.draw(on, step)}</svg>
       </div>
       <figcaption className={s.caption}>
-        <code>{def.rule}</code>
+        <span className={s.rule}>{def.rule}</span>
         <span>Illustrative data</span>
       </figcaption>
     </figure>

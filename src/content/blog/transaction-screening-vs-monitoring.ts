@@ -47,7 +47,7 @@ const content: ArticleContent = {
     {
       type: 'p',
       text:
-        "In a combined architecture, a single transaction evaluation might run: a screening check against sanctions/PEP/adverse-media lists, a set of monitoring rules against behavioural patterns, and a check against the customer's KYC tier limit — all in parallel, converging into one decision (CLEAR, FLAGGED, HELD_FOR_REVIEW, or BLOCKED) with a single evidence record showing exactly which check contributed to the outcome.",
+        "In a combined architecture, a single transaction evaluation might run: a screening check against sanctions/PEP/adverse-media lists, a set of monitoring rules against behavioural patterns, and a check against the customer's KYC tier limit — all in parallel, converging into one decision (Clear, Flagged, Held for review, or Blocked) with a single evidence record showing exactly which check contributed to the outcome.",
     },
     {
       type: 'p',

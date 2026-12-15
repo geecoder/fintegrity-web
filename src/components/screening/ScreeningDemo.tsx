@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { human } from '@/lib/human'
 import { CodeBlock } from '@/components/product/CodeSample'
 import { SCREEN_REQUEST, SCREEN_RESPONSE, json } from '@/components/product/api-samples'
 import { trackMarketingEvent } from '@/lib/analytics'
@@ -82,12 +83,12 @@ export default function ScreeningDemo({ location = 'aml-screening' }: { location
       </div>
       <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-${s.key}`} className={styles.panel}>
         <div className={styles.summary}>
-          <p className="fg-label">match_status</p>
-          <p className={styles.status} data-status={s.status}>{s.status}</p>
+          <p className="fg-label">Result</p>
+          <p className={styles.status} data-status={s.status}>{human(s.status)}</p>
           <p className={styles.score}><b className="fg-num">{s.score}</b> / 100 best match score</p>
           <p className={styles.next}>{s.next}</p>
           <dl className={styles.bands} aria-label="How scores are reported">
-            {BANDS.map((b) => (<div key={b.status}><dt>{b.status}</dt><dd>{b.range}</dd></div>))}
+            {BANDS.map((b) => (<div key={b.status}><dt>{human(b.status)}</dt><dd>{b.range}</dd></div>))}
           </dl>
         </div>
         <div className={styles.code}>

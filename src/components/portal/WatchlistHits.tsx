@@ -1,4 +1,5 @@
 import { ReviewState } from './parts'
+import { human } from '@/lib/human'
 import s from './portal.module.css'
 
 export interface WatchlistHitRow {
@@ -33,7 +34,7 @@ export default function WatchlistHits({ rows, active }: { rows: WatchlistHitRow[
                 <td><span className={s.strong}>{r.name}</span><br /><span className={s.muted}>{r.entity}</span></td>
                 <td>{r.listType}</td>
                 <td className={s.mono}>{r.score}</td>
-                <td className={`${s.hideSm} ${s.mono}`}>{r.match}</td>
+                <td className={s.hideSm}>{human(r.match)}</td>
                 <td className={`${s.hideSm} ${s.mono}`}>{r.age}</td>
                 <td><ReviewState state={r.state} /></td>
               </tr>

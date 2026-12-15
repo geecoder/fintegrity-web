@@ -45,7 +45,7 @@ export default function SandboxPage() {
             <ol className={styles.steps}>
               <li><span className={styles.stepN}>01</span><span>Request credentials with the form.</span></li>
               <li><span className={styles.stepN}>02</span><span>Get a token from <code>POST /oauth/token</code>.</span></li>
-              <li><span className={styles.stepN}>03</span><span>Send a transaction to <code>POST /v1/transactions</code> and read back <code>CLEAR</code>, <code>FLAGGED</code>, <code>HELD_FOR_REVIEW</code> or <code>BLOCKED</code>.</span></li>
+              <li><span className={styles.stepN}>03</span><span>Send a transaction to <code>POST /v1/transactions</code> and read back one of four decisions: Clear, Flagged, Held for review or Blocked.</span></li>
             </ol>
             <p className="fg-body-sm">
               Read the{' '}

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { human } from '@/lib/human'
 import Link from 'next/link'
 import Section from '@/components/ui/Section'
 import Em from '@/components/ui/Em'
@@ -39,10 +40,10 @@ export const metadata: Metadata = {
 
 const STEPS = [
   { title: 'Send the transaction', tag: 'POST /v1/transactions', body: 'Your payment system sends it before it settles, with the customer and the counterparty.' },
-  { title: 'Your rules run', tag: 'config_version', body: 'Rules, thresholds and actions per currency and customer segment, set by your compliance team without code changes.' },
-  { title: 'One decision returns', tag: 'decision · system_action', body: 'When several rules fire, the strongest wins: Blocked, then Held for review, then Flagged, then Clear.' },
-  { title: 'Analysts review', tag: 'alert.state_changed', body: 'Alerts land in one queue. A held payment waits until a person clears or confirms it.' },
-  { title: 'The record stays', tag: 'screening_id', body: 'Every screening, alert and case is recorded before the answer returns to your system.' },
+  { title: 'Your rules run', tag: 'versioned rules', body: 'Rules, thresholds and actions per currency and customer segment, set by your compliance team without code changes.' },
+  { title: 'One decision returns', tag: 'decision · action', body: 'When several rules fire, the strongest wins: Blocked, then Held for review, then Flagged, then Clear.' },
+  { title: 'Analysts review', tag: 'alert updated', body: 'Alerts land in one queue. A held payment waits until a person clears or confirms it.' },
+  { title: 'The record stays', tag: 'screening record', body: 'Every screening, alert and case is recorded before the answer returns to your system.' },
 ]
 
 const SWITCH = `switch (result.system_action) {
@@ -73,7 +74,7 @@ export default function TransactionMonitoringPage() {
         name="Fintegrity Transaction Monitoring"
         path={PATH}
         description={DESCRIPTION}
-        features={['Decision API: OAuth 2.0 client credentials and POST /v1/transactions', 'System actions: COMPLETE, HOLD_UNTIL_CLEARED, REJECT', 'Idempotent retries with Idempotency-Key', 'Pre-settlement screening with POST /v1/transactions', 'Four decisions: CLEAR, FLAGGED, HELD_FOR_REVIEW, BLOCKED', 'Rules and thresholds per currency stream and customer segment', 'Alert queue and case management', 'Signed webhooks for decisions, alerts and cases', 'Batch screening for settled transactions']}
+        features={['Decision API: OAuth 2.0 client credentials and POST /v1/transactions', 'Instructions: complete, hold until cleared, reject', 'Idempotent retries with Idempotency-Key', 'Pre-settlement screening with POST /v1/transactions', 'Four decisions: Clear, Flagged, Held for review, Blocked', 'Rules and thresholds per currency stream and customer segment', 'Alert queue and case management', 'Signed webhooks for decisions, alerts and cases', 'Batch screening for settled transactions']}
       />
 
       <ProductHero
@@ -104,16 +105,16 @@ export default function TransactionMonitoringPage() {
       <Section surface="white" index="03" label="Four answers">
         <div className={p.head}>
           <h2 className="fg-h2">Four answers. <Em>Every transaction.</Em></h2>
-          <p className="fg-body">Two let the money move. Two do not. Your system acts on one field, <code className={p.codeInline}>system_action</code>.</p>
+          <p className="fg-body">Two let the money move. Two do not. Your system acts on one instruction: complete, hold or reject.</p>
         </div>
         <div className="fg-table-wrap">
           <table className="fg-table">
-            <thead><tr><th scope="col">Decision</th><th scope="col">system_action</th><th scope="col">Your payment system</th><th scope="col">At Fintegrity</th></tr></thead>
+            <thead><tr><th scope="col">Decision</th><th scope="col">Instruction</th><th scope="col">Your payment system</th><th scope="col">At Fintegrity</th></tr></thead>
             <tbody>
               {DECISION_ACTIONS.map((d) => (
                 <tr key={d.decision}>
                   <td><StatePill state={d.decision} /></td>
-                  <td className={p.tableCode}>{d.action}</td>
+                  <td>{human(d.action)}</td>
                   <td>{d.you}</td>
                   <td>{d.us}</td>
                 </tr>
@@ -137,7 +138,7 @@ export default function TransactionMonitoringPage() {
           </div>
           <ol className={p.flow} aria-label="What happens on a timeout">
             <li><b>A timeout, a 429 or a 5xx</b><span>Your client stops waiting at the budget agreed during onboarding.</span></li>
-            <li><b>Hold the payment</b><span>Treat it as <code>HELD_FOR_REVIEW</code>. The customer sees “being reviewed”, not an error.</span></li>
+            <li><b>Hold the payment</b><span>Treat it as Held for review. The customer sees “being reviewed”, not an error.</span></li>
             <li><b>Retry with the same key</b><span>Send the same <code>Idempotency-Key</code>. The screening is recorded and alerts are raised.</span></li>
             <li><b>Act on the real decision</b><span>Release, keep holding or reject when the answer arrives. A release always comes from a decision, never from a timeout.</span></li>
           </ol>
@@ -166,7 +167,7 @@ export default function TransactionMonitoringPage() {
           <h2 className="fg-h2">One call. <Em>One instruction.</Em></h2>
           <p className="fg-body">
             Integrate once: the same API and credential serve all four products, so adding verification or screening later needs no new
-            integration. Send each transaction before it settles and act on the <code className={p.codeInline}>system_action</code> that comes
+            integration. Send each transaction before it settles and act on the instruction that comes
             back. Four steps, all from the published API reference.
           </p>
         </div>
@@ -185,13 +186,13 @@ export default function TransactionMonitoringPage() {
               panel: <CodePair method="POST" path="/v1/transactions" request={TX_REQUEST_CURL} response={TX_RESPONSE_HELD} stacked source="The docs’ own example: a structuring rule holds an outbound NIP transfer in the sandbox." />,
             },
             {
-              label: 'Act on the answer', tag: 'system_action',
+              label: 'Act on the answer', tag: 'what to do next',
               title: <>Your system reads <Em>one field</Em>.</>,
-              body: <><p>When several rules fire, the strongest wins: BLOCKED, then HELD_FOR_REVIEW, then FLAGGED, then CLEAR.</p><p>Treat any value you do not recognise as a hold.</p></>,
+              body: <><p>When several rules fire, the strongest wins: Blocked, then Held for review, then Flagged, then Clear.</p><p>Treat any value you do not recognise as a hold.</p></>,
               panel: <CodeBlock label="Your payment handler" meta="Node.js" code={SWITCH} />,
             },
             {
-              label: 'Release from a person', tag: 'alert.state_changed',
+              label: 'Release from a person', tag: 'alert updated',
               title: <>A release comes from <Em>a person</Em>.</>,
               body: <><p>A held payment waits for your analysts. Release when every alert on it is Rejected; if any is Accepted, it is not released.</p><p>Missed a webhook? <code>GET /v1/alerts/{'{alert_id}'}</code> always has the current state.</p></>,
               panel: (
@@ -209,7 +210,7 @@ export default function TransactionMonitoringPage() {
           <dl className={p.envList}>
             <div><dt>Sandbox</dt><dd><code>{SANDBOX_HOST.replace('https://', '')}</code> · <code>fk_test_</code></dd></div>
             <div><dt>Production</dt><dd><code>api.getfintegrity.com</code> · <code>fk_live_</code></dd></div>
-            <div><dt>Webhooks</dt><dd>{EVENTS.length} signed events, from <code>transaction.decision</code> to <code>case.state_changed</code></dd></div>
+            <div><dt>Webhooks</dt><dd>{EVENTS.length} signed events, from a decision being made to a case changing state</dd></div>
           </dl>
           <div className={p.links}>
             <ButtonLink href="/sandbox" location="tm-api">Get sandbox access</ButtonLink>

@@ -145,7 +145,7 @@ export default function HomePage() {
               customer lifecycle. Start with one product and switch on the rest later, with no second integration.
             </p>
             <p className="fg-body">
-              In the payment path it is a single call: send the transaction with <code className={styles.inline}>POST /v1/transactions</code> before it settles, then act on <code className={styles.inline}>system_action</code>. Fintegrity decides and records; your system moves the money.
+              In the payment path it is a single call: send the transaction with <code className={styles.inline}>POST /v1/transactions</code> before it settles, then act on the instruction that comes back: complete, hold or reject. Fintegrity decides and records; your system moves the money.
             </p>
             <IntegrateOnce />
             <div className={styles.links}>

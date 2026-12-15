@@ -22,6 +22,7 @@ import {
   type ConsentAction,
 } from '@/lib/consent'
 import { initMixpanel, attachConsentListener } from '@/lib/mixpanel'
+import { attachPostHogConsentListener } from '@/lib/posthog'
 import styles from './ConsentBanner.module.css'
 
 type Panel = 'banner' | 'customize' | 'hidden'
@@ -37,6 +38,7 @@ export default function ConsentBanner() {
   // Hydrate consent state on mount
   useEffect(() => {
     attachConsentListener()
+    attachPostHogConsentListener()
 
     const stored = getStoredConsent()
     if (stored) {

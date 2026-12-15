@@ -16,8 +16,20 @@ const config: NextConfig = {
     '/og/**': ['./src/components/blog/og-fonts/*'],
   },
 
+  // PostHog through our own domain (EU region), so ad blockers do not drop events.
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return [
+      { source: '/ingest/static/:path*', destination: 'https://eu-assets.i.posthog.com/static/:path*' },
+      { source: '/ingest/array/:path*', destination: 'https://eu-assets.i.posthog.com/array/:path*' },
+      { source: '/ingest/:path*', destination: 'https://eu.i.posthog.com/:path*' },
+    ]
+  },
+
   async redirects() {
     return [
+      // skipTrailingSlashRedirect (for PostHog) turns off the built-in redirect; keep it for pages.
+      { source: '/:path((?!ingest(?:/|$)).+)/', destination: '/:path', permanent: true },
       {
         source: '/:path*',
         has: [{ type: 'host', value: '^getfintegrity\\.com$' }],

@@ -33,6 +33,12 @@ const COOKIE_TABLE = [
     duration: 'Up to 24 months',
   },
   {
+    name: 'ph_*_posthog',
+    type: 'Analytics (PostHog)',
+    purpose: 'Distinguishes visitors and sessions for usage statistics and session recordings',
+    duration: '12 months',
+  },
+  {
     name: '_gid',
     type: 'Analytics (Google)',
     purpose: 'Distinguishes visitors for usage statistics',
@@ -113,6 +119,12 @@ export default function CookiePolicyPage() {
             on servers outside Nigeria; such transfers are made in compliance with sections 41 to 43 of the NDPA
             (see Section 7 of our Privacy Policy). You can also opt out of Google Analytics across all sites via
             Google&rsquo;s browser add-on (tools.google.com/dlpage/gaoptout).
+          </p>
+          <p>
+            We also use PostHog, hosted in the European Union, to see which pages and features help visitors and where
+            they get stuck. With your consent it records anonymous page views and clicks, page-load performance and
+            session recordings of how the site is used. Recordings hide everything typed into forms. We do not attach
+            your name or email to this data. Turning analytics off in your cookie settings stops it straight away.
           </p>
           <h3>4.4 Marketing (consent required)</h3>
           <p>

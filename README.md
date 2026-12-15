@@ -61,6 +61,7 @@ Each series article is `contentType: regulatory`. While `reviewStatus: pending` 
 | `NEXT_PUBLIC_MIXPANEL_TOKEN`, `NEXT_PUBLIC_MIXPANEL_API_HOST` | Mixpanel (consent-gated) |
 | `NEXT_PUBLIC_HUBSPOT_PORTAL_ID` | HubSpot portal |
 | `NEXT_PUBLIC_HUBSPOT_FORM_ID` | Book a demo form |
+| `NEXT_PUBLIC_POSTHOG_KEY` | PostHog: analytics, session replay, heatmaps, web vitals, feature flags (consent-gated, EU region, proxied through `/ingest`). Dashboards: `POSTHOG_PERSONAL_API_KEY=phx_… node scripts/posthog-setup.mjs` |
 
 If either HubSpot variable is missing, the form still shows its success message, so previews work; nothing reaches HubSpot until both are set. `NEXT_PUBLIC_HUBSPOT_NEWSLETTER_FORM_ID`, `HUBSPOT_PRIVATE_TOKEN`, `HUBSPOT_SANDBOX_FORM_ID`, `HUBSPOT_FOUNDING_PARTNERS_FORM_ID` and `HUBSPOT_VERIFICATION_WAITLIST_FORM_ID` are no longer used. `DATABASE_URI`, `PAYLOAD_SECRET` and the `R2_*` variables are no longer used and can be deleted from Vercel.
 

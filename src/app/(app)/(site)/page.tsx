@@ -16,9 +16,8 @@ import EightRequirements from '@/components/home/EightRequirements'
 import ProductPlates from '@/components/home/ProductPlates'
 import DecisionTheatre from '@/components/home/DecisionTheatre'
 import AlertQueue from '@/components/portal/AlertQueue'
-import CaseView from '@/components/portal/CaseView'
-import EvidencePack from '@/components/portal/EvidencePack'
-import { ALERT_ROWS, CASE, EVIDENCE } from '@/components/portal/fixtures'
+import VerificationOverview from '@/components/portal/VerificationOverview'
+import { ALERT_ROWS } from '@/components/portal/fixtures'
 import CodePair from '@/components/product/CodeSample'
 import DocsLink from '@/components/product/DocsLink'
 import IntegrateOnce from '@/components/motion/IntegrateOnce'
@@ -61,11 +60,6 @@ export default function HomePage() {
             <div className="fg-btn-row">
               <ButtonLink href="/demo" location="home-hero">Book a demo</ButtonLink>
             </div>
-            <p className={styles.facts}>
-              <span>Live in production</span>
-              <span aria-hidden="true">·</span>
-              <span>Four products, one customer record</span>
-            </p>
           </div>
           <div className={styles.heroArt}>
             <DecisionGate />
@@ -124,7 +118,7 @@ export default function HomePage() {
       <Section surface="ledger" id="for-compliance">
         <div className={styles.head}>
           <p className="fg-label">For compliance teams</p>
-          <h2 className="fg-h2">Work the queue. Close the case. <Em>Hand over the evidence.</Em></h2>
+          <h2 className="fg-h2">Work the queue. <Em>See every check.</Em></h2>
         </div>
         <div className={styles.bento}>
           <div className={styles.bentoWide}>
@@ -132,12 +126,11 @@ export default function HomePage() {
               <AlertQueue rows={ALERT_ROWS} active={0} />
             </BrowserFrame>
           </div>
-          <BrowserFrame caption="Close the case: every step recorded, with who took it and when.">
-            <CaseView {...CASE} />
-          </BrowserFrame>
-          <BrowserFrame caption="Hand over the evidence: the decision, the rule and the review, in order.">
-            <EvidencePack {...EVIDENCE} />
-          </BrowserFrame>
+          <div className={styles.bentoWide}>
+            <BrowserFrame caption="See every check: what was verified, what was not, and how fast the answer came back.">
+              <VerificationOverview />
+            </BrowserFrame>
+          </div>
         </div>
       </Section>
 

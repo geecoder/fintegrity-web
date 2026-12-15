@@ -89,32 +89,3 @@
 .checks li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--fg-rule-soft); }
 .checks li:first-child { border-top: 0; }
 
-/* ── Evidence pack: a paper document on ledger with a hash-chain strip ── */
-.ledger { background: var(--fg-ledger); padding: clamp(18px, 4vw, 32px); min-width: 0; overflow: hidden; }
-.sheetStack { position: relative; max-width: 460px; min-width: 0; margin-inline: auto; }
-.sheetBack { position: absolute; inset: 10px -10px -10px 10px; border: 1px solid var(--fg-rule); background: #FBFCFA; }
-.sheet { position: relative; min-width: 0; background: var(--fg-white); border: 1px solid var(--fg-rule); padding: 22px 22px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.sheetHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; padding-bottom: 12px; border-bottom: 2px solid var(--fg-navy); }
-.sheetTitle { font-family: var(--fg-font-serif); font-weight: 600; font-size: 19px; letter-spacing: -0.01em; }
-.lines { display: grid; }
-.lines div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--fg-rule-soft); }
-.lines dt { color: var(--fg-slate); font-size: 12.5px; }
-.lines dd { margin: 0; font-weight: 500; text-align: right; overflow-wrap: anywhere; }
-.chain { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0; overflow: hidden; }
-.link { flex: 1 1 0; min-width: 0; display: grid; gap: 2px; padding: 7px 8px; border: 1px solid var(--fg-rule); background: var(--fg-ledger); }
-.link + .link { margin-left: 10px; position: relative; }
-@media (max-width: 480px) {
-  .linkHash { display: none; }
-  .sheet { padding: 18px 16px 14px; }
-  .lines div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .lines dd { text-align: left; }
-  .chain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .link + .link { margin-left: 0; }
-  .link + .link::before { display: none; }
-}
-.link + .link::before { content: ''; position: absolute; left: -11px; top: 50%; width: 10px; height: 1px; background: var(--fg-navy); }
-.linkLabel { font-family: var(--fg-font-mono); font-size: 12px; color: var(--fg-slate-soft); text-transform: uppercase; letter-spacing: 0.04em; }
-.linkHash { font-family: var(--fg-font-mono); font-size: 12px; color: var(--fg-navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.linkLast { border-color: var(--fg-emerald); background: var(--fg-clear-bg); }
-.linkLast .linkLabel { color: var(--fg-slate); }
-.sheetFoot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }

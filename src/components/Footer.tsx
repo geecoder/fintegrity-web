@@ -18,7 +18,6 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
     links: [
       { href: '/baseline-standards', label: 'Dates and requirements' },
       { href: '/blog/series/baseline-ready', label: 'Baseline Ready series' },
-      { href: '/baseline-standards#checklist', label: 'The checklist' },
       { href: '/founding-partners', label: 'Founding Partners' },
     ],
   },

@@ -53,7 +53,7 @@ export default function FourDates() {
       </ol>
       <p className={styles.after}>
         Fifteen months sit between the roadmap date and the first deadline. That is the window to choose, integrate, tune and test.{' '}
-        <Link href="/baseline-standards" className="fg-link">The dates, the eight areas and the checklist</Link>
+        <Link href="/baseline-standards" className="fg-link">The dates and the eight areas</Link>
       </p>
     </PlayWhenVisible>
   )

@@ -11,18 +11,12 @@
 .stack { display: grid; gap: 20px; align-content: start; }
 .headRow { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: end; margin-bottom: 40px; }
 .mapGrid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
-.formGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
-@media (max-width: 860px) { .twoCol, .headRow, .mapGrid, .formGrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .twoCol, .headRow, .mapGrid { grid-template-columns: minmax(0, 1fr); } }
 
 .note { margin-top: 20px; max-width: 70ch; }
 .whatWeDo { margin-top: clamp(56px, 7vw, 96px); }
 
-.qList { margin: 8px 0 0; padding-left: 1.6em; color: var(--fg-text); font-size: 16.5px; line-height: 1.5; }
-.qList li + li { margin-top: 8px; }
-.qList li::marker { color: var(--fg-accent); font-family: var(--fg-font-mono); font-size: 13px; }
 
-.formPanel { padding: clamp(24px, 3.5vw, 40px); display: grid; gap: 12px; border-radius: var(--fg-r-2); }
-.formPanel > form, .formPanel > div:last-child { margin-top: 8px; }
 
 .sources { display: grid; gap: 10px; max-width: 80ch; }
 
@@ -43,9 +37,3 @@
 }
 
 
-/* The white form panel sits inside a navy section: restore light-surface input borders and error colour. */
-.formPanel :global(.fg-form) :global(.fg-input),
-.formPanel :global(.fg-form) :global(.fg-select),
-.formPanel :global(.fg-form) :global(.fg-textarea) { border-color: var(--fg-rule); }
-.formPanel :global(.fg-form) :global(.fg-input):focus { border-color: var(--fg-emerald); }
-.formPanel :global(.fg-form) :global(.fg-field-error) { color: var(--fg-blocked-fg); }

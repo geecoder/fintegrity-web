@@ -5,7 +5,6 @@ import BrowserFrame from '@/components/ui/BrowserFrame'
 import WhatWeDo from '@/components/ui/WhatWeDo'
 import { WHAT_WE_DO_ROWS } from '@/components/product/what-we-do'
 import CtaBand from '@/components/ui/CtaBand'
-import Confirm from '@/components/ui/Confirm'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import SoftwareAppJsonLd from '@/components/json-ld/SoftwareAppJsonLd'
 import ProductHero from '@/components/product/ProductHero'
@@ -86,7 +85,7 @@ export default function AmlScreeningPage() {
           <ol className={p.flow} aria-label="What is screened">
             <li><b>Customers</b><span>Individuals and businesses, by name, with date of birth, nationality or country to sharpen the match.</span></li>
             <li><b>Counterparties</b><span>Checked inside transaction monitoring, before the payment settles. A prohibited-country counterparty is Blocked.</span></li>
-            <li><b>Lists covered</b><span>Sanctions, PEP and adverse-media lists, both local (Nigerian) and global. Update schedule: <Confirm>how often each list is updated</Confirm></span></li>
+            <li><b>Lists covered</b><span>Sanctions, PEP and adverse-media lists, both local (Nigerian) and global.</span></li>
             <li><b>Ongoing monitoring</b><span>Switch it on and your existing customers are screened again as the lists change. Someone who was clear at onboarding is not assumed clear forever. It is your call, set in your account.</span></li>
           </ol>
         </div>

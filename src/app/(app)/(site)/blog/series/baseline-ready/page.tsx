@@ -8,7 +8,6 @@ import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import DaysLeft, { formatDate } from '@/components/ui/DaysLeft'
 import Em from '@/components/ui/Em'
 import { SectionIndex } from '@/components/ui/Section'
-import LeadForm from '@/components/forms/LeadForm'
 import styles from './page.module.css'
 
 // The countdown is live.
@@ -135,44 +134,6 @@ export default function BaselineReadyHubPage() {
         </div>
       </section>
 
-      <section className="fg-surface-white fg-section" id="checklist" aria-labelledby="checklist-heading">
-        <div className={`fg-container ${styles.formGrid}`}>
-          <div className={styles.formCopy}>
-            <SectionIndex index="02" label="The checklist" />
-            <h2 id="checklist-heading" className="fg-h2">
-              All 10 questions <Em>on one page</Em>
-            </h2>
-            <p className="fg-body">
-              The Baseline Ready checklist, to work through with your team. Score one point for every question you can
-              answer with &ldquo;yes, and I can show it&rdquo;.
-            </p>
-            <p className="fg-caption">Fintegrity provides technology, not legal or compliance advice.</p>
-          </div>
-          <div className={styles.form}>
-            <LeadForm
-              form="checklist"
-              location="blog-series-hub"
-              event="Checklist Form Submitted"
-              submitLabel="Send me the checklist"
-              fields={[
-                { name: 'firstName', label: 'First name', autoComplete: 'given-name', required: true, half: true },
-                { name: 'lastName', label: 'Last name', autoComplete: 'family-name', required: true, half: true },
-                { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email', required: true },
-                { name: 'company', label: 'Company', autoComplete: 'organization', required: true },
-              ]}
-              success={
-                <div className={styles.success}>
-                  <p className="fg-h3">Thank you.</p>
-                  <p className="fg-body">
-                    We have your details. You can also open the checklist from the{' '}
-                    <Link href="/baseline-ready" className="fg-link">Baseline Ready page</Link>.
-                  </p>
-                </div>
-              }
-            />
-          </div>
-        </div>
-      </section>
     </>
   )
 }

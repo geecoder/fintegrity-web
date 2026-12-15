@@ -50,9 +50,11 @@ const config: NextConfig = {
       { source: '/products/payment-screening', destination: '/products/aml-screening', permanent: true },
       { source: '/screening', destination: '/products/aml-screening', permanent: true },
       { source: '/kyc', destination: '/products/verification', permanent: true },
-      { source: '/checklist', destination: '/baseline-standards#checklist', permanent: true },
-      // The /baseline-ready landing page was removed on 14 December 2026; the checklist lives on the hub.
-      { source: '/baseline-ready', destination: '/baseline-standards#checklist', permanent: true },
+      // The Baseline Ready checklist (landing page, printable page and PDF) was removed in December 2026.
+      { source: '/checklist', destination: '/baseline-standards', permanent: true },
+      { source: '/baseline-ready', destination: '/baseline-standards', permanent: true },
+      { source: '/baseline-ready/checklist', destination: '/baseline-standards', permanent: true },
+      { source: '/downloads/baseline-ready-checklist.pdf', destination: '/baseline-standards', permanent: true },
       { source: '/baseline-ready-series', destination: '/blog/series/baseline-ready', permanent: true },
       { source: '/cbn-baseline-standards', destination: '/baseline-standards', permanent: true },
     ]

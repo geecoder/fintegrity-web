@@ -54,7 +54,7 @@ Each answerable in one line. Genesis can reply inline.
 5. **Episode 8, question 5.** What is the typical integration time, and what does Fintegrity's team do versus the customer's engineers? (`{{CONFIRM}}` in `build-buy-or-wait-automated-aml.mdx`.)
 6. **Walkthrough offer.** Is the walkthrough 30 minutes, who runs it, and is `/demo?intent=walkthrough` the right booking path? (Episodes 9 and 10.)
 7. **Product pages per episode.** The "See how Fintegrity handles it" buttons go to: ep 5 transaction monitoring, ep 6 AML screening, ep 7 customer lifecycle, ep 8 transaction monitoring. Change any?
-8. **Checklist delivery.** After someone fills in the checklist form on the series hub, how do they get the PDF (email from HubSpot, or a download link on the success screen)? The hub currently says "We have your details" and links to `/baseline-ready`.
+8. ~~Checklist delivery~~ Moot: the checklist was removed on 15 Dec 2026.
 9. **Reviewer byline.** Should approved articles show "Reviewed by" a named compliance reviewer? If so, who (name and role)? The template supports a `reviewedBy` line.
 10. **Author bio.** Genesis is shown as "Genesis Enwenyeokwu, Founder & CEO" with a GE monogram. Add a one-line bio or a photo (D4)?
 11. **"Ask us" for data protection.** The eight-requirements graphic says "Ask us" against data protection. Keep that wording on the website?
@@ -102,6 +102,6 @@ Each can be answered in one line. Until then the page shows a visible `{{CONFIRM
 26. Billing currency: naira, dollars or both?
 27. ~~Worked example~~ Answered 14 Dec 2026: show a simple sample, clearly labelled as illustrative. The rates on /pricing (₦2 per transaction, ₦30 per screen, ₦50 per identity check, ₦25,000 per extra seat, ₦1.5m implementation) are made up. Genesis to check they are not misleadingly low or high.
 
-## Hub and checklist
-28. Should the checklist PDF be regenerated after compliance review of the dates? Run `node scripts/build-checklist-pdf.mjs` against a running site and commit the new PDF.
+## Hub
+28. ~~Checklist PDF~~ Moot: the checklist, its page and the PDF were removed on 15 Dec 2026.
 

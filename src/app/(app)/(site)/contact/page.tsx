@@ -26,7 +26,6 @@ const ROUTES = [
   { need: 'Pass a security review', how: 'The security pack and a call with your reviewer.', href: '/demo?intent=security', cta: 'Request security pack' },
   { need: 'Try the API', how: 'Sandbox credentials for your engineers.', href: '/sandbox', cta: 'Request sandbox access' },
   { need: 'Join the first cohort', how: 'Five seats, ninety days, founders on call.', href: '/founding-partners', cta: 'Apply as a Founding Partner' },
-  { need: 'Check where you stand', how: 'The ten-question Baseline Ready checklist.', href: '/baseline-standards#checklist', cta: 'Get the checklist' },
 ]
 
 export default function ContactPage() {

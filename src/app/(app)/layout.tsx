@@ -78,8 +78,7 @@ export const metadata: Metadata = {
 
 // ── Root layout ────────────────────────────────────────────────────────────
 // HTML shell, fonts, consent and analytics for every route. Nav and footer
-// live in (site)/layout.tsx so chrome-less routes (the checklist landing
-// page, the printable checklist) can sit outside it.
+// live in (site)/layout.tsx so a chrome-less route could sit outside it.
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${lora.variable} ${loraItalic.variable} ${inter.variable} ${jetbrainsMono.variable}`}>

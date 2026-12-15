@@ -21,8 +21,7 @@ import ProdTransactionMonitoring from '@/components/illustrations/ProdTransactio
 import IsoSteps from '@/components/illustrations/IsoSteps'
 import AlertQueue from '@/components/portal/AlertQueue'
 import CaseView from '@/components/portal/CaseView'
-import EvidencePack from '@/components/portal/EvidencePack'
-import { ALERT_ROWS, CASE, EVIDENCE } from '@/components/portal/fixtures'
+import { ALERT_ROWS, CASE } from '@/components/portal/fixtures'
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import p from '@/components/product/product.module.css'
 
@@ -154,13 +153,9 @@ export default function TransactionMonitoringPage() {
             <div><h3 className="fg-h3">The queue</h3><p className="fg-body">Held payments first, because the money is waiting. Flagged items are reviewed after the fact.</p></div>
             <BrowserFrame><AlertQueue rows={ALERT_ROWS} active={0} /></BrowserFrame>
           </div>
-          <div className={p.viewRow}>
+          <div className={p.viewRow} id="case">
             <div><h3 className="fg-h3">The case</h3><p className="fg-body">Related alerts on one customer become a case. Each step is recorded with who took it and when.</p></div>
             <BrowserFrame><CaseView {...CASE} /></BrowserFrame>
-          </div>
-          <div className={p.viewRow} id="evidence">
-            <div><h3 className="fg-h3">The evidence</h3><p className="fg-body">The decision, the rule and its configuration version, the review and the release, in the order they happened.</p></div>
-            <BrowserFrame><EvidencePack {...EVIDENCE} /></BrowserFrame>
           </div>
         </div>
       </Section>

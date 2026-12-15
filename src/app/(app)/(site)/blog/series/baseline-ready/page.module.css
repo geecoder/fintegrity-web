@@ -46,14 +46,9 @@ a.row:hover .question { text-decoration: underline; text-decoration-thickness: 1
 }
 .statusDone { color: var(--fg-emerald-ink); }
 
-.formGrid { display: grid; gap: 40px 64px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-.formCopy { display: grid; gap: 18px; align-content: start; }
-.formCopy :global(.fg-index) { margin-bottom: 8px; }
-.form { padding-top: 8px; }
-.success { display: grid; gap: 10px; padding-left: 18px; border-left: 2px solid var(--fg-emerald); }
 
 @media (max-width: 860px) {
-  .heroGrid, .formGrid { grid-template-columns: minmax(0, 1fr); }
+  .heroGrid { grid-template-columns: minmax(0, 1fr); }
   .row { grid-template-columns: 48px minmax(0, 1fr); }
   .status, .statusDone { grid-column: 2; }
 }

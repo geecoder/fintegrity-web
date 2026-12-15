@@ -10,8 +10,7 @@ import WhatWeDo from '@/components/ui/WhatWeDo'
 import FourDates from '@/components/hub/FourDates'
 import CoverageMap from '@/components/hub/CoverageMap'
 import ReadingPath from '@/components/hub/ReadingPath'
-import { AREAS, CHECKLIST } from '@/components/hub/baseline'
-import ChecklistForm from '@/components/campaign/ChecklistForm'
+import { AREAS } from '@/components/hub/baseline'
 import { BASELINE } from '@/lib/site'
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
@@ -19,8 +18,8 @@ import styles from './page.module.css'
 // The days figure is computed on the server; refresh it hourly.
 export const revalidate = 3600
 
-const TITLE = 'CBN Baseline Standards for Automated AML: Dates and Checklist'
-const DESCRIPTION = 'The CBN Baseline Standards for automated AML: the four dates, the eight capability areas, who owns each, and a 10-question checklist.'
+const TITLE = 'CBN Baseline Standards for Automated AML: Dates and Requirements'
+const DESCRIPTION = 'The CBN Baseline Standards for automated AML: the four dates, the eight capability areas and who owns each.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,7 +39,7 @@ export default function BaselineStandardsPage() {
         <div className={styles.heroGrid}>
           <div className={styles.heroText}>
             <CountdownChip href="#dates" />
-            <h1 className="fg-h1">CBN Baseline Standards for automated AML: <Em>the dates and the checklist</Em></h1>
+            <h1 className="fg-h1">CBN Baseline Standards for automated AML: <Em>the dates and what they ask for</Em></h1>
             {/* NEEDS COMPLIANCE REVIEW: issue date, scope and deadline */}
             <p className="fg-body">
               On {formatDate(BASELINE.issued)} the Central Bank of Nigeria issued its Baseline Standards for Automated
@@ -48,8 +47,8 @@ export default function BaselineStandardsPage() {
               automated AML system, and the Standards describe what that system must be able to do.
             </p>
             <div className="fg-btn-row">
-              <ButtonLink href="#checklist" location="hub-hero">Get the checklist</ButtonLink>
-              <ButtonLink href="#areas" variant="secondary" location="hub-hero">See the eight areas</ButtonLink>
+              <ButtonLink href="#areas" location="hub-hero">See the eight areas</ButtonLink>
+              <ButtonLink href="/demo?intent=walkthrough" variant="secondary" location="hub-hero">Book a walkthrough</ButtonLink>
             </div>
           </div>
           <div className={styles.heroFigure}>
@@ -164,26 +163,6 @@ export default function BaselineStandardsPage() {
             </p>
           </div>
           <ReadingPath />
-        </div>
-      </Section>
-
-      {/* ── 06 Checklist ─────────────────────────────────────────────── */}
-      <Section surface="navy" texture index="06" label="The checklist" id="checklist">
-        <div className={styles.formGrid}>
-          <div className={styles.stack}>
-            <h2 className="fg-h2">All ten questions <Em>on one page.</Em></h2>
-            <p className="fg-body">
-              Work through it with your team. Score one point for every question you can answer “yes, and I can show it”.
-            </p>
-            <ol className={styles.qList}>
-              {CHECKLIST.map((c) => <li key={c.q}>{c.q}</li>)}
-            </ol>
-          </div>
-          <div className={`fg-surface-white ${styles.formPanel}`}>
-            <h3 className="fg-h3">Get the Baseline Ready checklist</h3>
-            <p className="fg-body-sm">A one-page PDF. Four fields, then the download.</p>
-            <ChecklistForm location="hub-checklist" />
-          </div>
         </div>
       </Section>
 

@@ -47,9 +47,7 @@ export const MARKETING_EVENTS = [
   'Pricing Viewed',
   'Contact Link Clicked',
   'Outbound Link Clicked',
-  // 2027 rebuild — dataLayer receives these snake_cased (checklist_form_submitted …)
-  'Checklist Form Submitted',
-  'Checklist Downloaded',
+  // 2027 rebuild — dataLayer receives these snake_cased (e.g. founding_partner_application_submitted …)
   'Sandbox Request Submitted',
   'Founding Partner Application Submitted',
   'Newsletter Subscribed',

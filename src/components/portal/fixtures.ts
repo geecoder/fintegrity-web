@@ -6,7 +6,6 @@
  */
 import type { AlertQueueRow } from './AlertQueue'
 import type { CaseViewProps } from './CaseView'
-import type { EvidencePackProps } from './EvidencePack'
 import type { WatchlistHitRow } from './WatchlistHits'
 import type { VerificationRow } from './VerificationHistory'
 import type { ReviewRow } from './ReviewSchedule'
@@ -34,27 +33,6 @@ export const CASE: CaseViewProps = {
     { time: '15:20', who: 'A. Musa', text: 'recommended closing: not suspicious.' },
   ],
   actions: ['Close: not suspicious', 'Escalate', 'Prepare STR'],
-}
-
-export const EVIDENCE: EvidencePackProps = {
-  reference: 'tx 4191-5238-7462-0109',
-  subject: 'Outbound NIP transfer, NGN 4,950,000, customer ending 0694',
-  lines: [
-    { label: 'Decision', value: 'HELD_FOR_REVIEW' },
-    { label: 'System action', value: 'HOLD_UNTIL_CLEARED' },
-    { label: 'Rule fired', value: 'STR-OUT · config v3' },
-    { label: 'Screened at', value: '14 Jan 2027, 12:07:31 WAT' },
-    { label: 'Alert outcome', value: 'Rejected: cleared, false positive' },
-    { label: 'Reviewed by', value: 'A. Musa, then K. Obi' },
-    { label: 'Payment', value: 'Released 12:42 WAT' },
-  ],
-  chain: [
-    { label: 'Screened', hash: '9f2c…41ab' },
-    { label: 'Alert', hash: 'c71e…0d93' },
-    { label: 'Reviewed', hash: '3ab8…e612' },
-    { label: 'Released', hash: 'e04d…7c25' },
-  ],
-  footer: 'Every entry recorded before the next one',
 }
 
 export const HITS: WatchlistHitRow[] = [

@@ -20,16 +20,6 @@
 .success { display: grid; gap: 16px; justify-items: start; }
 .successTitle { margin-top: 4px; }
 
-/* ── Checklist preview (from the checklist ad) ─────────────────────────── */
-.preview { margin: 0; background: var(--fg-navy); color: var(--fg-paper-ink); padding: clamp(24px, 3vw, 40px); }
-.previewTitle { font-family: var(--fg-font-serif); font-weight: 600; font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -0.02em; line-height: 1.15; }
-.previewTitle em { font-style: italic; font-weight: 500; color: var(--fg-emerald-navy); }
-.previewList { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--fg-rule-navy); }
-.previewItem { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--fg-rule-navy); font-size: 16px; }
-.box { flex: none; width: 18px; height: 18px; border: 2px solid var(--fg-emerald-navy); }
-.boxOn { background: var(--fg-emerald-navy); }
-.previewMore { margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--fg-mist); }
-
 /* ── Founding Partners: seats ──────────────────────────────────────────── */
 .seats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 20px); }
 .seat {
@@ -127,12 +117,3 @@
   .barRunner { display: none; }
 }
 
-/* Checklist preview: the two ticks land, then the next line asks the question. */
-.box { position: relative; transition: background-color 300ms var(--fg-ease); }
-.previewItem:nth-child(1) .boxOn { transition-delay: 500ms; }
-.previewItem:nth-child(2) .boxOn { transition-delay: 900ms; }
-:global(.fg-js) .preview:not([data-inview]) .boxOn { background-color: transparent; }
-.previewNext .box { animation: boxAsk 2.4s var(--fg-ease-inout) 1.6s infinite; }
-@keyframes boxAsk { 0%, 100% { box-shadow: 0 0 0 0 rgba(69, 217, 164, 0); } 50% { box-shadow: 0 0 0 5px rgba(69, 217, 164, 0.25); } }
-.preview[data-paused] .previewNext .box { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .box { transition: none; } .previewNext .box { animation: none; } }

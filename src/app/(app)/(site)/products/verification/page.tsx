@@ -5,7 +5,6 @@ import BrowserFrame from '@/components/ui/BrowserFrame'
 import WhatWeDo from '@/components/ui/WhatWeDo'
 import { WHAT_WE_DO_ROWS } from '@/components/product/what-we-do'
 import CtaBand from '@/components/ui/CtaBand'
-import Confirm from '@/components/ui/Confirm'
 import LeadForm from '@/components/forms/LeadForm'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import SoftwareAppJsonLd from '@/components/json-ld/SoftwareAppJsonLd'
@@ -26,7 +25,7 @@ import s from './page.module.css'
 
 const PATH = '/products/verification'
 const TITLE = 'KYC and KYB Verification for Nigerian Fintechs'
-const DESCRIPTION = 'Verify NIN, BVN and CAC registrations at onboarding, one customer or a whole file, and keep every result on one customer record.'
+const DESCRIPTION = 'All KYC and KYB verifications, including NIN, BVN and CAC, at onboarding: one customer or a whole file, and keep every result on one customer record.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -44,7 +43,7 @@ export default function VerificationPage() {
         name="Fintegrity Verification"
         path={PATH}
         description={DESCRIPTION}
-        features={['NIN, BVN and CAC checks for Nigeria (POST /v1/verifications)', 'Single checks from the portal', 'Bulk upload of a customer file', 'Detail matching against what the customer gave you', 'Searchable history of every check']}
+        features={['All KYC and KYB verifications for Nigeria, including NIN, BVN and CAC (POST /v1/verifications)', 'Single checks from the portal', 'Bulk upload of a customer file', 'Detail matching against what the customer gave you', 'Searchable history of every check']}
       />
 
       {/* 1 · Hero */}
@@ -52,7 +51,7 @@ export default function VerificationPage() {
         surface="navy"
         product="Verification"
         title={<>Know who they are. <Em>Prove you checked.</Em></>}
-        lead="Check NIN, BVN and CAC records at onboarding and keep every result on one customer record."
+        lead="Run all your KYC and KYB checks, NIN, BVN and CAC among them, and keep every result on one customer record."
         art={
           <IdentityCard
             name="Amaka Eze" initials="AE" subtitle="Customer ending 3307 · Eze Provisions"
@@ -117,13 +116,12 @@ export default function VerificationPage() {
         <div className={p.splitEven}>
           <div className={p.stack}>
             <h2 className="fg-h2">Nigeria first. <Em>Tell us where next.</Em></h2>
+            {/* D5, confirmed by Genesis on 15 December 2026: all KYC and KYB verifications. */}
             <ul className={s.checks}>
-              <li><b>NIN</b><span>National Identification Number</span></li>
-              <li><b>Virtual NIN</b><span><Confirm>virtual NIN support (not listed in the API reference)</Confirm></span></li>
-              <li><b>BVN</b><span>Bank Verification Number</span></li>
-              <li><b>CAC</b><span>Business registration: RC or BN number</span></li>
+              <li><b>KYC</b><span>All identity verifications for individuals, including NIN and BVN.</span></li>
+              <li><b>KYB</b><span>All business verifications, including CAC registration by RC or BN number.</span></li>
             </ul>
-            <p className={s.note}><Confirm>final list of Nigerian checks to show (D5)</Confirm></p>
+            <p className={s.note}>Every KYC and KYB check runs through the same API and lands on the same customer record.</p>
           </div>
           <div className={s.waitlist}>
             <h3 className="fg-h3">Operating outside Nigeria?</h3>

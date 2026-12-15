@@ -42,7 +42,6 @@ You should see the home page with "Prove every transaction was *checked*." and a
 | `npm run shots -- <label> --base=http://localhost:3000` | Screenshots every route at 390, 768 and 1440 px into `.shots/<label>/` and reports horizontal overflow. Uses your installed Chrome. |
 | `node scripts/render-graphics.mjs` | Re-renders the campaign boards in `handoff/graphics-src/` to PNG. |
 | `node scripts/convert-figures.mjs` | Converts blog figures to WebP in `public/blog/baseline-ready/`. |
-| `node scripts/build-checklist-pdf.mjs` | Prints `/baseline-ready/checklist` to `public/downloads/baseline-ready-checklist.pdf` (start the site first). |
 
 ## Publishing a Baseline Ready article
 
@@ -63,7 +62,6 @@ Each series article is `contentType: regulatory`. While `reviewStatus: pending` 
 | `NEXT_PUBLIC_HUBSPOT_PORTAL_ID` | HubSpot portal for every form |
 | `NEXT_PUBLIC_HUBSPOT_FORM_ID` | Book a demo form |
 | `NEXT_PUBLIC_HUBSPOT_NEWSLETTER_FORM_ID`, `HUBSPOT_PRIVATE_TOKEN` | Blog subscribe |
-| `HUBSPOT_CHECKLIST_FORM_ID` | Baseline Ready checklist (new) |
 | `HUBSPOT_SANDBOX_FORM_ID` | Sandbox access request (new) |
 | `HUBSPOT_FOUNDING_PARTNERS_FORM_ID` | Founding Partners application (new) |
 | `HUBSPOT_VERIFICATION_WAITLIST_FORM_ID` | Verification "tell us where you operate" (new) |

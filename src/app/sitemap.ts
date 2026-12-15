@@ -6,7 +6,7 @@ import { getSitemapEntries } from '@/lib/blog-posts'
 // Real lastModified per page: change the date beside a page when its content
 // changes. Never new Date() — that stamps every page on every build.
 // Out of the sitemap on purpose (noindex): /case-studies, /partners, /thank-you,
-// /cookie-settings, /styleguide, /baseline-ready/checklist, gated series posts.
+// /cookie-settings, /styleguide, gated series posts.
 const PAGES: { path: string; updated: string; priority: number; freq: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '', updated: '2026-12-14', priority: 1, freq: 'weekly' },
   { path: '/baseline-standards', updated: '2026-12-14', priority: 0.95, freq: 'weekly' },

@@ -53,11 +53,10 @@ export default function SecurityPage() {
         <FactRows
           label="Platform security"
           rows={[
-            { k: 'Hosting region', id: 'hosting', v: <p>Fintegrity runs on established cloud infrastructure. Provider and region: <Confirm>hosting provider and region, and whether customer data stays in Nigeria</Confirm></p> },
-            { k: 'Encryption', id: 'encryption', v: <><p>All traffic to and from the platform is encrypted in transit with TLS. Stored data is encrypted at rest using the hosting provider’s encryption.</p><p>Detail: <Confirm>minimum TLS version, at-rest algorithm and key management</Confirm></p></> },
+            { k: 'Hosting', id: 'hosting', v: <p>Fintegrity runs on established cloud infrastructure. The provider and region are set out in the security pack.</p> },
+            { k: 'Encryption', id: 'encryption', v: <><p>All traffic to and from the platform is encrypted in transit with TLS. Stored data is encrypted at rest using the hosting provider’s encryption.</p></> },
             { k: 'Access control', id: 'access', v: <><p>Access to production systems and customer data is restricted by role and limited to what each person needs. Multi-factor authentication is required for administrative access, and access to customer data is logged.</p><p>Portal users: <Confirm>portal SSO and MFA options for client users</Confirm></p></> },
-            { k: 'Audit trail', id: 'audit', v: <p>Every decision and state change the platform produces is written to an append-only record: who or what decided, which rule version applied, and when. Records are never edited; corrections are new entries. Retention: <Confirm>evidence retention period</Confirm></p> },
-            { k: 'Testing', id: 'testing', v: <p><Confirm>whether an independent penetration test has been run, when, and whether a summary can be shared</Confirm></p> },
+            { k: 'Audit trail', id: 'audit', v: <p>Every decision and state change the platform produces is written to an append-only record: who or what decided, which rule version applied, and when. Records are never edited; corrections are new entries.</p> },
             { k: 'Availability', id: 'status', v: <p>Status page: <Confirm>status page URL, or confirm there is none yet</Confirm></p> },
           ]}
         />

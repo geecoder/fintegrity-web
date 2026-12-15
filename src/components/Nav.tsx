@@ -142,17 +142,17 @@ export default function Nav() {
               {l.label}
             </Link>
           ))}
+        </nav>
+
+        <div className={styles.actions}>
           <a
             href={API_DOCS_URL}
-            className={styles.link}
+            className={`${styles.link} ${styles.docs}`}
             onMouseEnter={close}
             onClick={() => trackMarketingEvent('Docs Link Clicked', { location: 'nav' })}
           >
             Docs
           </a>
-        </nav>
-
-        <div className={styles.actions}>
           <Link
             href="/demo"
             className={`fg-btn fg-btn-primary ${styles.cta}`}

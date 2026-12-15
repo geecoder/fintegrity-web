@@ -18,7 +18,7 @@ const CONTENT_DIR = join(process.cwd(), 'content', 'blog')
 
 export type ContentType = 'regulatory' | 'product' | 'engineering'
 export type ReviewStatus = 'pending' | 'approved'
-export type CtaType = 'checklist' | 'product' | 'walkthrough'
+export type CtaType = 'product' | 'walkthrough'
 export type Tone = 'navy' | 'light'
 
 export interface MdxFrontMatter {
@@ -135,7 +135,7 @@ function parse(file: string): MdxPost {
     updatedAt: str(data, 'updatedAt', file, false),
     contentType: oneOf(str(data, 'contentType', file), ['regulatory', 'product', 'engineering'] as const, 'contentType', file),
     reviewStatus: oneOf(str(data, 'reviewStatus', file), ['pending', 'approved'] as const, 'reviewStatus', file),
-    cta: oneOf(str(data, 'cta', file), ['checklist', 'product', 'walkthrough'] as const, 'cta', file),
+    cta: oneOf(str(data, 'cta', file), ['product', 'walkthrough'] as const, 'cta', file),
     product: data.product ? oneOf(str(data, 'product', file), PRODUCTS, 'product', file) : undefined,
     tone: oneOf(str(data, 'tone', file), ['navy', 'light'] as const, 'tone', file),
     figures: list(data, 'figures'),

@@ -77,18 +77,6 @@ export default async function BlogArticlePage({ params }: Props) {
 
 function ClosingCta({ post }: { post: MdxPost }) {
   const location = `blog-article-${post.slug}`
-  if (post.cta === 'checklist') {
-    return (
-      <CtaBand
-        surface="white"
-        location={location}
-        title={<>Get the Baseline Ready <Em>checklist</Em></>}
-        body="All 10 questions on one page, to work through with your team."
-        primary={{ href: '/baseline-standards#checklist', label: 'Get the checklist' }}
-        secondary={{ href: BASELINE_READY.href, label: 'Read the series' }}
-      />
-    )
-  }
   if (post.cta === 'product') {
     const p = PRODUCTS.find((x) => x.key === post.product) ?? PRODUCTS.find((x) => x.key === 'transaction-monitoring')!
     return (

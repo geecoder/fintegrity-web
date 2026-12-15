@@ -10,9 +10,8 @@
 - [Customer lifecycle](https://www.getfintegrity.com/products/customer-lifecycle): one risk rating per customer, reviewed on time.
 
 ## CBN Baseline Standards for Automated AML
-- [Hub: dates, capability areas and checklist](https://www.getfintegrity.com/baseline-standards)
+- [Hub: dates and capability areas](https://www.getfintegrity.com/baseline-standards)
 - [Baseline Ready series](https://www.getfintegrity.com/blog/series/baseline-ready)
-- [The Baseline Ready checklist](https://www.getfintegrity.com/baseline-ready)
 
 ## Segments
 - [Solutions](https://www.getfintegrity.com/solutions): digital wallets, fintechs, payment service providers, remittance, banks, crypto businesses.

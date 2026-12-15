@@ -3,7 +3,6 @@ import Link from 'next/link'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import Section from '@/components/ui/Section'
 import Em from '@/components/ui/Em'
-import Confirm from '@/components/ui/Confirm'
 import LeadForm, { type LeadField } from '@/components/forms/LeadForm'
 import CheckConfirm from '@/components/campaign/CheckConfirm'
 import TrackedLink from '@/components/analytics/TrackedLink'
@@ -74,7 +73,6 @@ export default function SandboxPage() {
                     <li>We send sandbox credentials to your work email, with a link to the docs.</li>
                     <li>You get a token and send your first test transaction.</li>
                   </ol>
-                  <p className="fg-body-sm">Expected time to credentials: <Confirm>sandbox response time</Confirm></p>
                 </div>
               }
             />

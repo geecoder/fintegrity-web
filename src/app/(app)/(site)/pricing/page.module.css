@@ -14,14 +14,9 @@
 .driverBody { font-size: 17px; line-height: 1.6; color: var(--fg-text-2); max-width: 62ch; }
 @media (max-width: 760px) { .driver { grid-template-columns: 44px minmax(0, 1fr); } .driverBody { grid-column: 2; } }
 
-.example { border: 1px dashed var(--fg-hair); padding: 24px; background: var(--fg-white); display: grid; gap: 16px; min-width: 0; }
-.exampleTag { font-family: var(--fg-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-text-2); }
-.sampleNote { font-size: 15px; line-height: 1.6; color: var(--fg-text-2); border-left: 3px solid var(--fg-accent); padding-left: 14px; max-width: 52ch; }
-.sampleNote strong { color: var(--fg-text); font-weight: 600; }
-.lines { margin: 0; border-top: 2px solid var(--fg-text); }
-.line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--fg-hair); align-items: baseline; }
-.lineItem { font-weight: 600; color: var(--fg-text); }
-.lineDetail { margin: 0; grid-column: 1; grid-row: 2; font-size: 14px; line-height: 1.5; color: var(--fg-text-2); }
-.lineAmount { margin: 0; grid-column: 2; grid-row: 1 / span 2; align-self: center; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--fg-text); white-space: nowrap; }
-.total { border-bottom: 2px solid var(--fg-text); }
-.total .lineAmount { font-size: 22px; font-weight: 800; color: var(--fg-accent); }
+/* How to get a quote */
+.steps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fg-text); }
+.step { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 6px 16px; padding: 22px 0; border-bottom: 1px solid var(--fg-hair); }
+.stepN { grid-row: 1 / span 2; font-family: var(--fg-font-sans); font-weight: 800; font-size: 24px; letter-spacing: -0.04em; color: var(--fg-accent); font-variant-numeric: tabular-nums; }
+.stepTitle { font-family: var(--fg-font-serif); font-weight: 600; font-size: clamp(21px, 2vw, 26px); letter-spacing: -0.015em; color: var(--fg-text); }
+.stepBody { font-size: 16.5px; line-height: 1.6; color: var(--fg-text-2); max-width: 56ch; }

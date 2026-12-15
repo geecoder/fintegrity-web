@@ -30,5 +30,5 @@ export const READING = {
   failClosed: { href: '/blog/fail-open-or-fail-closed-aml', title: 'Fail open or fail closed: the AML design decision nobody writes down', kind: 'Episode 05' },
   rescreening: { href: '/blog/aml-rescreening-counterparties-decision-trail', title: 'Screening is not a one-time event: rescreening, counterparties and the decision trail', kind: 'Episode 06' },
   inside: { href: '/blog/inside-fintegrity-one-customer-onboarding-to-report', title: 'Inside Fintegrity: one customer, from onboarding to report', kind: 'Episode 09' },
-  hub: { href: '/baseline-standards', title: 'The CBN Baseline Standards: dates, the eight areas and the checklist', kind: 'The hub' },
+  hub: { href: '/baseline-standards', title: 'The CBN Baseline Standards: the dates and the eight areas', kind: 'The hub' },
 } satisfies Record<string, Reading>

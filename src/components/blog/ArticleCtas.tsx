@@ -12,12 +12,6 @@ function Block({ children, href, label, location }: { children?: ReactNode; href
   )
 }
 
-/** In-article call to action: the Baseline Ready checklist (episodes 1 to 4). */
-export function ChecklistCta({ children }: { children?: ReactNode }) {
-  return <Block href="/baseline-standards#checklist" label="Get the checklist" location="blog-article-checklist">{children}</Block>
-}
-
-/** In-article call to action: the matching product page (episodes 5 to 8). */
 export function ProductCta({ product, children }: { product: ProductKey; children?: ReactNode }) {
   const p = PRODUCTS.find((x) => x.key === product)
   if (!p) throw new Error(`<ProductCta product="${product}">: unknown product`)

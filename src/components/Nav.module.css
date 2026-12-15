@@ -61,7 +61,7 @@
 .drawerMain li a { font-family: var(--fg-font-serif); font-size: 21px; font-weight: 600; }
 
 @media (max-width: 1080px) {
-  .links { display: none; }
+  .links, .docs { display: none; }
   .toggle { display: inline-flex; }
 }
 @media (max-width: 420px) { .cta { display: none; } }

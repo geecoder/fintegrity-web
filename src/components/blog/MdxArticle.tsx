@@ -15,7 +15,7 @@ import EightRequirements from './figures/EightRequirements'
 import FullHistory from './figures/FullHistory'
 import SelfTest, { textOf } from './SelfTest'
 import SeriesNav from './SeriesNav'
-import { ChecklistCta, ProductCta, WalkthroughCta } from './ArticleCtas'
+import { ProductCta, WalkthroughCta } from './ArticleCtas'
 
 function MdxLink({ href = '', children, ...rest }: ComponentPropsWithoutRef<'a'>) {
   if (href.startsWith('/') || href.startsWith('#')) return <Link href={href} {...rest}>{children}</Link>
@@ -47,7 +47,6 @@ function componentsFor(post: MdxPost) {
       <SelfTest variant={variant} links={links}>{children}</SelfTest>
     ),
     SeriesNav: () => (post.episode ? <SeriesNav episode={post.episode} /> : null),
-    ChecklistCta,
     ProductCta,
     WalkthroughCta,
     Confirm: ({ children }: { children: ReactNode }) => <ConfirmPlaceholder>{textOf(children).trim()}</ConfirmPlaceholder>,

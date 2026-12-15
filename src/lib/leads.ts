@@ -5,13 +5,12 @@
  *
  * Env vars (Vercel → Settings → Environment Variables):
  *   NEXT_PUBLIC_HUBSPOT_PORTAL_ID              shared portal ID (already set for the demo form)
- *   HUBSPOT_CHECKLIST_FORM_ID                  hub and series checklist forms
  *   HUBSPOT_SANDBOX_FORM_ID                    /sandbox
  *   HUBSPOT_FOUNDING_PARTNERS_FORM_ID          /founding-partners
  *   HUBSPOT_VERIFICATION_WAITLIST_FORM_ID      /products/verification "Tell us where you operate"
  */
 
-export type LeadFormKey = 'checklist' | 'sandbox' | 'founding-partners' | 'verification-waitlist'
+export type LeadFormKey = 'sandbox' | 'founding-partners' | 'verification-waitlist'
 
 export interface LeadFieldSpec {
   /** Field name sent from the browser. */
@@ -24,16 +23,6 @@ export interface LeadFieldSpec {
 }
 
 export const LEAD_FORMS: Record<LeadFormKey, { env: string; pageName: string; fields: LeadFieldSpec[] }> = {
-  checklist: {
-    env: 'HUBSPOT_CHECKLIST_FORM_ID',
-    pageName: 'Baseline Ready checklist',
-    fields: [
-      { name: 'firstName', hubspot: 'firstname', required: true, max: 80 },
-      { name: 'lastName', hubspot: 'lastname', required: true, max: 80 },
-      { name: 'email', hubspot: 'email', required: true, workEmail: true, max: 160 },
-      { name: 'company', hubspot: 'company', required: true, max: 160 },
-    ],
-  },
   sandbox: {
     env: 'HUBSPOT_SANDBOX_FORM_ID',
     pageName: 'Sandbox access request',

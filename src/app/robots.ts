@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       // Individually noindexed stub pages (partners, resources, embedded-finance,
       // etc.) already set `robots: { index: false }` on their own metadata —
       // that's the correct per-page signal; this just covers the whole /api tree.
-      disallow: ['/api/', '/thank-you'],
+      disallow: ['/api/', '/thank-you', '/styleguide'],
     },
     sitemap: 'https://www.getfintegrity.com/sitemap.xml',
   }

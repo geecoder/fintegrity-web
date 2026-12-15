@@ -1,66 +1,212 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { BLOG_POSTS, formatDate, getBlogPost, getRelatedPosts } from '@/lib/blog'
+import { getBlogPost } from '@/lib/blog'
 import { getArticleContent } from '@/content/blog'
-import { SITE_URL, LINKEDIN_URL, API_DOCS_URL } from '@/lib/config'
-import TrackedLink from '@/components/analytics/TrackedLink'
+import { getMdxPost, isAwaitingReview, type MdxPost } from '@/lib/mdx'
+import { getAllSlugs, getCrossLinks, getRelatedPosts } from '@/lib/blog-posts'
+import { BASELINE_READY } from '@/lib/blog-series'
+import { PRODUCTS } from '@/lib/site'
+import { SITE_URL } from '@/lib/config'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
-import BlogPostingJsonLd from '@/components/json-ld/BlogPostingJsonLd'
+import CtaBand from '@/components/ui/CtaBand'
+import Em from '@/components/ui/Em'
 import ArticleBody from '@/components/blog/ArticleBody'
 import ArticleScrollUI from '@/components/blog/ArticleScrollUI'
+import MdxArticle from '@/components/blog/MdxArticle'
+import SeriesCover from '@/components/blog/SeriesCover'
+import { SeriesList } from '@/components/blog/SeriesNav'
+import { Byline, CrossLinks, PostJsonLd, RelatedPosts, ReviewRibbon, SaveTheCard } from '@/components/blog/ArticleParts'
 import styles from './page.module.css'
+
+// Series covers and articles show a live day count (<DaysLeft>).
+export const revalidate = 3600
+// Unknown slugs, and posts held back on production by the publishing gate, 404.
+export const dynamicParams = false
 
 interface Props {
   params: Promise<{ slug: string }>
 }
+
+export function generateStaticParams() {
+  return getAllSlugs().map((slug) => ({ slug }))
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const url = `${SITE_URL}/blog/${slug}`
+  const mdx = getMdxPost(slug)
+  if (mdx) {
+    const noindex = isAwaitingReview(mdx)
+    return {
+      title: mdx.seoTitle ?? mdx.title,
+      description: mdx.description,
+      alternates: { canonical: url },
+      robots: noindex ? { index: false, follow: false } : undefined,
+      authors: [{ name: 'Genesis Enwenyeokwu' }],
+      openGraph: {
+        title: mdx.title,
+        description: mdx.description,
+        type: 'article',
+        publishedTime: mdx.publishedAt,
+        url,
+      },
+      twitter: { card: 'summary_large_image', title: mdx.title, description: mdx.description },
+    }
+  }
+  const post = getBlogPost(slug)
+  if (!post) return {}
+  return {
+    title: post.title,
+    description: post.description,
+    alternates: { canonical: url },
+    openGraph: { title: post.title, description: post.description, type: 'article', publishedTime: post.publishedAt, url },
+    twitter: { card: 'summary_large_image', title: post.title, description: post.description },
+  }
+}
+
+export default async function BlogArticlePage({ params }: Props) {
+  const { slug } = await params
+  const mdx = getMdxPost(slug)
+  if (mdx) return <MdxPostPage post={mdx} />
+  return <LegacyPostPage slug={slug} />
+}
+
+/* ── New posts (MDX) ───────────────────────────────────────────────────── */
+
+function ClosingCta({ post }: { post: MdxPost }) {
+  const location = `blog-article-${post.slug}`
+  if (post.cta === 'product') {
+    const p = PRODUCTS.find((x) => x.key === post.product) ?? PRODUCTS.find((x) => x.key === 'transaction-monitoring')!
+    return (
+      <CtaBand
+        surface="white"
+        location={location}
+        title={<>See how Fintegrity <Em>handles it</Em></>}
+        body={`${p.name}: ${p.line}`}
+        primary={{ href: p.href, label: `See ${p.name.toLowerCase()}` }}
+        secondary={{ href: '/demo?intent=walkthrough', label: 'Book a walkthrough' }}
+      />
+    )
+  }
+  return (
+    <CtaBand
+      surface="white"
+      location={location}
+      title={<>Book a <Em>walkthrough</Em></>}
+      body="Verification, AML screening, transaction monitoring and customer lifecycle in one portal, shown with your own flows."
+      primary={{ href: '/demo?intent=walkthrough', label: 'Book a walkthrough' }}
+      secondary={{ href: BASELINE_READY.href, label: 'Read the series' }}
+    />
+  )
+}
+
+function MdxPostPage({ post }: { post: MdxPost }) {
+  const awaiting = isAwaitingReview(post)
+  const related = getRelatedPosts(post.slug, 3)
+  const inSeries = post.series === BASELINE_READY.slug && post.episode
+  const crumbs = inSeries
+    ? [
+        { name: 'Blog', href: '/blog' },
+        { name: BASELINE_READY.name, href: BASELINE_READY.href },
+        { name: post.title, href: `/blog/${post.slug}` },
+      ]
+    : [
+        { name: 'Blog', href: '/blog' },
+        { name: post.title, href: `/blog/${post.slug}` },
+      ]
+
+  return (
+    <>
+      <BreadcrumbJsonLd items={crumbs} />
+      <PostJsonLd
+        slug={post.slug}
+        title={post.title}
+        description={post.description}
+        publishedAt={post.publishedAt}
+        updatedAt={post.updatedAt}
+        category={post.category}
+        author={post.author}
+        series={inSeries ? BASELINE_READY.name : undefined}
+      />
+      {awaiting && <ReviewRibbon />}
+
+      <article>
+        <header className={`${post.tone === 'navy' ? 'fg-surface-navy fg-texture-dots' : 'fg-surface-ledger'} ${styles.coverSection}`}>
+          <div className="fg-container">
+            <nav aria-label="Breadcrumb" className={styles.crumbs}>
+              <Link href="/blog">Blog</Link>
+              <span aria-hidden="true">/</span>
+              {inSeries ? <Link href={BASELINE_READY.href}>{BASELINE_READY.name}</Link> : <span>{post.category}</span>}
+            </nav>
+            {inSeries ? (
+              <SeriesCover
+                as="h1"
+                size="hero"
+                episode={post.episode!}
+                title={post.title}
+                emphasis={post.emphasis}
+                question={post.question}
+                tone={post.tone}
+              />
+            ) : (
+              <h1 className="fg-h1">{post.title}</h1>
+            )}
+          </div>
+        </header>
+
+        <div className={`fg-surface-ledger ${styles.bodySection}`}>
+          <div className={`fg-container ${styles.layout}`}>
+            <aside className={styles.tocAside} aria-label="Contents">
+              <div className={styles.tocSticky}>
+                <p className="fg-label">On this page</p>
+                <ArticleScrollUI headings={post.headings} />
+              </div>
+            </aside>
+
+            <div className={styles.bodyCol}>
+              <div className={styles.meta}>
+                <Byline author={post.author} reviewedBy={post.reviewedBy} publishedAt={post.publishedAt} readMinutes={post.readMinutes} />
+                <p className={`fg-lead ${styles.dek}`}>{post.description}</p>
+              </div>
+
+              <div className={`fg-prose ${styles.prose}`}>
+                <MdxArticle post={post} />
+              </div>
+
+              <div className={styles.after}>
+                {inSeries && <SaveTheCard episode={post.episode!} />}
+                {inSeries && <SeriesList current={post.episode} />}
+                <RelatedPosts posts={related} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <ClosingCta post={post} />
+    </>
+  )
+}
+
+/* ── Posts written before the rebuild (block renderer) ─────────────────── */
 
 const DEFAULT_CTA = {
   title: 'See the Decision API',
   body: 'Explore the four-state decision model in a live Fintegrity demo.',
 }
 
-export function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }))
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
-  const post = getBlogPost(slug)
-  if (!post) return {}
-
-  return {
-    title: post.title,
-    description: post.description,
-    alternates: { canonical: `${SITE_URL}/blog/${slug}` },
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: 'article',
-      publishedTime: post.publishedAt,
-      url: `${SITE_URL}/blog/${slug}`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.description,
-    },
-  }
-}
-
-export default async function BlogArticlePage({ params }: Props) {
-  const { slug } = await params
+function LegacyPostPage({ slug }: { slug: string }) {
   const post = getBlogPost(slug)
   const content = getArticleContent(slug)
-
   if (!post || !content) notFound()
 
   const headings = content.blocks
     .filter((b): b is { type: 'h2'; id: string; text: string } => b.type === 'h2')
     .map((b) => ({ id: b.id, label: b.text }))
-
   const cta = content.cta ?? DEFAULT_CTA
-  const related = getRelatedPosts(slug, 2)
+  const related = getRelatedPosts(slug, 3)
+  const crossLinks = getCrossLinks(slug)
 
   return (
     <>
@@ -70,7 +216,7 @@ export default async function BlogArticlePage({ params }: Props) {
           { name: post.title, href: `/blog/${slug}` },
         ]}
       />
-      <BlogPostingJsonLd
+      <PostJsonLd
         slug={slug}
         title={post.title}
         description={post.description}
@@ -79,96 +225,47 @@ export default async function BlogArticlePage({ params }: Props) {
       />
 
       <article>
-        <header className={styles.header}>
+        <header className={`fg-surface-white ${styles.legacyHeader}`}>
           <div className="fg-container">
-            <div className={styles.breadcrumb}>
-              <Link href="/blog" className={styles.breadcrumbLink}>Blog</Link>
-              <span className={styles.breadcrumbSep}>/</span>
-              <span className={styles.breadcrumbCategory}>{post.category}</span>
-            </div>
-
-            <h1 className={styles.h1}>{post.title}</h1>
-            <p className={styles.dek}>{post.description}</p>
-
-            <div className={styles.byline}>
-              <span className={styles.avatar} aria-hidden="true">
-                <svg viewBox="0 0 96 96" width="16" height="16">
-                  <rect x="14" y="10" width="13" height="76" fill="#F7F3EC" />
-                  <rect x="14" y="10" width="54" height="13" fill="#F7F3EC" />
-                  <path d="M35 57L48 70L76 39" fill="none" stroke="#0E9F6E" strokeWidth="13" />
-                </svg>
-              </span>
-              <span className={styles.bylineName}>Fintegrity Team</span>
-              <span className={styles.bylineDot}>·</span>
-              <span className={`${styles.bylineMeta} fg-num`}>{formatDate(post.publishedAt)}</span>
-              <span className={styles.bylineDot}>·</span>
-              <span className={styles.bylineMeta}>{post.readTime} read</span>
-            </div>
+            <nav aria-label="Breadcrumb" className={styles.crumbs}>
+              <Link href="/blog">Blog</Link>
+              <span aria-hidden="true">/</span>
+              <span>{post.category}</span>
+            </nav>
+            <h1 className={styles.legacyTitle}>{post.title}</h1>
+            <p className={`fg-lead ${styles.legacyDek}`}>{post.description}</p>
+            <Byline publishedAt={post.publishedAt} readMinutes={parseInt(post.readTime, 10) || 5} />
           </div>
         </header>
 
-        <div className={`fg-container ${styles.layout}`}>
-          <aside className={styles.tocAside}>
-            <div className={styles.tocLabel}>On this page</div>
-            <ArticleScrollUI headings={headings} />
-            <div className={styles.tocLinks}>
-              <TrackedLink
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.tocSideLink}
-                event="Outbound Link Clicked"
-                eventProps={{ destination: LINKEDIN_URL, location: 'blog-article-toc' }}
-              >
-                Share on LinkedIn ↗
-              </TrackedLink>
-              <TrackedLink
-                href={API_DOCS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.tocSideLink}
-                event="API Documentation CTA Clicked"
-                eventProps={{ location: 'blog-article-toc' }}
-              >
-                Read the API reference ↗
-              </TrackedLink>
-            </div>
-          </aside>
-
-          <div className={styles.bodyCol}>
-            <ArticleBody blocks={content.blocks} />
-
-            <div className={styles.ctaCard}>
-              <div>
-                <h3 className={styles.ctaTitle}>{cta.title}</h3>
-                <p className={styles.ctaBody}>{cta.body}</p>
+        <div className={`fg-surface-ledger ${styles.bodySection}`}>
+          <div className={`fg-container ${styles.layout}`}>
+            <aside className={styles.tocAside} aria-label="Contents">
+              <div className={styles.tocSticky}>
+                <p className="fg-label">On this page</p>
+                <ArticleScrollUI headings={headings} />
               </div>
-              <div className={styles.ctaButtons}>
-                <Link href="/products/transaction-monitoring/decision-api" className={styles.btnGhost}>
-                  API overview →
-                </Link>
-                <Link href="/demo" className={styles.btnPrimary}>
-                  Book a demo →
-                </Link>
+            </aside>
+
+            <div className={styles.bodyCol}>
+              <CrossLinks posts={crossLinks} />
+              <ArticleBody blocks={content.blocks} />
+              <div className={styles.after}>
+                <RelatedPosts posts={related} />
               </div>
             </div>
-
-            {related.length > 0 && (
-              <div className={styles.keepReading}>
-                <div className={styles.keepReadingLabel}>Keep reading</div>
-                <div className={styles.keepReadingGrid}>
-                  {related.map((r) => (
-                    <Link href={`/blog/${r.slug}`} key={r.slug} className={styles.keepReadingCard}>
-                      <span className={styles.keepReadingCategory}>{r.category}</span>
-                      <span className={styles.keepReadingTitle}>{r.title}</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </article>
+
+      <CtaBand
+        surface="white"
+        location={`blog-article-${slug}`}
+        title={cta.title}
+        body={cta.body}
+        primary={{ href: '/demo', label: 'Book a demo' }}
+        secondary={{ href: '/products/transaction-monitoring#decision-api', label: 'API overview' }}
+      />
     </>
   )
 }

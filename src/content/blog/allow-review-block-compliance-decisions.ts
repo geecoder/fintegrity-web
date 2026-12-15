@@ -31,7 +31,7 @@ const content: ArticleContent = {
         {
           state: 'CLEAR',
           text:
-            'The transaction matches no suspicious patterns, the customer is in good standing, and all rules pass. The payment handler should proceed. This decision is still evidenced — every CLEAR is logged.',
+            'The transaction matches no suspicious patterns, the customer is in good standing, and all rules pass. The payment handler should proceed. This decision is still evidenced — every Clear is logged.',
         },
         {
           state: 'FLAGGED',
@@ -46,14 +46,14 @@ const content: ArticleContent = {
         {
           state: 'BLOCKED',
           text:
-            'The transaction meets the criteria for an immediate decline. The customer may be in a BLOCKED state, a rule may have reached a hard threshold, or a sanctions screening hit may have returned. Your payment handler should decline and, where appropriate, reverse any funds.',
+            'The transaction meets the criteria for an immediate decline. The customer may be in a Blocked state, a rule may have reached a hard threshold, or a sanctions screening hit may have returned. Your payment handler should decline and, where appropriate, reverse any funds.',
         },
       ],
     },
     {
       type: 'p',
       text:
-        'This four-state model has a direct mapping to actions your payment handler takes: CLEAR and FLAGGED both → PROCEED (a FLAGGED decision also opens a case, but doesn\'t hold the money), HELD_FOR_REVIEW → HOLD_FOR_REVIEW, BLOCKED → DECLINE_AND_REVERSE. The compliance layer returns a decision; the payment handler executes it. The two responsibilities are cleanly separated.',
+        'This four-state model has a direct mapping to actions your payment handler takes: Clear and Flagged both → Proceed (a Flagged decision also opens a case, but doesn\'t hold the money), Held for review → Hold for review, Blocked → Decline and reverse. The compliance layer returns a decision; the payment handler executes it. The two responsibilities are cleanly separated.',
     },
 
     { type: 'h2', id: 'the-customer-risk-lifecycle', text: 'The customer risk lifecycle' },
@@ -74,23 +74,23 @@ const content: ArticleContent = {
             'Customer transactions proceed through full rule evaluation. The vast majority of customers are in this state at any given time.',
         },
         {
-          state: 'UNDER_REVIEW',
+          state: 'Under review',
           accent: 'flagged',
           title: 'Flagged for elevated monitoring',
           body:
-            'A pattern or investigation has flagged this customer. High-risk transactions are held for review. A case is open. State resolves to ACTIVE on clearance or BLOCKED on escalation.',
+            'A pattern or investigation has flagged this customer. High-risk transactions are held for review. A case is open. State resolves to ACTIVE on clearance or Blocked on escalation.',
         },
         {
           state: 'BLOCKED',
           accent: 'blocked',
           title: 'All transactions declined',
           body:
-            'Every transaction for this customer returns a BLOCKED decision before rules run. This prevents compliance bypass through new devices, new channels, or transaction splitting.',
+            'Every transaction for this customer returns a Blocked decision before rules run. This prevents compliance bypass through new devices, new channels, or transaction splitting.',
         },
       ],
     },
 
-    { type: 'h2', id: 'why-blocked-must-be-customer-level', text: 'Why BLOCKED must be customer-level, not transaction-level' },
+    { type: 'h2', id: 'why-blocked-must-be-customer-level', text: 'Why Blocked must be customer-level, not transaction-level' },
     {
       type: 'p',
       text: "This is one of the more subtle architectural decisions in compliance system design, and it's often missed.",
@@ -98,22 +98,22 @@ const content: ArticleContent = {
     {
       type: 'p',
       text:
-        'If BLOCKED is only a transaction-level decision, a bad actor can simply try a different channel, a different device, or a slightly different transaction to get a CLEAR result. The block is trivially circumvented by trying again.',
+        'If Blocked is only a transaction-level decision, a bad actor can simply try a different channel, a different device, or a slightly different transaction to get a Clear result. The block is trivially circumvented by trying again.',
     },
     {
       type: 'p',
       text:
-        "Customer-level blocking prevents this. When a customer is BLOCKED, every transaction for that customer ID returns a BLOCKED decision immediately — before any rules run. The pattern can't be gamed by changing the transaction parameters.",
+        "Customer-level blocking prevents this. When a customer is Blocked, every transaction for that customer ID returns a Blocked decision immediately — before any rules run. The pattern can't be gamed by changing the transaction parameters.",
     },
     {
       type: 'p',
       text:
-        'The corollary is that transitioning a customer to BLOCKED (or back to ACTIVE) must be a deliberate, audited action — not an automatic rule outcome that can flip back. State transitions are enforced workflow steps, not side effects.',
+        'The corollary is that transitioning a customer to Blocked (or back to ACTIVE) must be a deliberate, audited action — not an automatic rule outcome that can flip back. State transitions are enforced workflow steps, not side effects.',
     },
     {
       type: 'quote',
       text:
-        '**If BLOCKED is only transaction-level, it can be circumvented.** A BLOCKED customer must be blocked at the customer-state layer, so every subsequent transaction for that customer ID gets a hard stop before rules even run.',
+        '**If Blocked is only transaction-level, it can be circumvented.** A Blocked customer must be blocked at the customer-state layer, so every subsequent transaction for that customer ID gets a hard stop before rules even run.',
     },
 
     { type: 'h2', id: 'what-defensible-means-in-practice', text: 'What "defensible" means in practice' },
@@ -136,26 +136,26 @@ const content: ArticleContent = {
     {
       type: 'p',
       text:
-        'The integration pattern is simple: before your payment handler executes a debit or credit, it calls `POST /v1/decide` with the transaction context. The decision comes back synchronously. The handler acts on it.',
+        'The integration pattern is simple: before your payment handler executes a debit or credit, it sends the transaction context to Fintegrity. The decision comes back synchronously. The handler acts on it.',
     },
     { type: 'p', text: 'The handler has four paths:' },
     {
       type: 'handlerPaths',
       items: [
         {
-          code: 'decision: CLEAR\nrequiredActions: ["PROCEED"]',
+          code: 'Decision: Clear\nAction: Proceed',
           text: 'Execute the transaction normally.',
         },
         {
-          code: 'decision: FLAGGED\nrequiredActions: ["PROCEED"]',
+          code: 'Decision: Flagged\nAction: Proceed',
           text: 'Execute the transaction normally; a case opens automatically for your compliance team to review afterward.',
         },
         {
-          code: 'decision: HELD_FOR_REVIEW\nrequiredActions: ["HOLD_FOR_REVIEW"]',
+          code: 'Decision: Held for review\nAction: Hold for review',
           text: 'Hold the transaction, notify the customer if applicable, log the hold for the compliance team to resolve.',
         },
         {
-          code: 'decision: BLOCKED\nrequiredActions: ["DECLINE_AND_REVERSE"]',
+          code: 'Decision: Blocked\nAction: Decline and reverse',
           text: 'Decline the transaction, reverse any reserved funds, notify the customer per your product policy.',
         },
       ],

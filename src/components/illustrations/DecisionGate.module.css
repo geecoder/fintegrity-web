@@ -1,0 +1,79 @@
+.root { position: relative; width: 100%; max-width: 600px; margin-inline: auto; }
+
+/* The one soft emerald light field the brand allows, behind the hero object only. */
+.field {
+  position: absolute; inset: 4% 6% 18%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(69, 217, 164, 0.17), rgba(69, 217, 164, 0.05) 60%, transparent);
+}
+
+.svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ── Token: travel, pause at the gate, resolve ─────────────────────────── */
+.token {
+  transform: translate(var(--ex), var(--ey));
+  animation: pass 6.4s var(--fg-ease) both;
+}
+.run[data-move='stop'] .token { animation-name: stop; }
+.tTop, .tLeft, .tRight { animation: 6.4s var(--fg-ease) both; }
+.tTop   { fill: var(--t-top);   animation-name: tintTop; }
+.tLeft  { fill: var(--t-left);  animation-name: tintLeft; }
+.tRight { fill: var(--t-right); animation-name: tintRight; }
+
+@keyframes pass {
+  0%   { transform: translate(var(--sx), var(--sy)); opacity: 0; }
+  6%   { opacity: 1; }
+  30%, 56% { transform: translate(0, 0); }
+  84%  { transform: translate(var(--ex), var(--ey)); opacity: 1; }
+  96%, 100% { transform: translate(var(--ex), var(--ey)); opacity: 0; }
+}
+@keyframes stop {
+  0%   { transform: translate(var(--sx), var(--sy)); opacity: 0; }
+  6%   { opacity: 1; }
+  30%, 84% { transform: translate(0, 0); opacity: 1; }
+  96%, 100% { transform: translate(0, 0); opacity: 0; }
+}
+@keyframes tintTop   { 0%, 52% { fill: #F9FBF7; } 60%, 100% { fill: var(--t-top); } }
+@keyframes tintLeft  { 0%, 52% { fill: #B9C6BE; } 60%, 100% { fill: var(--t-left); } }
+@keyframes tintRight { 0%, 52% { fill: #D5DED4; } 60%, 100% { fill: var(--t-right); } }
+
+/* ── Plates light in turn while the token waits ────────────────────────── */
+.lit { opacity: 0; animation: plateOn 6.4s var(--fg-ease) both; animation-delay: calc(var(--i) * 280ms); }
+@keyframes plateOn {
+  0%, 29%  { opacity: 0; }
+  33%, 50% { opacity: 0.85; }
+  60%, 100% { opacity: 0; }
+}
+
+/* ── Legend: the four answers, current one lit ─────────────────────────── */
+.legend {
+  list-style: none; margin: 4px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, auto); justify-content: center; gap: 8px 20px;
+  font-family: var(--fg-font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.item { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-mist); opacity: 0.5; transition: opacity var(--fg-t-mid) var(--fg-ease), color var(--fg-t-mid) var(--fg-ease); }
+.item[data-on] { opacity: 1; color: var(--fg-paper-ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.item[data-tone='clear'] .dot { background: #45D9A4; }
+.item[data-tone='flagged'] .dot { background: #E7C46A; }
+.item[data-tone='held'] .dot { background: #FF9166; }
+.item[data-tone='blocked'] .dot { background: #F08A8A; }
+@media (max-width: 520px) { .legend { grid-template-columns: repeat(2, auto); } }
+
+/* ── Pause off-screen and in hidden tabs ───────────────────────────────── */
+.root[data-paused] .token,
+.root[data-paused] .tTop,
+.root[data-paused] .tLeft,
+.root[data-paused] .tRight,
+.root[data-paused] .lit { animation-play-state: paused; }
+
+/* ── Reduced motion: no movement, the resolved state shown ─────────────── */
+.root[data-still] .token,
+.root[data-still] .tTop,
+.root[data-still] .tLeft,
+.root[data-still] .tRight,
+.root[data-still] .lit { animation: none !important; }
+.root[data-still] .item { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .token, .tTop, .tLeft, .tRight, .lit { animation: none !important; }
+  .item { opacity: 1; transition: none; }
+}

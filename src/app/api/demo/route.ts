@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isPersonalEmail, PERSONAL_EMAIL_ERROR } from '@/lib/email-validation'
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'] as const
+
+const INTENTS = ['walkthrough', 'quote', 'security', 'partner', 'sandbox', 'coverage']
 
 export const runtime = 'nodejs'
 
@@ -32,13 +35,23 @@ interface DemoFormPayload {
   product?: string
   challenge?: string
   pageUri?: string
+  /** What the visitor asked for: walkthrough | quote | security | partner. */
+  intent?: string
+  /** Monthly transaction volume band. */
+  volume?: string
+  utm_source?: string
+  utm_medium?: string
+  utm_campaign?: string
+  utm_term?: string
+  utm_content?: string
+  gclid?: string
   // Honeypot: a real form field a screen-reader/keyboard user never reaches.
   // Bots that blindly fill every input trip it; real submissions leave it empty.
   website?: string
 }
 
 const FALLBACK_ERROR =
-  'Demo request could not be submitted right now. Please email contact@getfintegrity.com directly.'
+  'Demo request could not be submitted right now. Please email gee@getfintegrity.com directly.'
 
 function isConfigured(value: string | undefined): value is string {
   return !!value && !value.startsWith('your_')
@@ -104,6 +117,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 
   const { firstName, lastName, email, company, role, product, challenge, pageUri } = body
+  const intent = INTENTS.includes(body.intent ?? '') ? (body.intent as string) : 'walkthrough'
 
   if (!firstName || !lastName || !email || !company) {
     return NextResponse.json({ ok: false, error: 'Missing required fields.' }, { status: 400 })
@@ -112,6 +126,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   if (isPersonalEmail(email)) {
     return NextResponse.json({ ok: false, error: PERSONAL_EMAIL_ERROR }, { status: 400 })
   }
+
+  // Server-side count so visitors who decline cookies are still counted, without tracking them.
+  // Logs the form and intent only: no names, emails or companies.
+  console.info(JSON.stringify({ evt: 'demo_form_submitted', intent, at: new Date().toISOString() }))
 
   const portalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID
   const formId = process.env.NEXT_PUBLIC_HUBSPOT_FORM_ID
@@ -133,7 +151,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   params.set('company', company)
   if (role) params.set('jobtitle', role)
   if (product) params.set('use_case', product)
-  if (challenge) params.set('compliance_challenge', challenge)
+  if (challenge) params.set('compliance_challenge', challenge.slice(0, 4000))
+  // demo_intent and monthly_volume_band need matching HubSpot contact properties; the
+  // legacy endpoint ignores unknown fields, and both are also written into the challenge text.
+  params.set('demo_intent', intent)
+  if (body.volume) params.set('monthly_volume_band', body.volume.slice(0, 40))
+  for (const k of UTM_KEYS) {
+    const v = body[k]
+    if (typeof v === 'string' && v) params.set(k, v.slice(0, 200))
+  }
   params.set(
     'hs_context',
     JSON.stringify({

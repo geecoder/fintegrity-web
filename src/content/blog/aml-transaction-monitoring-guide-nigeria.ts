@@ -47,7 +47,7 @@ const content: ArticleContent = {
       type: 'numbered',
       items: [
         '**The rule fires and a decision is returned** — ideally before the transaction settles, not after.',
-        '**The decision routes to the right place.** A CLEAR decision needs no human involvement. FLAGGED proceeds but opens a case for review. HELD_FOR_REVIEW or BLOCKED requires action before or instead of execution.',
+        '**The decision routes to the right place.** A Clear decision needs no human involvement. Flagged proceeds but opens a case for review. Held for review or Blocked requires action before or instead of execution.',
         '**An analyst investigates** with the evaluation context already attached — which rule fired, the customer\'s risk state, related transaction history — rather than starting from a raw transaction log.',
         '**A disposition is recorded** — the case is closed, escalated, or results in an STR filing, and that decision itself becomes part of the evidence record.',
       ],
@@ -62,7 +62,7 @@ const content: ArticleContent = {
     {
       type: 'p',
       text:
-        "This means the evidence requirement isn't just about generating alerts — it's about writing an immutable record of every evaluation, including the CLEAR decisions that never became alerts. A regulator asking \"how was this specific transaction handled?\" deserves an answer for the clean transactions too, not just the flagged ones.",
+        "This means the evidence requirement isn't just about generating alerts — it's about writing an immutable record of every evaluation, including the Clear decisions that never became alerts. A regulator asking \"how was this specific transaction handled?\" deserves an answer for the clean transactions too, not just the flagged ones.",
     },
 
     { type: 'h2', id: 'where-to-start-if-you-are-building-this-today', text: "Where to start if you're building this today" },
@@ -76,7 +76,7 @@ const content: ArticleContent = {
       items: [
         'Get a real-time decision in the critical path for your highest-risk transaction types first.',
         'Establish one authoritative customer risk state, rather than scattered flags across systems.',
-        'Make sure every decision — including CLEAR — writes to an evidence record automatically, not manually.',
+        'Make sure every decision — including Clear — writes to an evidence record automatically, not manually.',
         "Build the case-management workflow before you need it for an examiner request, not during one.",
       ],
     },

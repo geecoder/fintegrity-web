@@ -1,0 +1,74 @@
+---
+title: "Fail open or fail closed: the AML design decision nobody writes down"
+seoTitle: "Fail open or fail closed: the AML design decision"
+description: "Every system goes down sometimes. The question for an AML system is which way it fails: does the payment go through unchecked, or does it wait?"
+slug: fail-open-or-fail-closed-aml
+series: baseline-ready
+episode: 5
+question: "What does your system do when it fails?"
+emphasis: "fail closed"
+category: Product
+author: genesis-enwenyeokwu
+publishedAt: "2026-12-14"
+contentType: regulatory
+reviewStatus: pending
+cta: product
+product: transaction-monitoring
+tone: light
+figures: [four-answers]
+related: [allow-review-block-compliance-decisions]
+---
+
+Every system goes down sometimes. A network link drops, a service times out, a deployment goes wrong. The question for a compliance system is not whether it fails. It is which way.
+
+## Two ways to fail
+
+**Fail open.** The check is unavailable, so the payment proceeds without it. Customers notice nothing.
+
+**Fail closed.** The check is unavailable, so the payment waits until the check can run or a person decides.
+
+Fail open is the comfortable default, and in many systems it is the default by accident. Nobody chose it. An engineer added a timeout so that payments would not hang, and the timeout lets the transaction through.
+
+## What fail open costs
+
+For as long as the outage lasts, the institution has no AML control. Every transaction in that window passed unchecked, and there is usually no record of which ones they were.
+
+That matters twice. Anyone who knows the pattern can wait for an outage. And when someone later asks what was checked during that hour, the honest answer is nothing.
+
+## Why Fintegrity fails closed
+
+We made this a design rule. If Fintegrity's decision engine cannot return an answer for a transaction, the default is **Held for review**. It is never **Clear**.
+
+Held transactions are recorded, so when service returns the team can see exactly what waited and release it in order.
+
+<Figure src="four-answers" alt="Infographic: Four answers. Every transaction. Clear: the money moves. Flagged: the money moves and a review is queued. Held for review: the money waits for a person. Blocked: the money stops." caption="When the engine cannot answer, the transaction is Held for review, never Clear." />
+
+## Failing closed without hurting customers
+
+Failing closed does not have to mean a frozen app. Three things soften it:
+
+- **Short, honest messaging.** "Your transfer is being reviewed" is better than a spinner or a silent failure.
+- **Automatic retry.** Many outages last seconds. A held payment that is rechecked and released a moment later is invisible to the customer.
+- **Clear ownership.** Someone is alerted the moment transactions begin to queue, and knows what to do.
+
+## This week's self-test
+
+<SelfTest>
+Ask your vendor, or your own engineers:
+
+1. When the monitoring service times out, what happens to the transaction?
+2. Is that behaviour written down?
+3. Who decided it?
+
+If nobody can answer the third question, the decision was made by accident.
+</SelfTest>
+
+<ProductCta product="transaction-monitoring">
+**See how Fintegrity handles it.**
+</ProductCta>
+
+<SeriesNav />
+
+---
+
+*Fintegrity provides technology, not legal or compliance advice.*

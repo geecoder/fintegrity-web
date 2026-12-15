@@ -1,0 +1,75 @@
+---
+title: "The 24-hour evidence test: can your AML system prove what it did?"
+seoTitle: "The 24-hour AML evidence test"
+description: "Your sponsor bank wants one customer's full KYC and monitoring history by tomorrow. What a full history holds, and why rebuilt evidence is weak."
+slug: 24-hour-evidence-test-aml
+series: baseline-ready
+episode: 7
+question: "Can you prove it in 24 hours?"
+emphasis: "prove what it did"
+category: Compliance
+author: genesis-enwenyeokwu
+publishedAt: "2026-12-14"
+contentType: regulatory
+reviewStatus: pending
+cta: product
+product: customer-lifecycle
+tone: navy
+figures: [full-history]
+related: [regulator-ready-audit-trail-payment-decisions]
+---
+
+It is 9:14 on a Tuesday. An email arrives from your sponsor bank's compliance team.
+
+They want the full KYC and monitoring history for one customer by close of business tomorrow.
+
+Could your team do it?
+
+## What a full history contains
+
+1. The identity checks run at onboarding, and their results.
+2. Every screening, and what was decided about each possible match.
+3. The customer's risk rating, and each time it changed.
+4. Their transactions.
+5. Every alert those transactions raised.
+6. Who reviewed each alert, and what they decided.
+7. Every approval given along the way, and by whom.
+
+Most teams can produce items one and four. The rest live in different systems, in inboxes, or in the memory of someone who has since left.
+
+<FullHistory />
+
+## Rebuilt evidence is weak evidence
+
+When a history has to be assembled from screenshots and exports after the request arrives, two things go wrong. It takes days. And it cannot show that a decision was made at the time, only that someone can describe it now.
+
+{/* NEEDS COMPLIANCE REVIEW: tamper-proof audit trail of system and user activity */}
+The Baseline Standards expect a tamper-proof audit trail of system and user activity. In practice that means the record is written at the moment of the decision, by the system, and cannot be edited afterwards.
+
+## How Fintegrity handles it
+
+In Fintegrity, verification history, screening decisions, alerts, reviews and **approvals** all sit against one customer record. Nothing has to be gathered, because it was never scattered.
+
+Regulatory reporting starts from the same record, so what is reported and what is on file are the same thing.
+
+## This week's self-test
+
+<SelfTest>
+Run the Tuesday test on one customer, and time it.
+
+- **Under a day:** strong.
+- **Two to three days:** exposed.
+- **"We would need to ask engineering":** start here.
+
+The request you eventually receive will not be for one customer. It will be for a sample, on a deadline.
+</SelfTest>
+
+<ProductCta product="customer-lifecycle">
+**See how Fintegrity handles it.**
+</ProductCta>
+
+<SeriesNav />
+
+---
+
+*Fintegrity provides technology, not legal or compliance advice.*

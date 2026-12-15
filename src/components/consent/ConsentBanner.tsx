@@ -7,8 +7,8 @@
  *   - The lib/consent.ts module handles storage, GTM Consent Mode, and broadcasting.
  *
  * On first visit: banner appears.
- * After choice: banner hides; a small "Cookie preferences" affordance remains.
- * Returns to show on clicking the affordance.
+ * After choice: banner hides. Preferences reopen from the footer "Cookie Settings" link
+ * and /cookie-settings (the floating button overlapped footer and mobile content).
  */
 
 import { useState, useEffect } from 'react'
@@ -22,30 +22,35 @@ import {
   type ConsentAction,
 } from '@/lib/consent'
 import { initMixpanel, attachConsentListener } from '@/lib/mixpanel'
+import { attachPostHogConsentListener } from '@/lib/posthog'
 import styles from './ConsentBanner.module.css'
 
 type Panel = 'banner' | 'customize' | 'hidden'
 
 export default function ConsentBanner() {
-  const [panel, setPanel] = useState<Panel>('hidden')
+  // The banner is in the server HTML so it paints at once (it is often the largest
+  // element on first view). The head script adds `fg-consented` to <html> before
+  // paint when a choice is stored, and CSS hides it; on mount it is removed for real.
+  const [panel, setPanel] = useState<Panel>('banner')
   const [analyticsOn, setAnalyticsOn] = useState(false)
   const [advertisingOn, setAdvertisingOn] = useState(false)
-  const [showAffordance, setShowAffordance] = useState(false)
 
   // Hydrate consent state on mount
   useEffect(() => {
     attachConsentListener()
+    attachPostHogConsentListener()
 
     const stored = getStoredConsent()
     if (stored) {
       // Re-apply stored consent to GTM (in case page was refreshed)
       applyAndDispatch(stored)
       if (stored.analytics === 'granted') initMixpanel()
-      setAnalyticsOn(stored.analytics === 'granted')
-      setAdvertisingOn(stored.advertising === 'granted')
-      setShowAffordance(true)
+      // Toggle state is re-read from storage in openSettings() when the panel opens.
+      // Stored consent is only readable in the browser, after mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPanel('hidden')
     } else {
-      setPanel('banner')
+      document.documentElement.classList.remove('fg-consented')
     }
   }, [])
 
@@ -58,7 +63,6 @@ export default function ConsentBanner() {
     }
     window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpenRequest)
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpenRequest)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   function accept(analytics: boolean, advertising: boolean, action: ConsentAction) {
@@ -75,7 +79,6 @@ export default function ConsentBanner() {
     setAnalyticsOn(analytics)
     setAdvertisingOn(advertising)
     setPanel('hidden')
-    setShowAffordance(true)
   }
 
   function openSettings() {
@@ -85,7 +88,6 @@ export default function ConsentBanner() {
       setAdvertisingOn(stored.advertising === 'granted')
     }
     setPanel('customize')
-    setShowAffordance(false)
   }
 
   // Lets the footer's "Cookie Settings" link (and any other page) reopen the
@@ -99,7 +101,7 @@ export default function ConsentBanner() {
     <>
       {/* ── Consent banner ── */}
       {panel === 'banner' && (
-        <div className={styles.banner} role="dialog" aria-label="Cookie consent" aria-modal="true">
+        <div className={`${styles.banner} fg-consent-banner fg-no-print`} role="dialog" aria-label="Cookie consent" aria-modal="true">
           <div className={`${styles.inner} ${styles.bannerInner}`}>
             <p className={styles.text}>
               We use cookies to understand how people use Fintegrity and to improve the site.
@@ -123,7 +125,7 @@ export default function ConsentBanner() {
 
       {/* ── Customize panel ── */}
       {panel === 'customize' && (
-        <div className={`${styles.banner} ${styles.customize}`} role="dialog" aria-label="Cookie preferences" aria-modal="true">
+        <div className={`${styles.banner} ${styles.customize} fg-no-print`} role="dialog" aria-label="Cookie preferences" aria-modal="true">
           <div className={styles.inner}>
             <div className={styles.head}>
               <span className={styles.title}>Cookie preferences</span>
@@ -133,7 +135,6 @@ export default function ConsentBanner() {
                 onClick={() => {
                   const stored = getStoredConsent()
                   setPanel(stored ? 'hidden' : 'banner')
-                  setShowAffordance(!!stored)
                 }}
               >
                 ✕
@@ -193,12 +194,6 @@ export default function ConsentBanner() {
         </div>
       )}
 
-      {/* ── Persistent Cookie Settings affordance ── */}
-      {showAffordance && panel === 'hidden' && (
-        <button className={styles.affordance} onClick={openSettings} aria-label="Open cookie preferences">
-          Cookie preferences
-        </button>
-      )}
     </>
   )
 }

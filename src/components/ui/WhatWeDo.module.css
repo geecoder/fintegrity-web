@@ -1,0 +1,13 @@
+.wrap { display: grid; gap: 24px; }
+.table { border-top: 1px solid var(--fg-text); }
+.head, .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 4vw, 48px); }
+.head { padding: 14px 0; border-bottom: 1px solid var(--fg-hair); }
+.row { padding: 18px 0; border-bottom: 1px solid var(--fg-hair); }
+.row p { font-size: 16.5px; line-height: 1.55; color: var(--fg-text-2); }
+.row p:first-child { color: var(--fg-text); }
+@media (max-width: 560px) {
+  .head { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .row p:first-child::before { content: 'Fintegrity · '; font-family: var(--fg-font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-accent); }
+  .row p:last-child::before { content: 'Your team · '; font-family: var(--fg-font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-text-3); }
+}

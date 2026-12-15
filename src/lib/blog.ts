@@ -1,4 +1,11 @@
-export type BlogCategory = 'Compliance' | 'Product' | 'Regulation' | 'Engineering'
+/**
+ * The 13 posts written before the 2027 rebuild. Bodies are typed block arrays
+ * in src/content/blog/*.ts rendered by ArticleBody. Client-safe: listings that
+ * mix these with the MDX posts live in src/lib/blog-posts.ts (server only).
+ */
+import type { BlogCategory } from './blog-types'
+
+export type { BlogCategory }
 
 export interface BlogPost {
   slug: string
@@ -27,7 +34,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'allow-review-block-compliance-decisions',
-    title: 'CLEAR, FLAGGED, HELD_FOR_REVIEW, BLOCKED: The Architecture of a Defensible Compliance Decision',
+    title: 'Clear, Flagged, Held for Review, Blocked: The Architecture of a Defensible Compliance Decision',
     description:
       "Binary pass/fail compliance checks fail at scale and under regulatory scrutiny. Here's why four decision states — with a customer risk lifecycle — is the right model, and how to build it.",
     category: 'Product',
@@ -119,7 +126,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'how-real-time-transaction-decisioning-works',
     title: 'How Real-Time Transaction Decisioning Works',
     description:
-      'What actually happens in the milliseconds between a transaction request and a CLEAR/FLAGGED/HELD_FOR_REVIEW/BLOCKED decision — a technical walkthrough of the decision pipeline.',
+      'What actually happens in the milliseconds between a transaction request and a Clear, Flagged, Held for review or Blocked decision — a technical walkthrough of the decision pipeline.',
     category: 'Product',
     publishedAt: '2026-07-11',
     readTime: '7 min',

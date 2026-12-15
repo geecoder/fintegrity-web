@@ -19,7 +19,7 @@ const content: ArticleContent = {
       type: 'numbered',
       items: [
         "**Case creation.** A rule fires (or several related rules fire) and a case is created automatically — not manually transcribed by an analyst — with the triggering transaction(s), the rule(s) that fired, and the customer's risk state at that moment already attached.",
-        '**Triage and assignment.** The case is prioritised and assigned to an analyst. In a mature workflow, priority reflects the severity of the decision (`BLOCKED` and `HELD_FOR_REVIEW` cases before `FLAGGED` ones) and the customer\'s risk profile, not just a first-in-first-out queue.',
+        '**Triage and assignment.** The case is prioritised and assigned to an analyst. In a mature workflow, priority reflects the severity of the decision (Blocked and Held for review cases before Flagged ones) and the customer\'s risk profile, not just a first-in-first-out queue.',
         '**Investigation.** The analyst reviews the evidence already assembled — related transaction history, prior cases for the same customer, the specific rule logic that fired — and documents their reasoning as they go, not just at the end.',
         '**Escalation, if needed.** Some cases need a second reviewer or MLRO sign-off before a final decision — particularly ones that may result in an STR filing or account-level action.',
         '**Disposition.** The case closes with a documented outcome: cleared, escalated to an STR, or resulting in an account action (hold, block, tier downgrade). The disposition itself — and the reasoning behind it — becomes part of the permanent record.',
@@ -46,7 +46,7 @@ const content: ArticleContent = {
     {
       type: 'p',
       text:
-        "The strongest case-management setups treat the case as a continuation of the original compliance decision, not a separate system bolted on afterward — the same evidence architecture that recorded the original `CLEAR`/`FLAGGED`/`HELD_FOR_REVIEW`/`BLOCKED` decision also carries the case investigation and its final disposition, so the whole lifecycle is one queryable record.",
+        "The strongest case-management setups treat the case as a continuation of the original compliance decision, not a separate system bolted on afterward — the same evidence architecture that recorded the original Clear, Flagged, Held for review or Blocked decision also carries the case investigation and its final disposition, so the whole lifecycle is one queryable record.",
     },
     {
       type: 'p',

@@ -1,0 +1,67 @@
+---
+title: "Alert fatigue is a control failure: how to measure and fix a noisy monitoring queue"
+seoTitle: "Alert fatigue is an AML control failure"
+description: "An alert nobody closed is not evidence of monitoring. Three numbers to pull from your queue, why queues get noisy, and three fixes."
+slug: alert-fatigue-control-failure
+series: baseline-ready
+episode: 4
+question: "What happened to your last 100 alerts?"
+emphasis: "control failure"
+category: Compliance
+author: genesis-enwenyeokwu
+publishedAt: "2026-12-14"
+contentType: regulatory
+reviewStatus: pending
+cta: walkthrough
+product: transaction-monitoring
+tone: navy
+figures: [four-answers]
+related: [reduce-aml-false-positives-nigerian-psps]
+---
+
+Open your monitoring queue and count the alerts with no recorded outcome.
+
+An alert that nobody closed is not evidence of monitoring. It is a dated list of things the institution was told about and did not act on. In a review, that is worse than having no alert at all.
+
+## Three numbers to pull
+
+1. **Alerts raised** last month.
+2. **Alerts closed with a documented reason.**
+3. **Alerts that turned out to be nothing.**
+
+If the third number is most of the first, the rules are too noisy. If the second is far below the first, the team cannot keep up. Most queues have both problems, and the first causes the second.
+
+## Why queues get noisy
+
+Rules are usually written once, with one threshold for every customer. A threshold that is sensible for a salaried individual is constantly breached by a market trader or a payroll account. The rule fires, the analyst learns to ignore it, and real cases hide in the noise.
+
+## Three fixes
+
+**Tune by segment.** Set thresholds by customer type, not one for everyone.
+
+**Separate later from now.** Some activity deserves a second look after the fact. Some should not proceed until a person has looked. Putting both in one undifferentiated queue guarantees the urgent ones wait.
+
+**Test before you ship.** Changing a rule in production and waiting to see what happens is how queues fill up overnight.
+
+## How Fintegrity handles it
+
+Fintegrity's transaction monitoring gives each transaction one of four answers. **Flagged** lets the money move and queues a review. **Held for review** pauses it until a person decides. Analysts start with what cannot wait.
+
+<Figure src="four-answers" alt="Infographic: Four answers. Every transaction. Clear: the money moves. Flagged: the money moves and a review is queued. Held for review: the money waits for a person. Blocked: the money stops." caption="Four answers, one decision before the money moves." />
+
+**Simulations** let your team run a new or changed rule against past transactions before it goes live, so you can see how many alerts it would have raised and adjust it first.
+
+**Rules** and **Lists and controls** are managed in the portal by the compliance team, alongside the alert queue they feed.
+
+## This week's self-test
+
+<SelfTest>
+Pull the three numbers. If you cannot produce the second one, alerts closed with a documented reason, that is the finding.
+</SelfTest>
+
+
+<SeriesNav />
+
+---
+
+*Fintegrity provides technology, not legal or compliance advice.*

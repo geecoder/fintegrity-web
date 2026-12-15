@@ -50,7 +50,7 @@ const content: ArticleContent = {
     {
       type: 'p',
       text:
-        "Every decision — including every CLEAR — should be writing to an immutable evidence record from the moment you launch, not from the moment you decide evidence matters. There's no way to retroactively generate evidence for transactions that already happened without it; the record either exists from day one or it has a gap that can never be filled.",
+        "Every decision — including every Clear — should be writing to an immutable evidence record from the moment you launch, not from the moment you decide evidence matters. There's no way to retroactively generate evidence for transactions that already happened without it; the record either exists from day one or it has a gap that can never be filled.",
     },
 
     { type: 'h2', id: 'the-checklist-in-order', text: 'The checklist, in order' },

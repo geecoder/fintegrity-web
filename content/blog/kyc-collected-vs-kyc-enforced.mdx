@@ -1,0 +1,73 @@
+---
+title: "KYC collected vs KYC enforced: wiring customer risk into every decision"
+seoTitle: "KYC collected vs KYC enforced"
+description: "Almost every institution collects KYC. Far fewer can show it changes what a customer may do. How to wire tier and risk rating into every decision."
+slug: kyc-collected-vs-kyc-enforced
+series: baseline-ready
+episode: 3
+question: "Is your KYC a record or a control?"
+emphasis: "KYC enforced"
+category: Compliance
+author: genesis-enwenyeokwu
+publishedAt: "2026-12-14"
+contentType: regulatory
+reviewStatus: pending
+cta: walkthrough
+product: customer-lifecycle
+tone: navy
+figures: [product-verification, product-customer-lifecycle]
+related: []
+---
+
+Almost every regulated institution collects KYC. Far fewer can show that what they collected changes what a customer is allowed to do.
+
+That difference, between a record and a control, is where many AML programmes are weakest.
+
+## A record
+
+A customer signs up. Their BVN is checked, their ID is verified, and they are tagged with a tier and perhaps a risk rating. The result is stored. Onboarding is complete.
+
+This is necessary. It is also where the process often ends. The tier sits in one system, the payment flow runs in another, and nothing connects them.
+
+## A control
+
+The same customer later tries to move more than their tier allows. A control reads the tier at that moment, compares it with the transaction, and stops or holds the payment. It records why.
+
+The information is identical. What differs is whether anything acts on it.
+
+## Three places enforcement breaks
+
+**Limits kept outside the payment path.** If tier limits live in a policy document or a spreadsheet, the payment system cannot read them.
+
+**Ratings that never change.** A customer rated low risk at onboarding stays low risk for years, whatever their behaviour, because nothing prompts a review.
+
+**Upgrades with no evidence.** A customer is moved to a higher tier, but nobody can show what was checked or who approved it.
+
+## How Fintegrity joins the two
+
+Fintegrity treats onboarding and ongoing risk as one flow.
+
+**Verification** runs the identity check, for a single customer or for a file of customers uploaded in bulk, and keeps a history of every check.
+
+<Figure src="product-verification" alt="Illustration titled Verification: check one customer, or a whole file. An identity document rests on a plate with a green tick." caption="Verification: check one customer, or a whole file." />
+
+**Customer lifecycle** holds each customer as an entity with a risk model behind their rating, a policy that sets how they are treated, and a schedule of reviews so that ratings are revisited.
+
+<Figure src="product-customer-lifecycle" alt="Illustration titled Customer lifecycle: rated, reviewed, kept current. One customer block sits at the centre of a ring of related records joined by a dashed review cycle." caption="Customer lifecycle: rated, reviewed, kept current." />
+
+The aim is that a risk rating is a live setting your controls use, not a note in a file.
+
+## This week's self-test
+
+<SelfTest>
+Did your payment flow decline or hold a single transaction last month because of a customer's tier or risk rating?
+
+If the answer is "not sure" or "no", the limit lives in a document, not in the payment path.
+</SelfTest>
+
+
+<SeriesNav />
+
+---
+
+*Fintegrity provides technology, not legal or compliance advice.*

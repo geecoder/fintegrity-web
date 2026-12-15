@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Episode 5: What does your system do when it fails?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 72px 80px 68px; display: flex; flex-direction: column; background: #EEF3EC; color: #0A1F44; font-family: 'Inter', system-ui, sans-serif; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 22px; border-bottom: 2px solid rgba(10,31,68,0.18)">
+<span style="font-family: 'Lora', Georgia, serif; font-style: italic; font-weight: 500; font-size: 32px">Baseline Ready</span>
+<span style="font-size: 21px; font-weight: 600; letter-spacing: 0.05em; color: #4A5B7A; font-variant-numeric: tabular-nums">No. 05 of 10</span>
+</div>
+<h1 style="margin: 50px 0 0; font-family: 'Lora', Georgia, serif; font-weight: 600; font-size: 92px; line-height: 1.03; letter-spacing: -0.022em">What does your system do when it <em style="font-style: italic; font-weight: 500; color: #0A7A55">fails?</em></h1>
+
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 44px 0 40px">
+<svg role="img" aria-label="A payment line that forks: one branch passes through unchecked, the other stops at a barrier" width="1000" height="380" viewBox="0 0 1000 380" style="display: block; margin-right: -80px">
+<circle cx="16" cy="190" r="16" fill="#0A1F44"></circle>
+<line x1="16" y1="190" x2="300" y2="190" stroke="#0A1F44" stroke-width="6"></line>
+<line x1="318" y1="166" x2="318" y2="214" stroke="#0A1F44" stroke-width="4"></line>
+<line x1="334" y1="166" x2="334" y2="214" stroke="#0A1F44" stroke-width="4"></line>
+<text x="300" y="160" text-anchor="end" font-family="Inter, sans-serif" font-size="21" font-weight="600" fill="#4A5B7A">check unavailable</text>
+<path d="M352 190 C 430 190, 430 82, 520 82 L 968 82" fill="none" stroke="#B8431A" stroke-width="6" stroke-dasharray="16 12"></path>
+<path d="M962 62 L 1000 82 L 962 102 Z" fill="#B8431A"></path>
+<path d="M352 190 C 430 190, 430 298, 520 298 L 760 298" fill="none" stroke="#0E9F6E" stroke-width="6"></path>
+<rect x="760" y="248" width="14" height="100" fill="#0E9F6E"></rect>
+<text x="530" y="52" font-family="Lora, Georgia, serif" font-style="italic" font-weight="600" font-size="36" fill="#B8431A">Fail open</text>
+<text x="530" y="124" font-family="Inter, sans-serif" font-size="24" font-weight="500" fill="#0A1F44">The payment passes unchecked.</text>
+<text x="530" y="268" font-family="Lora, Georgia, serif" font-style="italic" font-weight="600" font-size="36" fill="#0A7A55">Fail closed</text>
+<text x="530" y="340" font-family="Inter, sans-serif" font-size="24" font-weight="500" fill="#0A1F44">The payment waits.</text>
+</svg>
+<div style="margin-top: 50px; padding-top: 30px; border-top: 2px solid rgba(10,31,68,0.18); display: flex; align-items: baseline; gap: 30px">
+<span style="font-size: 21px; font-weight: 600; color: #4A5B7A; flex: none">Our default</span>
+<span style="font-family: 'Lora', Georgia, serif; font-weight: 600; font-size: 54px; letter-spacing: -0.02em; line-height: 1.05">Held for review. <em style="font-style: italic; font-weight: 500; color: #0A7A55">Never Clear.</em></span>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 26px; border-top: 2px solid rgba(10,31,68,0.18)">
+<div style="display: flex; align-items: center; gap: 18px">
+<span style="font-size: 68px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.86; font-variant-numeric: tabular-nums">401</span>
+<span style="font-size: 19px; line-height: 1.32; font-weight: 500; color: #4A5B7A">days to<br>10 March 2028</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px"><svg role="img" aria-label="Fintegrity logo" width="42" height="46" viewBox="0 0 32 35" style="display: block; flex: none"><path d="M0 0H25.5V6H6V35H0Z" fill="#0F1F42"></path><path d="M10.5 23L16.2 28.7L28.5 15" fill="none" stroke="#489D72" stroke-width="5.5" stroke-linejoin="miter"></path></svg><span style="font-size: 37px; font-weight: 700; letter-spacing: -0.025em; line-height: 1">Fintegrity</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.block {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;
+  padding: 22px 0; border-top: 1px solid var(--fg-text);
+}
+.text { flex: 1 1 280px; color: var(--fg-text); font-size: 17px; line-height: 1.55; }
+.text > * { margin: 0 !important; }
+.block :global(.fg-btn) { text-decoration: none !important; color: var(--fg-btn-fg) !important; }

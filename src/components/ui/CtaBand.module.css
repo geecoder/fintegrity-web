@@ -1,0 +1,19 @@
+.band { padding-block: clamp(72px, 9vw, 120px); }
+.inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(32px, 5vw, 72px); align-items: end; }
+.title { max-width: 16ch; }
+.side { display: grid; gap: 24px; }
+@media (max-width: 860px) { .inner { grid-template-columns: minmax(0, 1fr); } }
+.contact { display: flex; align-items: center; gap: 14px; padding-top: 20px; border-top: 1px solid var(--fg-hair); font-size: 15px; line-height: 1.5; color: var(--fg-text-2); }
+.contact strong { color: var(--fg-text); font-weight: 600; }
+.monogram {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 44px; height: 44px; border: 2px solid var(--fg-text); border-radius: 50%;
+  font-family: var(--fg-font-serif); font-weight: 600; font-size: 16px; letter-spacing: -0.02em; color: var(--fg-text);
+}
+/* A slow ring that says "a person is on the other end", not "online now". */
+.monogram::after {
+  content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--fg-accent);
+  opacity: 0; animation: ctaRing 3.2s var(--fg-ease) infinite;
+}
+@keyframes ctaRing { 0% { opacity: .7; transform: scale(.9); } 70%, 100% { opacity: 0; transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .monogram::after { animation: none; } }

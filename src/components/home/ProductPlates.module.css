@@ -1,0 +1,31 @@
+.plates { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--fg-hair); }
+.plates li + li { border-left: 1px solid var(--fg-hair); }
+.link { display: grid; gap: 10px; align-content: start; justify-items: start; height: 100%; padding: 24px 20px 8px; }
+.plates li:first-child .link { padding-left: 0; }
+.svg { width: 96px; height: auto; margin-bottom: 4px; }
+.plate polygon { fill: var(--fg-navy-800); stroke: rgba(169, 184, 211, 0.45); stroke-width: 1; }
+.plate polyline, .lit polyline { fill: none; stroke: rgba(169, 184, 211, 0.35); stroke-width: 1; }
+.lit polygon { fill: var(--fg-emerald-navy); stroke: var(--fg-emerald-navy); stroke-width: 1; transition: fill var(--fg-t-mid) var(--fg-ease); }
+.name { font-family: var(--fg-font-serif); font-weight: 600; font-size: 22px; letter-spacing: -0.015em; color: var(--fg-text); }
+.line { font-size: 15.5px; line-height: 1.5; color: var(--fg-text-2); }
+.link:hover .name { color: var(--fg-accent); }
+@media (max-width: 960px) {
+  .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plates li:nth-child(3) { border-left: 0; }
+  .plates li:nth-child(n+3) { border-top: 1px solid var(--fg-hair); }
+  .plates li:nth-child(3) .link { padding-left: 0; }
+}
+@media (max-width: 520px) {
+  .plates { grid-template-columns: minmax(0, 1fr); }
+  .plates li + li { border-left: 0; border-top: 1px solid var(--fg-hair); }
+  .link, .plates li:nth-child(3) .link { padding-left: 0; grid-template-columns: 72px minmax(0, 1fr); column-gap: 16px; padding-bottom: 20px; }
+  .svg { grid-row: 1 / span 3; width: 72px; }
+  .link > :not(svg) { grid-column: 2; }
+}
+
+/* Motion: the lit plate in each stack lifts in turn, left to right. */
+.lit { animation: plateWave 4.8s var(--fg-ease) infinite; animation-delay: calc(var(--k) * 1.2s); }
+@keyframes plateWave { 0%, 22%, 100% { transform: none; } 8%, 16% { transform: translateY(-7px); } }
+.link:hover .lit { transform: translateY(-7px); animation: none; }
+.plates[data-paused] .lit { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .lit { animation: none; } }

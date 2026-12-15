@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
+import MotionObserver from '@/components/motion/MotionObserver'
 
 /**
- * Marketing site shell — wraps every public-facing page with the
- * site navigation and footer. Lives in the (site) route group so
- * Payload's admin UI (in the (payload) group) never inherits it.
+ * Marketing site shell: navigation, footer and the site-wide scroll reveal.
+ * Lives in the (site) route group so the chrome-less landing pages never inherit it.
  */
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -14,6 +14,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <Nav />
       <main id="main-content">{children}</main>
       <Footer />
+      <MotionObserver />
     </>
   )
 }

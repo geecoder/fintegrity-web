@@ -1,7 +1,8 @@
+import { CONTACT_EMAIL } from '@/lib/config'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
-import styles from './page.module.css'
+import styles from '@/components/legal/Legal.module.css'
 
 export const metadata: Metadata = {
   title: 'Cookie policy',
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.getfintegrity.com/cookie-policy' },
 }
 
-const DPO_EMAIL = 'privacy@getfintegrity.com'
+const DPO_EMAIL = CONTACT_EMAIL
 
 const COOKIE_TABLE = [
   {
@@ -30,6 +31,12 @@ const COOKIE_TABLE = [
     type: 'Analytics (Google)',
     purpose: 'Distinguishes visitors for usage statistics',
     duration: 'Up to 24 months',
+  },
+  {
+    name: 'ph_*_posthog',
+    type: 'Analytics (PostHog)',
+    purpose: 'Distinguishes visitors and sessions for usage statistics and session recordings',
+    duration: '12 months',
   },
   {
     name: '_gid',
@@ -113,6 +120,12 @@ export default function CookiePolicyPage() {
             (see Section 7 of our Privacy Policy). You can also opt out of Google Analytics across all sites via
             Google&rsquo;s browser add-on (tools.google.com/dlpage/gaoptout).
           </p>
+          <p>
+            We also use PostHog, hosted in the European Union, to see which pages and features help visitors and where
+            they get stuck. With your consent it records anonymous page views and clicks, page-load performance and
+            session recordings of how the site is used. Recordings hide everything typed into forms. We do not attach
+            your name or email to this data. Turning analytics off in your cookie settings stops it straight away.
+          </p>
           <h3>4.4 Marketing (consent required)</h3>
           <p>
             We do not currently use advertising or marketing cookies. If that changes, we will update this Policy
@@ -169,7 +182,7 @@ export default function CookiePolicyPage() {
             We review this Policy at least annually and whenever our cookie use changes. If we make material
             changes — such as adding a new category of non-essential cookies — we will update the effective date
             and re-present the banner for fresh consent. Questions and requests may be directed to our Data
-            Protection Officer at <a href={`mailto:${DPO_EMAIL}`}>privacy@getfintegrity.com</a> or to 13B, Luis
+            Protection Officer at <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a> or to 13B, Luis
             Ubebe, Coker Estate, Shasha, Akowonjo, Lagos State, Nigeria. You may lodge a complaint at any time with
             the NDPC (ndpc.gov.ng).
           </p>

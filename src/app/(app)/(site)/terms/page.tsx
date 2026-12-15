@@ -1,7 +1,8 @@
+import { CONTACT_EMAIL } from '@/lib/config'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
-import styles from './page.module.css'
+import styles from '@/components/legal/Legal.module.css'
 
 export const metadata: Metadata = {
   title: 'Terms of use',
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.getfintegrity.com/terms' },
 }
 
-const DPO_EMAIL = 'privacy@getfintegrity.com'
+const DPO_EMAIL = CONTACT_EMAIL
 
 export default function TermsPage() {
   return (
@@ -106,8 +107,8 @@ export default function TermsPage() {
             shall be modified to the minimum extent necessary and the remainder continues in force; failure to
             enforce is not waiver. These Terms are governed by the laws of the Federal Republic of Nigeria, and the
             courts of Lagos State have non-exclusive jurisdiction. Questions:{' '}
-            <a href={`mailto:${DPO_EMAIL}`}>privacy@getfintegrity.com</a> or the address above; data-protection
-            matters: <a href={`mailto:${DPO_EMAIL}`}>privacy@getfintegrity.com</a>.
+            <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a> or the address above; data-protection
+            matters: <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a>.
           </p>
 
           <div className={styles.contactCard}>

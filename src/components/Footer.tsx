@@ -1,142 +1,89 @@
-'use client'
-
 import Link from 'next/link'
-import { CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/config'
-import { trackMarketingEvent } from '@/lib/analytics'
-import TrackedLink from '@/components/analytics/TrackedLink'
+import { API_DOCS_URL, CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/config'
+import { COMPANY, PRODUCTS, SEGMENTS } from '@/lib/site'
 import styles from './Footer.module.css'
 
-const USE_CASES = [
-  { href: '/solutions#wallets', label: 'Digital Wallets & Super Apps' },
-  { href: '/solutions#fintechs', label: 'Fintechs & Digital Banks' },
-  { href: '/solutions#psps', label: 'PSPs & Processors' },
-  { href: '/solutions#remittance', label: 'Remittance & Cross-Border' },
-  { href: '/solutions#banks', label: 'Banks & Microfinance' },
+const COLUMNS: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
+  {
+    title: 'Products',
+    links: [
+      ...PRODUCTS.map((p) => ({ href: p.href, label: p.name })),
+      { href: '/products/transaction-monitoring#decision-api', label: 'Decision API' },
+      { href: API_DOCS_URL, label: 'API docs', external: true },
+    ],
+  },
+  { title: 'Solutions', links: SEGMENTS.map((s) => ({ href: s.href, label: s.name })) },
+  {
+    title: 'Baseline Standards',
+    links: [
+      { href: '/baseline-standards', label: 'Dates and requirements' },
+      { href: '/blog/series/baseline-ready', label: 'Baseline Ready series' },
+      { href: '/founding-partners', label: 'Founding Partners' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { href: '/about', label: 'About' },
+      { href: '/security', label: 'Security' },
+      { href: '/pricing', label: 'Pricing' },
+      { href: '/blog', label: 'Blog' },
+      { href: '/contact', label: 'Contact' },
+      { href: '/sandbox', label: 'Sandbox access' },
+    ],
+  },
 ]
 
-const COMPANY_LINKS = [
-  { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/security', label: 'Security' },
-  { href: '/contact', label: 'Contact' },
-  { href: '/partners', label: 'Partners' },
+const LEGAL = [
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
+  { href: '/cookie-policy', label: 'Cookies' },
+  { href: '/cookie-settings', label: 'Cookie settings' },
 ]
-
-const LEGAL_LINKS = [
-  { href: '/privacy', label: 'Privacy Policy' },
-  { href: '/terms', label: 'Terms of Use' },
-  { href: '/cookie-policy', label: 'Cookie Policy' },
-  { href: '/cookie-settings', label: 'Cookie Settings' },
-]
-
-function LinkedInIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3v-11Zm6.5 0h3.8v1.5c.6-1 1.8-1.8 3.5-1.8 2.7 0 4.2 1.7 4.2 5v6.3h-4v-5.7c0-1.5-.6-2.4-1.9-2.4-1.2 0-1.9.8-1.9 2.4v5.7h-4v-11Z" />
-    </svg>
-  )
-}
 
 export default function Footer() {
-  const year = new Date().getFullYear()
-
   return (
-    <footer className={styles.footer}>
-      <div className={styles.inner}>
-        <div className={styles.grid}>
-          <div className={styles.brandCol}>
-            <Link href="/" className={styles.brand} aria-label="Fintegrity home">
-              <svg viewBox="0 0 96 96" width="22" height="22" role="img" aria-hidden="true" style={{ flex: 'none' }}>
-                <rect x="14" y="10" width="13" height="76" fill="#F7F3EC" />
-                <rect x="14" y="10" width="54" height="13" fill="#F7F3EC" />
-                <path d="M35 57L48 70L76 39" fill="none" stroke="#0E9F6E" strokeWidth="13" />
-              </svg>
-              <span className={styles.wordmark}>
-                Fintegrity<span className={styles.brandDot}>.</span>
-              </span>
-            </Link>
-            <p className={styles.brandBlurb}>Embedded compliance decisioning for regulated African fintechs.</p>
-            <div className={styles.brandActions}>
-              <Link
-                href="/demo"
-                className={styles.brandCta}
-                onClick={() => trackMarketingEvent('Primary CTA Clicked', { location: 'footer' })}
-              >
-                Book a demo <span aria-hidden="true">→</span>
-              </Link>
-              <TrackedLink
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Fintegrity on LinkedIn"
-                className={styles.socialButton}
-                event="Outbound Link Clicked"
-                eventProps={{ destination: LINKEDIN_URL, location: 'footer' }}
-              >
-                <LinkedInIcon />
-              </TrackedLink>
-            </div>
-          </div>
-
-          <div className={styles.col}>
-            <div className={styles.colLabel}>Product</div>
-            <div className={styles.colLinks}>
-              <Link href="/products/transaction-monitoring" className={styles.colLinkPrimary}>Transaction Monitoring</Link>
-              <Link href="/products/transaction-monitoring/decision-api" className={styles.colLinkIndented}>Decision API</Link>
-              <Link href="/products/transaction-monitoring#cases" className={styles.colLinkIndented}>Case Management</Link>
-              <Link href="/products/transaction-monitoring#rules" className={styles.colLinkIndented}>Rules Engine</Link>
-              <Link href="/products/transaction-monitoring#evidence" className={styles.colLinkIndented}>Audit trail &amp; evidence</Link>
-              <Link href="/products/payment-screening" className={`${styles.colLinkPrimary} ${styles.colLinkSpaced}`}>Payment Screening</Link>
-              <Link href="/products/customer-lifecycle" className={`${styles.colLinkPrimary} ${styles.colLinkSpaced} ${styles.colLinkSoon}`}>
-                Customer Lifecycle Management
-                <span className={styles.soonChip}>Soon</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className={styles.col}>
-            <div className={styles.colLabel}>Use cases</div>
-            <div className={styles.colLinks}>
-              {USE_CASES.map((l) => (
-                <Link key={l.href} href={l.href} className={styles.colLink}>{l.label}</Link>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.col}>
-            <div className={styles.colLabel}>Company</div>
-            <div className={styles.colLinks}>
-              {COMPANY_LINKS.map((l) => (
-                <Link key={l.href} href={l.href} className={styles.colLink}>{l.label}</Link>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.col}>
-            <div className={styles.colLabel}>Legal</div>
-            <div className={styles.colLinks}>
-              {LEGAL_LINKS.map((l) => (
-                <Link key={l.href} href={l.href} className={styles.colLink}>{l.label}</Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.bottomBar}>
-          <p className={styles.legalLine}>
-            © {year} Fintegrity Technologies Limited. Registered in Nigeria. Lagos, Nigeria. Regulatory references are not legal advice.{' '}
-            <TrackedLink
-              href={`mailto:${CONTACT_EMAIL}`}
-              className={styles.legalMail}
-              event="Contact Link Clicked"
-              eventProps={{ method: 'email', location: 'footer' }}
-            >
-              {CONTACT_EMAIL}
-            </TrackedLink>
+    <footer className={`fg-surface-navy ${styles.footer}`}>
+      <div className={`fg-container ${styles.top}`}>
+        <div className={styles.intro}>
+          <p className={styles.line}>
+            The real-time decision and evidence layer for <em className="fg-em">CBN-regulated</em> fintechs.
           </p>
-          <p className={styles.positioningLine}>We don&rsquo;t sell checks. We sell defensible compliance decisions.</p>
+          <div className={styles.contact}>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="fg-link">{CONTACT_EMAIL}</a>
+            <a href={LINKEDIN_URL} className="fg-link" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+          </div>
         </div>
+        <nav className={styles.cols} aria-label="Footer">
+          {COLUMNS.map((c) => (
+            <div key={c.title}>
+              <p className="fg-label">{c.title}</p>
+              <ul>
+                {c.links.map((l) => (
+                  <li key={l.href}>
+                    {l.external ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+
+      <div className={`fg-container ${styles.meta}`}>
+        <p>
+          {COMPANY.legalName} · RC {COMPANY.rcNumber} · {COMPANY.city}, {COMPANY.country}
+        </p>
+        <p>Fintegrity provides technology, not legal or compliance advice.</p>
+        <ul className={styles.legal}>
+          {LEGAL.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
+        </ul>
+      </div>
+
+      <div className={styles.giant} aria-hidden="true">
+        <svg viewBox="0 0 1000 190" preserveAspectRatio="xMinYMax meet" role="presentation" focusable="false">
+          <text x="-6" y="214" className={styles.giantText}>Fintegrity</text>
+        </svg>
       </div>
     </footer>
   )

@@ -1,0 +1,26 @@
+.hero { padding-top: clamp(56px, 8vw, 112px); }
+.heroGrid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.heroText { display: grid; gap: 24px; justify-items: start; }
+.heroArt { display: flex; justify-content: center; }
+.heroMeta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 15px; color: var(--fg-text-2); }
+.heroMeta b { color: var(--fg-accent); font-weight: 800; }
+@media (max-width: 900px) { .heroGrid { grid-template-columns: minmax(0, 1fr); } }
+
+.twoCol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.stack { display: grid; gap: 24px; align-content: start; }
+@media (max-width: 860px) { .twoCol { grid-template-columns: minmax(0, 1fr); } }
+
+.daysRow { display: flex; align-items: center; gap: 18px; padding-top: 18px; border-top: 1px solid var(--fg-hair); }
+.days { font-weight: 800; font-size: clamp(52px, 6vw, 76px); letter-spacing: -0.05em; line-height: 0.9; color: var(--fg-text); }
+.daysLabel { font-size: 16px; line-height: 1.45; color: var(--fg-text-2); max-width: 30ch; }
+
+.fitList { margin: 0; border-top: 1px solid var(--fg-hair); }
+.fitList > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--fg-hair); }
+.fitList dt { font-family: var(--fg-font-serif); font-style: italic; font-size: 22px; line-height: 1.3; color: var(--fg-accent); }
+.fitList dd { margin: 0; font-size: 18px; line-height: 1.5; color: var(--fg-text); }
+@media (max-width: 480px) { .fitList > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+.applyGrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+@media (max-width: 860px) { .applyGrid { grid-template-columns: minmax(0, 1fr); } }
+.formPanel { padding: clamp(24px, 3.5vw, 40px); border: 1px solid var(--fg-rule-soft); border-radius: var(--fg-r-2); }
+.success { display: grid; gap: 14px; justify-items: start; }

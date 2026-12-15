@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { human } from '@/lib/human'
 import type { ArticleBlock, DecisionState } from '@/content/blog/types'
 import styles from './ArticleBody.module.css'
 
@@ -50,12 +51,15 @@ function renderInline(text: string): ReactNode {
 /** decision keyword embedded in a handler-path's mono code column, e.g.
  * "decision: HELD_FOR_REVIEW\nrequiredActions: [...]" -> HELD_FOR_REVIEW */
 function decisionFromCode(code: string): DecisionState | null {
-  const m = /decision:\s*(CLEAR|FLAGGED|HELD_FOR_REVIEW|BLOCKED)/.exec(code)
-  return (m?.[1] as DecisionState) ?? null
+  const m = /decision:\s*(Clear|Flagged|Held for review|Blocked)/i.exec(code)
+  if (!m) return null
+  return m[1].toUpperCase().replace(/ /g, '_') as DecisionState
 }
 
 export default function ArticleBody({ blocks }: Props) {
-  let quoteIndex = 0
+  // Alternate quote styles by position among quotes (computed up front, no mutation during render).
+  const quoteOrder = new Map<number, number>()
+  blocks.forEach((b, i) => { if (b.type === 'quote') quoteOrder.set(i, quoteOrder.size) })
 
   return (
     <div className={styles.prose}>
@@ -100,8 +104,7 @@ export default function ArticleBody({ blocks }: Props) {
             )
 
           case 'quote': {
-            const isNavy = quoteIndex % 2 === 1
-            quoteIndex += 1
+            const isNavy = (quoteOrder.get(i) ?? 0) % 2 === 1
             return (
               <blockquote key={i} className={isNavy ? styles.quoteNavy : styles.quoteBone}>
                 <p>{renderInline(block.text)}</p>
@@ -114,7 +117,7 @@ export default function ArticleBody({ blocks }: Props) {
               <div key={i} className={styles.tintedStack}>
                 {block.items.map((item) => (
                   <div key={item.state} className={styles.tintedRow}>
-                    <span className={`${styles.stateChip} ${STATE_CLASS[item.state]}`}>{item.state}</span>
+                    <span className={`${styles.stateChip} ${STATE_CLASS[item.state]}`}>{human(item.state)}</span>
                     <p className={styles.tintedBody}>{renderInline(item.text)}</p>
                   </div>
                 ))}
@@ -126,7 +129,7 @@ export default function ArticleBody({ blocks }: Props) {
               <div key={i} className={styles.stateCardsGrid}>
                 {block.items.map((item) => (
                   <div key={item.state} className={`${styles.stateCard} ${ACCENT_CLASS[item.accent].card}`}>
-                    <div className={`${styles.stateCardBadge} ${ACCENT_CLASS[item.accent].chip}`}>{item.state}</div>
+                    <div className={`${styles.stateCardBadge} ${ACCENT_CLASS[item.accent].chip}`}>{human(item.state)}</div>
                     <div className={styles.stateCardTitle}>{item.title}</div>
                     <p className={styles.stateCardBody}>{item.body}</p>
                   </div>

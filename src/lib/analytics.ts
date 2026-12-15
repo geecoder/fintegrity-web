@@ -1,6 +1,6 @@
 /**
  * Marketing event taxonomy and dual-dispatch helper.
- * Every call sends to BOTH Mixpanel (source-installed) AND window.dataLayer
+ * Every call sends to Mixpanel and PostHog (both source-installed, consent-gated) AND window.dataLayer
  * so GTM can fire GA4, Google Ads, and LinkedIn conversion tags from the same event.
  *
  * Snake-cased event names are used in dataLayer so GTM trigger names stay
@@ -8,6 +8,7 @@
  */
 
 import { getMixpanel } from './mixpanel'
+import { getPostHog } from './posthog'
 
 // ── Controlled event taxonomy ──────────────────────────────────────────────
 //   - 'Search Ad Clicked' / 'Landing Page Viewed' — fired once per browser
@@ -47,6 +48,9 @@ export const MARKETING_EVENTS = [
   'Pricing Viewed',
   'Contact Link Clicked',
   'Outbound Link Clicked',
+  // 2027 rebuild — dataLayer receives these snake_cased (e.g. founding_partner_application_submitted …)
+  'Decision Demo Interacted',
+  'Docs Link Clicked',
 ] as const
 
 export type MarketingEventName = typeof MARKETING_EVENTS[number]
@@ -77,6 +81,9 @@ export function trackMarketingEvent(
   if (mp?.track) {
     mp.track(name, enriched)
   }
+
+  // Send to PostHog if initialised (consent granted)
+  getPostHog()?.capture(name, enriched)
 }
 
 // ── UTM + referrer capture ─────────────────────────────────────────────────

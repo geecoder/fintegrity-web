@@ -1,205 +1,116 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
 import TrackOnMount from '@/components/analytics/TrackOnMount'
-import { CONTACT_EMAIL, SITE_URL } from '@/lib/config'
+import Section from '@/components/ui/Section'
+import Em from '@/components/ui/Em'
+import ButtonLink from '@/components/ui/ButtonLink'
+import CtaBand from '@/components/ui/CtaBand'
+import { FOUNDERS } from '@/lib/site'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
+const TITLE = 'Pricing: a quote built on your volume'
+const DESCRIPTION = 'Fintegrity is priced to how you run: decision volume, the products you use, your team and implementation. Tell us about your business and we come back with a quote, line by line.'
+
 export const metadata: Metadata = {
-  title: 'Pricing',
-  description:
-    'Fintegrity pricing is based on transaction volume, not seats. No fixed public prices — every configuration is quoted based on your volume, modules, and implementation scope.',
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/pricing` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/pricing` },
 }
 
-type Tier = {
-  name: string
-  headline: string
-  desc: string
-  priceNote: string
-  features: string[]
-  featured: boolean
-  cta: string
-}
+/** Genesis runs the pricing conversation, as with demos (D7). */
+const HOST = FOUNDERS[0]
 
-const TIERS: Tier[] = [
-  {
-    name: 'Starter',
-    headline: 'For early-stage fintechs getting compliance right from day one',
-    desc: 'Core monitoring, decision API, and case management with sensible defaults. Get up and running without a lengthy implementation project.',
-    priceNote: 'Based on transaction volume',
-    features: [
-      'Compliance Decision API — up to agreed monthly volume',
-      'Transaction Monitoring — core rule library',
-      'Case Management — investigation workflow',
-      'Customer risk state management',
-      'Standard evidence pack generation',
-      'Email support + onboarding call',
-    ],
-    featured: false,
-    cta: 'Request a quote',
-  },
-  {
-    name: 'Growth',
-    headline: 'For scaling fintechs with compliance infrastructure requirements',
-    desc: 'Full platform access with configurable rules, advanced pattern detection, and direct compliance team onboarding.',
-    priceNote: 'Based on volume + modules',
-    features: [
-      'Everything in Starter',
-      'Full configurable rule library',
-      'Advanced pattern detection (structuring, rapid in-out)',
-      'Transaction Screening orchestration',
-      'Rules Engine — custom rule authoring',
-      'Multi-user compliance team access',
-      'Dedicated onboarding and rule configuration',
-      'Priority support',
-    ],
-    featured: true,
-    cta: 'Request a quote →',
-  },
-  {
-    name: 'Enterprise',
-    headline: 'For regulated institutions with complex multi-product compliance needs',
-    desc: 'Custom implementation scope, multi-entity configuration, SLA guarantees, and direct engineering support.',
-    priceNote: 'By engagement',
-    features: [
-      'Everything in Growth',
-      'Multi-entity / multi-product configuration',
-      'Custom rule authoring support',
-      'Dedicated implementation engineering',
-      'Uptime SLA commitment',
-      'Audit and regulatory support documentation',
-      'Security review and penetration test results',
-    ],
-    featured: false,
-    cta: 'Talk to us',
-  },
+/** D6, decided 15 December 2026: no published or sample prices; visitors ask for a quote. */
+const STEPS = [
+  { title: 'Tell us how you run', body: 'Your monthly transaction volume, the products you need, how many people work cases, and when you want to go live. Rough numbers are fine.' },
+  { title: 'One conversation', body: `A 30-minute call with ${HOST.name}, our co-founder and CEO. We walk through your payment flows and where the checks need to sit.` },
+  { title: 'A quote you can follow', body: 'A written quote built on what you told us, with every line explained, so your finance and compliance teams can check it.' },
 ]
 
-const DIMENSIONS = [
-  {
-    title: 'Transaction volume',
-    body: 'The primary billing dimension. Pricing is per decision made, not per user or per seat. As your volume grows, the unit cost decreases.',
-  },
-  {
-    title: 'Modules',
-    body: 'The core platform includes the Decision API, Transaction Monitoring, and Case Management. Transaction Screening and the Rules Engine are available as add-ons.',
-  },
-  {
-    title: 'Environments',
-    body: 'Production and sandbox are billed separately. Sandbox decisions are charged at a reduced rate for testing and integration development.',
-  },
-  {
-    title: 'Users',
-    body: 'Compliance team analyst seats are included in all plans up to a tier limit. Additional users are priced per seat.',
-  },
-  {
-    title: 'Implementation',
-    body: 'Standard onboarding is included. Bespoke rule configuration, data migration, and extended implementation support are scoped separately.',
-  },
+const DRIVERS = [
+  { title: 'Decision volume', body: 'The main driver. Pricing follows the number of transactions and checks the platform decides on, not the number of people who log in.' },
+  { title: 'Products', body: 'Verification, AML screening, transaction monitoring and customer lifecycle. You pay for the ones you use. You integrate once, so adding a product later is a switch, not a project; all four share one portal and one customer record.' },
+  { title: 'Environments', body: 'A sandbox for integration and testing, and production. Sandbox access is available before any commercial conversation.' },
+  { title: 'Users', body: 'Compliance analysts, reviewers and approvers who work cases in the portal.' },
+  { title: 'Implementation', body: 'Standard onboarding and rule configuration, plus anything bespoke: migration of historical data, custom rules, extra integration support.' },
 ]
 
 export default function PricingPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: 'Pricing', href: '/pricing' }]} />
-      <TrackOnMount event="Pricing Viewed" />
+      <TrackOnMount event="Pricing Viewed" props={{ location: 'pricing-page' }} />
 
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className={styles.hero}>
-        <div className={styles.heroWash} aria-hidden="true" />
-        <div className={`fg-container ${styles.heroInner}`}>
-          <div className={styles.eyebrow}>Pricing</div>
-          <h1 className={styles.h1}>Usage-based pricing that scales with your compliance operation</h1>
-          <p className={styles.lede}>
-            Fintegrity pricing is based on transaction volume, not seats. No fixed public
-            prices — every configuration is quoted based on your volume, modules, and
-            implementation scope. Request a quote to get a number that reflects your actual
-            business.
-          </p>
+      <Section surface="ledger" className={styles.hero}>
+        <div className={styles.heroGrid}>
+          <div className={styles.heroText}>
+            <p className="fg-label">Pricing</p>
+            <h1 className="fg-h1">Quoted to your volume, <Em>not to a tier.</Em></h1>
+            <p className="fg-body">
+              Every institution sends a different mix of transactions through a different mix of checks, so a price list would
+              fit nobody. Tell us about your business and we come back with a quote built on it, and the reasoning behind every
+              line.
+            </p>
+            <div className="fg-btn-row">
+              <ButtonLink href="/demo?intent=quote" location="pricing-hero">Request a quote</ButtonLink>
+              <ButtonLink href="/sandbox" variant="secondary" location="pricing-hero">Try the sandbox first</ButtonLink>
+            </div>
+          </div>
+          <div className={styles.quoted}>
+            <p className="fg-label">Price</p>
+            <p className={styles.quotedWord}>Quoted</p>
+            <p className="fg-body-sm">No tiers to decode. Tell us how you run and we price that.</p>
+          </div>
         </div>
-      </section>
+      </Section>
 
-      {/* ── Plan cards ───────────────────────────────────────────────── */}
-      <section className={styles.tiersSection}>
-        <div className="fg-container">
-          <div className={styles.tiersGrid}>
-            {TIERS.map((tier) => (
-              <div
-                key={tier.name}
-                className={tier.featured ? styles.tierCardFeatured : styles.tierCard}
-              >
-                {tier.featured && <span className={styles.mostPopular}>Most popular</span>}
-                <h2 className={styles.tierName}>{tier.name}</h2>
-                <div className={styles.tierHeadline}>{tier.headline}</div>
-                <p className={styles.tierDesc}>{tier.desc}</p>
+      <Section surface="white" index="01" label="What shapes your quote">
+        <h2 className="fg-h2" style={{ marginBottom: 40, maxWidth: '20ch' }}>Five things that <Em>shape your quote.</Em></h2>
+        <ol className={styles.drivers}>
+          {DRIVERS.map((d, i) => (
+            <li key={d.title} className={styles.driver}>
+              <span className={styles.driverN}>{String(i + 1).padStart(2, '0')}</span>
+              <h3 className={styles.driverTitle}>{d.title}</h3>
+              <p className={styles.driverBody}>{d.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-                <div className={styles.priceBlock}>
-                  <div className={`${styles.price} fg-num`}>Custom</div>
-                  <div className={styles.priceNote}>{tier.priceNote}</div>
-                </div>
-
-                <ul className={styles.features}>
-                  {tier.features.map((f) => (
-                    <li key={f}>
-                      <span aria-hidden="true">&#183;</span>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href="/demo"
-                  className={tier.featured ? styles.ctaFeatured : styles.ctaOutline}
-                >
-                  {tier.cta}
-                </Link>
-              </div>
+      <Section surface="ledger" index="02" label="How to get a quote">
+        <div className={styles.twoCol}>
+          <div className={styles.stack}>
+            <h2 className="fg-h2">Three steps to <Em>your number.</Em></h2>
+            <p className="fg-body">
+              One short form starts it. If your engineers want to look first, they can work in the sandbox while we talk.
+            </p>
+            <div className="fg-btn-row">
+              <ButtonLink href="/demo?intent=quote" location="pricing-steps">Request a quote</ButtonLink>
+              <ButtonLink href="/sandbox" variant="secondary" location="pricing-steps">Get sandbox access</ButtonLink>
+            </div>
+          </div>
+          <ol className={styles.steps}>
+            {STEPS.map((st, i) => (
+              <li key={st.title} className={styles.step}>
+                <span className={styles.stepN}>{String(i + 1).padStart(2, '0')}</span>
+                <h3 className={styles.stepTitle}>{st.title}</h3>
+                <p className={styles.stepBody}>{st.body}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
-      </section>
+      </Section>
 
-      {/* ── Five dimensions ──────────────────────────────────────────── */}
-      <section className={styles.dimsSection}>
-        <div className="fg-container">
-          <div className={styles.eyebrow}>How pricing works</div>
-          <h2 className={styles.h2}>Five dimensions, one quote</h2>
-          <p className={styles.dimsLede}>
-            Every Fintegrity quote is built from five dimensions. Understanding these helps you
-            know what drives cost — and what reduces it.
-          </p>
-
-          <div className={styles.dimsList}>
-            {DIMENSIONS.map((d, i) => (
-              <div key={d.title} className={styles.dimRow}>
-                <span className={`${styles.dimIndex} fg-num`}>{String(i + 1).padStart(2, '0')}</span>
-                <h3 className={styles.dimTitle}>{d.title}</h3>
-                <p className={styles.dimBody}>{d.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Closing CTA ──────────────────────────────────────────────── */}
-      <section className={styles.ctaSection}>
-        <div className={`fg-container ${styles.ctaInner}`}>
-          <h2 className={styles.ctaH2}>Get a quote for your specific configuration</h2>
-          <p className={styles.ctaLede}>
-            Tell us your transaction volumes, your compliance team size, and which modules you
-            need. We&rsquo;ll come back with a number built around your actual business.
-          </p>
-          <div className={styles.ctaActions}>
-            <Link href="/demo" className={styles.btnPrimary}>
-              Request a quote <span aria-hidden="true">→</span>
-            </Link>
-            <a href={`mailto:${CONTACT_EMAIL}`} className={styles.btnWhite}>
-              Email us
-            </a>
-          </div>
-        </div>
-      </section>
+      <CtaBand
+        title={<>Get a number built on <Em>your business.</Em></>}
+        body="Tell us your monthly volume and the products you need. We come back with a quote and the reasoning behind it."
+        primary={{ href: '/demo?intent=quote', label: 'Request a quote' }}
+        secondary={{ href: '/founding-partners', label: 'Founding Partners' }}
+        location="pricing-cta"
+      />
     </>
   )
 }

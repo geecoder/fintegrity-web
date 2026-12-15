@@ -1,11 +1,12 @@
+import { CONTACT_EMAIL } from '@/lib/config'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import BreadcrumbJsonLd from '@/components/json-ld/BreadcrumbJsonLd'
-import styles from './page.module.css'
+import styles from '@/components/legal/Legal.module.css'
 
 // The privacy policy names a dedicated DPO mailbox, distinct from the
 // general CONTACT_EMAIL used elsewhere on the site — keep it verbatim.
-const DPO_EMAIL = 'privacy@getfintegrity.com'
+const DPO_EMAIL = CONTACT_EMAIL
 
 export const metadata: Metadata = {
   title: 'Privacy policy',
@@ -97,7 +98,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             We have designated a Data Protection Officer (&ldquo;DPO&rdquo;), who can be contacted at{' '}
-            <a href={`mailto:${DPO_EMAIL}`}>privacy@getfintegrity.com</a> or by post at the registered address
+            <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a> or by post at the registered address
             above, marked for the attention of the Data Protection Officer. Fintegrity is registered with the NDPC
             as a data controller/processor of major importance. NDPC registration number: registration in progress.
           </p>
@@ -234,7 +235,7 @@ export default function PrivacyPage() {
             effects, and to obtain human review as described in Section 5; and lodge a complaint with the NDPC.
           </p>
           <p>
-            To exercise any right, contact the DPO at <a href={`mailto:${DPO_EMAIL}`}>privacy@getfintegrity.com</a>{' '}
+            To exercise any right, contact the DPO at <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a>{' '}
             or use our Data Subject Access Request (DSAR) Form. We will acknowledge your request within five (5)
             business days with a reference number, verify your identity, and respond without undue delay and in any
             event within thirty (30) days; for complex or multiple requests we may extend by up to a further thirty
@@ -262,7 +263,7 @@ export default function PrivacyPage() {
           <p>
             We review this Policy at least annually and will post any updated version on our website with a new
             effective date; material changes will be notified prominently. Questions, requests and complaints may
-            be directed to the DPO at <a href={`mailto:${DPO_EMAIL}`}>privacy@getfintegrity.com</a> or to the
+            be directed to the DPO at <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a> or to the
             registered address above.
           </p>
 

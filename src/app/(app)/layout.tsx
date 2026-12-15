@@ -1,29 +1,29 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Suspense } from 'react'
-import { Fraunces, Inter_Tight, JetBrains_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import ConsentBanner from '@/components/consent/ConsentBanner'
 import PageViewTracker from '@/components/analytics/PageViewTracker'
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import './globals.css'
 
 // ── Fonts ──────────────────────────────────────────────────────────────────
-// Self-hosted via next/font — fetched and served from our own origin at
-// build time, no runtime request to Google Fonts, no FOUT.
-// CSS variables --font-fraunces, --font-inter-tight, --font-mono are set on <html>.
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-fraunces',
-  display: 'swap',
-  weight: ['500', '600'],
-  style: ['normal', 'italic'],
-})
-const interTight = Inter_Tight({ subsets: ['latin'], variable: '--font-inter-tight', display: 'swap', weight: ['300', '400', '500', '600', '700'] })
-const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', weight: ['400', '500'] })
+// Self-hosted from ./fonts (latin subset, woff2, SIL Open Font Licence), so the build never
+// fetches from Google Fonts. Only the weights the brand sheet uses.
+// Lora: headlines (600) and the one italic emerald phrase (italic 400/500).
+// Inter (variable): text (400/500), labels (600), figures (800). JetBrains Mono: labels, code.
+const lora = localFont({ src: './fonts/lora-600.woff2', weight: '600', style: 'normal', variable: '--font-lora', display: 'swap', adjustFontFallback: 'Times New Roman' })
+// Italic is a separate instance so its file is preloaded too: hero lead lines are italic.
+const loraItalic = localFont({ src: './fonts/lora-italic-400-500.woff2', weight: '400 500', style: 'italic', variable: '--font-lora-italic', display: 'swap', preload: true, adjustFontFallback: 'Times New Roman' })
+const inter = localFont({ src: './fonts/inter-400-800.woff2', weight: '400 800', style: 'normal', variable: '--font-inter', display: 'swap', adjustFontFallback: 'Arial' })
+const jetbrainsMono = localFont({ src: './fonts/jetbrains-mono-500.woff2', weight: '500', style: 'normal', variable: '--font-mono', display: 'swap', adjustFontFallback: false })
 
 // ── GTM ────────────────────────────────────────────────────────────────────
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID
 
 const CONSENT_DEFAULTS_SCRIPT = `
+document.documentElement.classList.add('fg-js');
+try { var fgc = JSON.parse(localStorage.getItem('fintegrity_consent_v1') || 'null'); if (fgc && Date.now() - fgc.savedAt < 31536000000) document.documentElement.classList.add('fg-consented'); } catch (e) {}
 window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 window.gtag('consent', 'default', {
@@ -50,27 +50,20 @@ export const viewport: Viewport = {
 
 // ── Root metadata ──────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.getfintegrity.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Fintegrity — the compliance decision and evidence layer for African fintechs',
-    template: '%s — Fintegrity',
+    default: 'Real-time AML Monitoring for Nigerian Fintechs | Fintegrity',
+    template: '%s | Fintegrity',
   },
   description:
-    "We don't sell checks. We sell defensible compliance decisions. One API call before money moves returns CLEAR, FLAGGED, HELD_FOR_REVIEW, or BLOCKED — with the reasons, the rules that fired, and a pointer to an immutable, regulator-ready evidence record. Built for the CBN and NFIU regime.",
+    'Verification, AML screening and transaction monitoring for CBN-regulated fintechs. One decision before money moves, with the evidence to show for it.',
   openGraph: {
     type: 'website',
     siteName: 'Fintegrity',
     locale: 'en_NG',
-    title: 'Fintegrity — the compliance decision and evidence layer',
-    description: "We don't sell checks. We sell defensible compliance decisions — real-time, regulator-ready, built for African fintechs. Lagos, Nigeria.",
-    images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Fintegrity' }],
+    images: [DEFAULT_OG_IMAGE],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Fintegrity — the compliance decision and evidence layer',
-    description: "We don't sell checks. We sell defensible compliance decisions — real-time, regulator-ready, built for African fintechs.",
-    images: ['/opengraph-image.png'],
-  },
+  twitter: { card: 'summary_large_image', images: [DEFAULT_OG_IMAGE.url] },
   robots: { index: true, follow: true },
   icons: {
     icon: [
@@ -85,14 +78,11 @@ export const metadata: Metadata = {
 }
 
 // ── Root layout ────────────────────────────────────────────────────────────
-// Provides the HTML shell, fonts, consent, and analytics for ALL routes
-// (both the marketing site and the Payload admin).
-//
-// Nav and Footer live in src/app/(site)/layout.tsx so the Payload admin
-// (in src/app/(payload)/) never inherits them.
+// HTML shell, fonts, consent and analytics for every route. Nav and footer
+// live in (site)/layout.tsx so a chrome-less route could sit outside it.
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${interTight.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${lora.variable} ${loraItalic.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULTS_SCRIPT }} />
         {GTM_ID && (
@@ -108,8 +98,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           />
         )}
 
-        {/* (site)/layout.tsx adds Nav + <main> + Footer for marketing pages.
-            (payload)/layout.tsx is a passthrough for the admin UI. */}
         {children}
 
         <ConsentBanner />

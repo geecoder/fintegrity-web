@@ -1,378 +1,208 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useId, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
-import { BOOKING_URL, CONTACT_EMAIL } from '@/lib/config'
-import { trackMarketingEvent } from '@/lib/analytics'
+import { useRouter } from 'next/navigation'
+import { CONTACT_EMAIL } from '@/lib/config'
+import { trackMarketingEvent, getUtmProperties } from '@/lib/analytics'
 import { isPersonalEmail, PERSONAL_EMAIL_ERROR } from '@/lib/email-validation'
-import styles from './DemoForm.module.css'
+import { INTENTS, type DemoIntent } from './intents'
 
-const ROLES = [
-  'Founder / CEO',
-  'CTO / engineering lead',
-  'Chief compliance officer',
-  'Head of risk',
-  'Product manager',
-  'Compliance analyst',
-  'Other',
-]
+const ROLES = ['Head of compliance or MLRO', 'Compliance analyst', 'Founder or CEO', 'CTO or engineering lead', 'Head of risk', 'Product', 'Other']
 
 const VOLUMES = [
-  { value: 'under_10k', label: 'Under 10k / month' },
-  { value: '10k_100k', label: '10k – 100k / month' },
-  { value: '100k_1m', label: '100k – 1M / month' },
-  { value: '1m_10m', label: '1M – 10M / month' },
-  { value: 'over_10m', label: '10M+ / month' },
+  { value: 'under_10k', label: 'Under 10,000 a month' },
+  { value: '10k_100k', label: '10,000 to 100,000 a month' },
+  { value: '100k_1m', label: '100,000 to 1 million a month' },
+  { value: '1m_10m', label: '1 million to 10 million a month' },
+  { value: 'over_10m', label: 'Over 10 million a month' },
 ]
 
-const PRODUCTS = ['Transaction Monitoring', 'Payment Screening', 'Customer Lifecycle']
+const PRODUCTS = ['Verification', 'AML screening', 'Transaction monitoring', 'Customer lifecycle']
 
-const REQUIRED_FIELD_COUNT = 6
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+type FieldName = 'firstName' | 'lastName' | 'email' | 'company' | 'role' | 'volume' | 'intent'
+type Errors = Partial<Record<FieldName, string>>
+const ORDER: FieldName[] = ['intent', 'firstName', 'lastName', 'email', 'company', 'role', 'volume']
 
-type FieldName = 'fullName' | 'email' | 'company' | 'role' | 'volume' | 'products'
-type FieldErrors = Partial<Record<FieldName, string>>
-
-export default function DemoForm() {
-  const [fullName, setFullName] = useState('')
-  const [email, setEmail] = useState('')
-  const [company, setCompany] = useState('')
-  const [role, setRole] = useState('')
-  const [volume, setVolume] = useState('')
-  const [products, setProducts] = useState<string[]>([])
+/**
+ * Book a demo. Posts to /api/demo (HubSpot), then sends the visitor to
+ * /thank-you to pick a time. The intent from the CTA (?intent=…) arrives
+ * preselected so a quote request and a security review don't look identical.
+ */
+export default function DemoForm({ initialIntent = 'walkthrough' }: { initialIntent?: DemoIntent }) {
+  const uid = useId()
+  const router = useRouter()
+  const [errors, setErrors] = useState<Errors>({})
+  const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
   const [message, setMessage] = useState('')
-  const [honeypot, setHoneypot] = useState('')
+  const started = useRef(false)
 
-  const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({})
-  const [errors, setErrors] = useState<FieldErrors>({})
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle')
-  const [submitError, setSubmitError] = useState('')
-
-  const startedRef = useRef(false)
-
-  function onFirstInteraction() {
-    if (startedRef.current) return
-    startedRef.current = true
-    trackMarketingEvent('Demo Form Started', { page: '/demo' })
+  function onStart() {
+    if (started.current) return
+    started.current = true
+    trackMarketingEvent('Demo Form Started', { location: 'demo-page' })
   }
 
-  function validateField(field: FieldName): string | undefined {
-    switch (field) {
-      case 'fullName':
-        return fullName.trim().length < 2 ? 'Enter your full name' : undefined
-      case 'email': {
-        const trimmed = email.trim()
-        if (!EMAIL_RE.test(trimmed)) return 'Enter a valid work email'
-        if (isPersonalEmail(trimmed)) return PERSONAL_EMAIL_ERROR
-        return undefined
-      }
-      case 'company':
-        return company.trim().length === 0 ? 'Enter your company name' : undefined
-      case 'role':
-        return role === '' ? 'Select your role' : undefined
-      case 'volume':
-        return volume === '' ? 'Select your monthly transaction volume' : undefined
-      case 'products':
-        return products.length === 0 ? 'Select at least one product' : undefined
-      default:
-        return undefined
-    }
-  }
-
-  function handleBlur(field: FieldName) {
-    setTouched((t) => ({ ...t, [field]: true }))
-    setErrors((e) => ({ ...e, [field]: validateField(field) }))
-  }
-
-  function toggleProduct(p: string) {
-    const next = products.includes(p) ? products.filter((x) => x !== p) : [...products, p]
-    setProducts(next)
-    setTouched((t) => ({ ...t, products: true }))
-    setErrors((e) => ({ ...e, products: next.length === 0 ? 'Select at least one product' : undefined }))
-  }
-
-  function validateAll(): boolean {
-    const fields: FieldName[] = ['fullName', 'email', 'company', 'role', 'volume', 'products']
-    const nextErrors: FieldErrors = {}
-    for (const f of fields) {
-      const err = validateField(f)
-      if (err) nextErrors[f] = err
-    }
-    setErrors(nextErrors)
-    setTouched({ fullName: true, email: true, company: true, role: true, volume: true, products: true })
-    return Object.keys(nextErrors).length === 0
-  }
-
-  const filledCount = [
-    fullName.trim().length >= 2,
-    EMAIL_RE.test(email.trim()),
-    company.trim().length > 0,
-    role !== '',
-    volume !== '',
-    products.length > 0,
-  ].filter(Boolean).length
-
-  const progressPct = status === 'success' ? 100 : Math.round((filledCount / REQUIRED_FIELD_COUNT) * 100)
-  const stepLabel = status === 'success' ? 'sent' : `${filledCount} of ${REQUIRED_FIELD_COUNT}`
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!validateAll()) return
+    const fd = new FormData(e.currentTarget)
+    const v = (k: string) => (typeof fd.get(k) === 'string' ? (fd.get(k) as string).trim() : '')
+    const products = fd.getAll('products').filter((x): x is string => typeof x === 'string')
 
-    setStatus('submitting')
-    setSubmitError('')
+    const next: Errors = {}
+    if (!v('intent')) next.intent = 'Choose what you would like'
+    if (!v('firstName')) next.firstName = 'Enter your first name'
+    if (!v('lastName')) next.lastName = 'Enter your last name'
+    if (!EMAIL_RE.test(v('email'))) next.email = 'Enter a valid work email'
+    else if (isPersonalEmail(v('email'))) next.email = PERSONAL_EMAIL_ERROR
+    if (!v('company')) next.company = 'Enter your company name'
+    if (!v('role')) next.role = 'Choose your role'
+    if (!v('volume')) next.volume = 'Choose a volume band'
+    setErrors(next)
+    const first = ORDER.find((f) => next[f])
+    if (first) {
+      document.getElementById(`${uid}-${first}`)?.focus()
+      return
+    }
 
-    const [firstName, ...rest] = fullName.trim().split(/\s+/)
-    const lastName = rest.join(' ')
-
-    // The API route (src/app/api/demo/route.ts) only accepts the original
-    // firstName/lastName/email/company/role/product/challenge/pageUri shape.
-    // "Products of interest" is a multi-select here, so it's joined into the
-    // existing `product` field; "monthly transaction volume" has no field of
-    // its own, so it's folded into `challenge` alongside the optional
-    // message rather than inventing new keys the route wouldn't read.
-    const volumeLabel = VOLUMES.find((v) => v.value === volume)?.label ?? volume
-    const challenge = [`Monthly transaction volume: ${volumeLabel}`, message.trim()]
-      .filter(Boolean)
-      .join('\n\n')
+    setStatus('sending')
+    setMessage('')
+    const intent = v('intent')
+    const volumeLabel = VOLUMES.find((x) => x.value === v('volume'))?.label ?? v('volume')
+    const intentLabel = INTENTS.find((x) => x.value === intent)?.label ?? intent
+    const challenge = [`Request: ${intentLabel}`, `Monthly transaction volume: ${volumeLabel}`, v('message')].filter(Boolean).join('\n\n')
+    const utm = getUtmProperties()
+    const utmFields: Record<string, string> = {}
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid']) {
+      const u = utm[k]
+      if (typeof u === 'string') utmFields[k] = u
+    }
 
     try {
       const res = await fetch('/api/demo', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          firstName,
-          lastName,
-          email: email.trim(),
-          company: company.trim(),
-          role,
+          firstName: v('firstName'),
+          lastName: v('lastName'),
+          email: v('email'),
+          company: v('company'),
+          role: v('role'),
           product: products.join(', '),
+          intent,
+          volume: v('volume'),
           challenge,
-          pageUri: window.location.href,
-          website: honeypot,
+          pageUri: window.location.href.split('#')[0],
+          website: v('website'),
+          ...utmFields,
         }),
       })
-
-      const json = await res.json()
-      if (!res.ok || !json.ok) throw new Error(json.error ?? 'Something went wrong. Please try again.')
-
-      trackMarketingEvent('Demo Form Submitted', {
-        company,
-        role,
-        product_type: products.join(', '),
-        crm_mode: json.mode ?? 'unknown',
-      })
-
-      setStatus('success')
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; mode?: string }
+      if (!res.ok || !json.ok) throw new Error(json.error ?? `This form could not be sent just now. Please email ${CONTACT_EMAIL}.`)
+      // No personal data in events: intent, role band and volume band only.
+      trackMarketingEvent('Demo Form Submitted', { location: 'demo-page', intent, role: v('role'), volume: v('volume'), product_count: products.length, crm_mode: json.mode ?? 'unknown' })
+      router.push(`/thank-you?intent=${encodeURIComponent(intent)}`)
     } catch (err) {
-      setStatus('idle')
-      setSubmitError(
-        err instanceof Error ? err.message : `Something went wrong. Please try again or email ${CONTACT_EMAIL}.`,
-      )
+      setStatus('error')
+      setMessage(err instanceof Error ? err.message : `This form could not be sent just now. Please email ${CONTACT_EMAIL}.`)
     }
   }
 
-  if (status === 'success') {
-    return (
-      <div className={styles.card}>
-        <div className={styles.successPanel}>
-          <span className={styles.successIcon} aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--fg-green-700)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M6 12.5l4 4 8-9" />
-            </svg>
-          </span>
-          <h2 className={styles.successTitle}>Request received</h2>
-          <p className={styles.successBody}>We&rsquo;ll be in touch within one working day.</p>
-          <div className={styles.successActions}>
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.btnPrimary}
-            >
-              Schedule a time <span aria-hidden="true">→</span>
-            </a>
-            <Link href="/blog" className={styles.backLink}>
-              Back to the blog
-            </Link>
-          </div>
-        </div>
-      </div>
-    )
-  }
+  const id = (f: string) => `${uid}-${f}`
+  const err = (f: FieldName) => errors[f] ? <span id={`${id(f)}-err`} className="fg-field-error">{errors[f]}</span> : null
+  const aria = (f: FieldName, hint?: boolean) => ({
+    'aria-invalid': !!errors[f],
+    'aria-describedby': [hint ? `${id(f)}-hint` : '', errors[f] ? `${id(f)}-err` : ''].filter(Boolean).join(' ') || undefined,
+  })
 
   return (
-    <div className={styles.card}>
-      <div className={styles.cardHeader}>
-        <span className={styles.cardHeaderTitle}>Book a demo</span>
-        <span className={`${styles.stepLabel} fg-num`}>{stepLabel}</span>
+    <form className="fg-form" noValidate onSubmit={onSubmit} onFocus={onStart}>
+      <div className="fg-field">
+        <label className="fg-field-label" htmlFor={id('intent')}>What would you like?</label>
+        <select id={id('intent')} name="intent" className="fg-select" defaultValue={initialIntent} {...aria('intent')}>
+          {INTENTS.map((i) => <option key={i.value} value={i.value}>{i.label}</option>)}
+        </select>
+        {err('intent')}
       </div>
-      <div className={styles.progressTrack} role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100} aria-label="Form completion">
-        <div className={styles.progressFill} style={{ width: `${progressPct}%` }} />
+
+      <div className="fg-form-row">
+        <div className="fg-field">
+          <label className="fg-field-label" htmlFor={id('firstName')}>First name</label>
+          <input id={id('firstName')} name="firstName" className="fg-input" autoComplete="given-name" {...aria('firstName')} />
+          {err('firstName')}
+        </div>
+        <div className="fg-field">
+          <label className="fg-field-label" htmlFor={id('lastName')}>Last name</label>
+          <input id={id('lastName')} name="lastName" className="fg-input" autoComplete="family-name" {...aria('lastName')} />
+          {err('lastName')}
+        </div>
       </div>
 
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
-      <form
-        className={styles.form}
-        onSubmit={handleSubmit}
-        onFocus={onFirstInteraction}
-        onChange={onFirstInteraction}
-        noValidate
-      >
-        {/* Honeypot — off-screen, unreachable by tab, hidden from assistive
-            tech. Real visitors never see or fill this; bots that fill every
-            field will trip it. Not display:none/type=hidden on purpose,
-            since some bots skip those. */}
-        <div className={styles.honeypotWrap} aria-hidden="true">
-          <label htmlFor="website">Website</label>
-          <input
-            id="website"
-            name="website"
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-          />
+      <div className="fg-form-row">
+        <div className="fg-field">
+          <label className="fg-field-label" htmlFor={id('email')}>Work email</label>
+          <input id={id('email')} name="email" type="email" className="fg-input" autoComplete="email" {...aria('email')} />
+          {err('email')}
         </div>
-
-        <div className={styles.row}>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="fullName">Full name</label>
-            <input
-              id="fullName"
-              name="fullName"
-              type="text"
-              className={styles.input}
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              onBlur={() => handleBlur('fullName')}
-              autoComplete="name"
-              placeholder="Ada Obi"
-              aria-invalid={Boolean(touched.fullName && errors.fullName)}
-            />
-            {touched.fullName && errors.fullName && <p className={styles.error} role="alert">{errors.fullName}</p>}
-          </div>
-
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="email">Work email</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              className={styles.input}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              onBlur={() => handleBlur('email')}
-              autoComplete="email"
-              placeholder="ada@company.com"
-              aria-invalid={Boolean(touched.email && errors.email)}
-            />
-            {touched.email && errors.email && <p className={styles.error} role="alert">{errors.email}</p>}
-          </div>
+        <div className="fg-field">
+          <label className="fg-field-label" htmlFor={id('company')}>Company</label>
+          <input id={id('company')} name="company" className="fg-input" autoComplete="organization" {...aria('company')} />
+          {err('company')}
         </div>
+      </div>
 
-        <div className={styles.row}>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="company">Company</label>
-            <input
-              id="company"
-              name="company"
-              type="text"
-              className={styles.input}
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
-              onBlur={() => handleBlur('company')}
-              autoComplete="organization"
-              placeholder="Company name"
-              aria-invalid={Boolean(touched.company && errors.company)}
-            />
-            {touched.company && errors.company && <p className={styles.error} role="alert">{errors.company}</p>}
-          </div>
-
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="role">Role</label>
-            <select
-              id="role"
-              name="role"
-              className={styles.select}
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              onBlur={() => handleBlur('role')}
-              aria-invalid={Boolean(touched.role && errors.role)}
-            >
-              <option value="">Select role</option>
-              {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
-            </select>
-            {touched.role && errors.role && <p className={styles.error} role="alert">{errors.role}</p>}
-          </div>
-        </div>
-
-        <div className={styles.field}>
-          <label className={styles.label} htmlFor="volume">Monthly transaction volume</label>
-          <select
-            id="volume"
-            name="volume"
-            className={styles.select}
-            value={volume}
-            onChange={(e) => setVolume(e.target.value)}
-            onBlur={() => handleBlur('volume')}
-            aria-invalid={Boolean(touched.volume && errors.volume)}
-          >
-            <option value="">Select volume</option>
-            {VOLUMES.map((v) => <option key={v.value} value={v.value}>{v.label}</option>)}
+      <div className="fg-form-row">
+        <div className="fg-field">
+          <label className="fg-field-label" htmlFor={id('role')}>Role</label>
+          <select id={id('role')} name="role" className="fg-select" defaultValue="" {...aria('role')}>
+            <option value="" disabled>Choose one</option>
+            {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
-          {touched.volume && errors.volume && <p className={styles.error} role="alert">{errors.volume}</p>}
+          {err('role')}
         </div>
-
-        <div className={styles.field}>
-          <span className={styles.label} id="products-label">Products of interest</span>
-          <div className={styles.chips} role="group" aria-labelledby="products-label">
-            {PRODUCTS.map((p) => {
-              const selected = products.includes(p)
-              return (
-                <button
-                  key={p}
-                  type="button"
-                  className={`${styles.chip} ${selected ? styles.chipSelected : ''}`}
-                  aria-pressed={selected}
-                  onClick={() => toggleProduct(p)}
-                >
-                  {p}
-                </button>
-              )
-            })}
-          </div>
-          {touched.products && errors.products && <p className={styles.error} role="alert">{errors.products}</p>}
+        <div className="fg-field">
+          <label className="fg-field-label" htmlFor={id('volume')}>Transactions a month</label>
+          <select id={id('volume')} name="volume" className="fg-select" defaultValue="" {...aria('volume', true)}>
+            <option value="" disabled>Choose a band</option>
+            {VOLUMES.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}
+          </select>
+          <span id={`${id('volume')}-hint`} className="fg-field-hint">So we bring examples at your scale.</span>
+          {err('volume')}
         </div>
+      </div>
 
-        <div className={styles.field}>
-          <label className={styles.label} htmlFor="message">Message <span className={styles.optional}>(optional)</span></label>
-          <textarea
-            id="message"
-            name="message"
-            className={styles.textarea}
-            rows={3}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="Anything specific you'd like us to cover on the call?"
-          />
+      <fieldset className="fg-field" style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+        <legend className="fg-field-label" style={{ padding: 0, marginBottom: 7 }}>Products of interest <span className="fg-field-hint">(optional)</span></legend>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 18px' }}>
+          {PRODUCTS.map((p) => (
+            <label key={p} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, fontSize: 15.5, color: 'var(--fg-text)' }}>
+              <input type="checkbox" name="products" value={p} style={{ width: 18, height: 18, accentColor: 'var(--fg-emerald)' }} />
+              {p}
+            </label>
+          ))}
         </div>
+      </fieldset>
 
-        {submitError && <p className={styles.formError} role="alert">{submitError}</p>}
+      <div className="fg-field">
+        <label className="fg-field-label" htmlFor={id('message')}>Anything we should cover? <span className="fg-field-hint">(optional)</span></label>
+        <textarea id={id('message')} name="message" className="fg-textarea" rows={3} />
+      </div>
 
-        <button type="submit" className={styles.submitBtn} disabled={status === 'submitting'}>
-          {status === 'submitting' ? (
-            <span className={styles.submitting}>Submitting…</span>
-          ) : (
-            <>Request a demo <span aria-hidden="true">→</span></>
-          )}
+      <div className="fg-honeypot" aria-hidden="true">
+        <label htmlFor={id('website')}>Website</label>
+        <input id={id('website')} name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <p className="fg-consent">
+        We use these details to arrange the call and, now and then, send related updates. See our <Link href="/privacy">privacy policy</Link>.
+      </p>
+      <div>
+        <button type="submit" className="fg-btn fg-btn-primary" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : <>Send and pick a time <span aria-hidden="true">→</span></>}
         </button>
-        <p className={styles.note}>
-          By submitting, you agree that Fintegrity Technologies Limited may contact you.{' '}
-          <Link href="/privacy">Privacy policy</Link>.
-        </p>
-      </form>
-    </div>
+      </div>
+      <p role="alert" className="fg-field-error" style={{ minHeight: '1em' }}>{status === 'error' ? message : ''}</p>
+    </form>
   )
 }

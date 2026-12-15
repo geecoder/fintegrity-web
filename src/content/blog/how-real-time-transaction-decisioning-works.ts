@@ -40,7 +40,7 @@ const content: ArticleContent = {
     {
       type: 'p',
       text:
-        'Once every check completes, the results converge into a single decision using a defined precedence: BLOCKED outranks HELD_FOR_REVIEW, which outranks FLAGGED, which outranks CLEAR. If any single check produces a BLOCKED result — a sanctions match, say — that\'s the final decision regardless of what the other checks returned. This "most restrictive wins" logic is what keeps the combined decision defensible: no individual risk signal gets silently overridden by an unrelated clean result elsewhere.',
+        'Once every check completes, the results converge into a single decision using a defined precedence: Blocked outranks Held for review, which outranks Flagged, which outranks Clear. If any single check produces a Blocked result — a sanctions match, say — that\'s the final decision regardless of what the other checks returned. This "most restrictive wins" logic is what keeps the combined decision defensible: no individual risk signal gets silently overridden by an unrelated clean result elsewhere.',
     },
 
     { type: 'h2', id: 'what-happens-after-the-decision-returns', text: 'What happens after the decision returns' },

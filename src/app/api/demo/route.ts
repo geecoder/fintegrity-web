@@ -4,6 +4,14 @@ const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_c
 
 const INTENTS = ['walkthrough', 'quote', 'security', 'partner', 'sandbox', 'coverage']
 
+// The HubSpot form's use_case values, as the original site sent them. Products with no
+// matching value (Verification) are kept in the message text instead.
+const USE_CASE: Record<string, string> = {
+  'transaction monitoring': 'Transaction Monitoring',
+  'aml screening': 'Payment Screening',
+  'customer lifecycle': 'Customer Lifecycle',
+}
+
 export const runtime = 'nodejs'
 
 /**
@@ -144,50 +152,69 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   const hutk = req.cookies.get('hubspotutk')?.value
 
-  const params = new URLSearchParams()
-  params.set('email', email)
-  params.set('firstname', firstName)
-  params.set('lastname', lastName)
-  params.set('company', company)
-  if (role) params.set('jobtitle', role)
-  if (product) params.set('use_case', product)
-  if (challenge) params.set('compliance_challenge', challenge.slice(0, 4000))
-  // demo_intent and monthly_volume_band need matching HubSpot contact properties; the
-  // legacy endpoint ignores unknown fields, and both are also written into the challenge text.
-  params.set('demo_intent', intent)
-  if (body.volume) params.set('monthly_volume_band', body.volume.slice(0, 40))
-  for (const k of UTM_KEYS) {
-    const v = body[k]
-    if (typeof v === 'string' && v) params.set(k, v.slice(0, 200))
-  }
-  params.set(
-    'hs_context',
-    JSON.stringify({
-      pageName: 'Book a Demo — Fintegrity',
-      ...(pageUri ? { pageUri } : { pageUri: 'https://www.getfintegrity.com/demo' }),
-      ...(hutk ? { hutk } : {}),
-    }),
-  )
+  // Send HubSpot exactly the fields the live form has always accepted. Anything else
+  // (request type, volume, products, campaign) goes into the compliance_challenge text, so
+  // nothing is lost and HubSpot never rejects a field or option it does not know.
+  const volumeLine = body.volume ? `Monthly transaction volume band: ${body.volume}` : ''
+  const campaign = UTM_KEYS.map((k) => (typeof body[k] === 'string' && body[k] ? `${k}=${String(body[k]).slice(0, 200)}` : '')).filter(Boolean).join(', ')
+  const details = [
+    challenge?.includes('Request:') ? '' : `Request: ${intent}`,
+    challenge ?? '',
+    challenge?.includes('Monthly transaction volume') ? '' : volumeLine,
+    product ? `Products of interest: ${product}` : '',
+    campaign ? `Campaign: ${campaign}` : '',
+  ].filter(Boolean).join('\n\n').slice(0, 4000)
 
-  try {
-    const hsRes = await fetch(
-      `https://forms.hubspot.com/uploads/form/v2/${portalId}/${formId}`,
-      {
+  const useCase = (product ?? '')
+    .split(',')
+    .map((p) => USE_CASE[p.trim().toLowerCase()])
+    .filter((v, i, a): v is string => !!v && a.indexOf(v) === i)
+    .join(', ')
+
+  const context = JSON.stringify({
+    pageName: 'Book a Demo — Fintegrity',
+    pageUri: pageUri && /^https?:\/\//.test(pageUri) ? pageUri.slice(0, 500) : 'https://www.getfintegrity.com/demo',
+    ...(hutk ? { hutk } : {}),
+  })
+
+  const full = new URLSearchParams()
+  full.set('email', email)
+  full.set('firstname', firstName)
+  full.set('lastname', lastName)
+  full.set('company', company)
+  if (role) full.set('jobtitle', role)
+  if (useCase) full.set('use_case', useCase)
+  if (details) full.set('compliance_challenge', details)
+  full.set('hs_context', context)
+
+  // Fallback if HubSpot still refuses: the four fields every HubSpot contact form takes.
+  const core = new URLSearchParams()
+  core.set('email', email)
+  core.set('firstname', firstName)
+  core.set('lastname', lastName)
+  core.set('company', company)
+  core.set('hs_context', context)
+
+  const url = `${process.env.HUBSPOT_FORMS_BASE ?? "https://forms.hubspot.com"}/uploads/form/v2/${portalId}/${formId}`
+  for (const [attempt, params] of [['full', full], ['core', core]] as const) {
+    try {
+      const hsRes = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params.toString(),
-      },
-    )
-
-    if (!hsRes.ok) {
-      const errBody = await hsRes.text()
-      console.error('[api/demo] HubSpot submission failed:', hsRes.status, errBody)
-      return NextResponse.json({ ok: false, error: FALLBACK_ERROR }, { status: 502 })
+      })
+      if (hsRes.ok) {
+        if (attempt === 'core') console.warn('[api/demo] Sent with core fields only; HubSpot refused the full set (see the error above).')
+        return NextResponse.json({ ok: true, mode: attempt === 'full' ? 'hubspot' : 'hubspot-core' })
+      }
+      // Log why, without personal data: HubSpot's message with any email address removed.
+      const errBody = (await hsRes.text()).replace(/[^\s"'<>@]+@[^\s"'<>@]+/g, '[email]').slice(0, 600)
+      console.error(`[api/demo] HubSpot refused the ${attempt} submission:`, hsRes.status, errBody)
+      if (hsRes.status >= 500) break
+    } catch (err) {
+      console.error(`[api/demo] HubSpot ${attempt} submission error:`, err instanceof Error ? err.message : err)
+      break
     }
-
-    return NextResponse.json({ ok: true, mode: 'hubspot' })
-  } catch (err) {
-    console.error('[api/demo] HubSpot submission error:', err)
-    return NextResponse.json({ ok: false, error: FALLBACK_ERROR }, { status: 502 })
   }
+  return NextResponse.json({ ok: false, error: FALLBACK_ERROR }, { status: 502 })
 }

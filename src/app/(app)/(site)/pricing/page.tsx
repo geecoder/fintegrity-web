@@ -55,7 +55,7 @@ export default function PricingPage() {
               line.
             </p>
             <div className="fg-btn-row">
-              <ButtonLink href="/demo?intent=quote" location="pricing-hero">Request a quote</ButtonLink>
+              <ButtonLink href="/demo?intent=walkthrough" location="pricing-hero">Request a quote</ButtonLink>
               <ButtonLink href="/demo?intent=sandbox" variant="secondary" location="pricing-hero">Try the sandbox first</ButtonLink>
             </div>
           </div>
@@ -88,7 +88,7 @@ export default function PricingPage() {
               One short form starts it. If your engineers want to look first, they can work in the sandbox while we talk.
             </p>
             <div className="fg-btn-row">
-              <ButtonLink href="/demo?intent=quote" location="pricing-steps">Request a quote</ButtonLink>
+              <ButtonLink href="/demo?intent=walkthrough" location="pricing-steps">Request a quote</ButtonLink>
               <ButtonLink href="/demo?intent=sandbox" variant="secondary" location="pricing-steps">Get sandbox access</ButtonLink>
             </div>
           </div>
@@ -107,7 +107,7 @@ export default function PricingPage() {
       <CtaBand
         title={<>Get a number built on <Em>your business.</Em></>}
         body="Tell us your monthly volume and the products you need. We come back with a quote and the reasoning behind it."
-        primary={{ href: '/demo?intent=quote', label: 'Request a quote' }}
+        primary={{ href: '/demo?intent=walkthrough', label: 'Request a quote' }}
         secondary={{ href: '/founding-partners', label: 'Founding Partners' }}
         location="pricing-cta"
       />

@@ -22,11 +22,8 @@ const PRODUCTS = ['Verification', 'AML screening', 'Transaction monitoring', 'Cu
 
 const SUBMIT: Record<DemoIntent, string> = {
   walkthrough: 'Send and pick a time',
-  quote: 'Request my quote',
-  security: 'Request the security review',
   partner: 'Send my application',
   sandbox: 'Request sandbox access',
-  coverage: 'Check my countries',
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -37,7 +34,7 @@ const ORDER: FieldName[] = ['intent', 'firstName', 'lastName', 'email', 'company
 /**
  * Book a demo. Posts to /api/demo (HubSpot), then sends the visitor to
  * /thank-you to pick a time. The intent from the CTA (?intent=…) arrives
- * preselected so a quote request and a security review don't look identical.
+ * preselected (a demo, a Founding Partner seat or sandbox access).
  */
 export default function DemoForm({ initialIntent = 'walkthrough' }: { initialIntent?: DemoIntent }) {
   const uid = useId()

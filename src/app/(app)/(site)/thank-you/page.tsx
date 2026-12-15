@@ -20,11 +20,8 @@ const NEXT = [
 
 const COPY: Record<DemoIntent, { pre: string; em: string; body: string; booking: 'primary' | 'optional' }> = {
   walkthrough: { pre: 'Request received. ', em: 'Now pick a time.', body: 'Choose a slot that suits you and the call is booked.', booking: 'primary' },
-  quote: { pre: 'Request received. ', em: 'Now pick a time.', body: 'A 30-minute call lets us get your quote right. Choose a slot that suits you.', booking: 'primary' },
-  security: { pre: 'Request received. ', em: 'Now pick a time.', body: 'Choose a slot for the review call; bring your security reviewer.', booking: 'primary' },
   partner: { pre: 'Application received. ', em: 'Now pick a time.', body: 'Choose a slot for your fit call. A founder reads every application.', booking: 'primary' },
   sandbox: { pre: 'Request received. ', em: 'Credentials come by email.', body: 'We will send sandbox credentials to your work email, with a link to the docs. Want to talk it through as well? Pick a time.', booking: 'optional' },
-  coverage: { pre: 'Request received. ', em: 'We will write back.', body: 'We will reply with the checks available in each of your countries. Want to talk it through as well? Pick a time.', booking: 'optional' },
 }
 
 export default async function ThankYouPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

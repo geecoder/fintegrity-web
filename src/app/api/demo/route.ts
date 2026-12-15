@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { isPersonalEmail, PERSONAL_EMAIL_ERROR } from '@/lib/email-validation'
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'] as const
 
-const INTENTS = ['walkthrough', 'quote', 'security', 'partner', 'sandbox', 'coverage']
+const INTENTS = ['walkthrough', 'partner', 'sandbox']
 
 // The HubSpot form's use_case values, as the original site sent them. Products with no
 // matching value (Verification) are kept in the message text instead.
@@ -17,12 +17,11 @@ export const runtime = 'nodejs'
 /**
  * Server-side HubSpot demo-request submission handler.
  *
- * Uses HubSpot's legacy "Submit data to a form" endpoint
- * (forms.hubspot.com/uploads/form/v2/{portalId}/{formId}) rather than the v3
- * Forms API — it doesn't require legalConsentOptions/GDPR config to match the
- * form's HubSpot-side setup, and silently ignores field names that aren't
- * configured as contact properties rather than rejecting the whole
- * submission. Simpler and more forgiving for a custom-built form UI.
+ * Uses HubSpot's Forms API v3 (api.hsforms.com/submissions/v3/integration/submit).
+ * The portal is in HubSpot's EU data centre, which the legacy v2 endpoint
+ * (forms.hubspot.com) does not serve, and v3 returns the exact reason when a
+ * submission is refused. The form's required "Company Name" is the company
+ * record's name, sent as objectTypeId 0-2.
  *
  * Environment variables required (set in Vercel — never expose anything
  * server-only client-side):
@@ -171,46 +170,48 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     .filter((v, i, a): v is string => !!v && a.indexOf(v) === i)
     .join(', ')
 
-  const context = JSON.stringify({
+  const context = {
     pageName: 'Book a Demo — Fintegrity',
     pageUri: pageUri && /^https?:\/\//.test(pageUri) ? pageUri.slice(0, 500) : 'https://www.getfintegrity.com/demo',
-    ...(hutk ? { hutk } : {}),
-  })
+    // HubSpot rejects a malformed tracking cookie, so only pass a real one.
+    ...(hutk && /^[a-f0-9]{32}$/.test(hutk) ? { hutk } : {}),
+  }
 
-  const full = new URLSearchParams()
-  full.set('email', email)
-  full.set('firstname', firstName)
-  full.set('lastname', lastName)
-  full.set('company', company)
-  if (role) full.set('jobtitle', role)
-  if (useCase) full.set('use_case', useCase)
-  if (details) full.set('compliance_challenge', details)
-  full.set('hs_context', context)
+  // HubSpot Forms API v3. Fields name their object: 0-1 is the contact, 0-2 the company.
+  // The form's "Company Name" is the company record's name (0-2/name) and is required.
+  type Field = { objectTypeId: '0-1' | '0-2'; name: string; value: string }
+  const contact = (name: string, value?: string): Field[] => (value ? [{ objectTypeId: '0-1', name, value }] : [])
+  const coreFields: Field[] = [
+    ...contact('email', email),
+    ...contact('firstname', firstName),
+    ...contact('lastname', lastName),
+    { objectTypeId: '0-2', name: 'name', value: company },
+  ]
+  const fullFields: Field[] = [
+    ...coreFields,
+    ...contact('company', company),
+    ...contact('jobtitle', role),
+    ...contact('compliance_challenge', details),
+    ...contact('use_case', useCase),
+  ]
 
-  // Fallback if HubSpot still refuses: the four fields every HubSpot contact form takes.
-  const core = new URLSearchParams()
-  core.set('email', email)
-  core.set('firstname', firstName)
-  core.set('lastname', lastName)
-  core.set('company', company)
-  core.set('hs_context', context)
-
-  const url = `${process.env.HUBSPOT_FORMS_BASE ?? "https://forms.hubspot.com"}/uploads/form/v2/${portalId}/${formId}`
-  for (const [attempt, params] of [['full', full], ['core', core]] as const) {
+  const base = process.env.HUBSPOT_FORMS_BASE ?? 'https://api.hsforms.com'
+  const url = `${base}/submissions/v3/integration/submit/${portalId}/${formId}`
+  for (const [attempt, fields] of [['full', fullFields], ['core', coreFields]] as const) {
     try {
       const hsRes = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: params.toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields, context }),
       })
       if (hsRes.ok) {
         if (attempt === 'core') console.warn('[api/demo] Sent with core fields only; HubSpot refused the full set (see the error above).')
         return NextResponse.json({ ok: true, mode: attempt === 'full' ? 'hubspot' : 'hubspot-core' })
       }
-      // Log why, without personal data: HubSpot's message with any email address removed.
-      const errBody = (await hsRes.text()).replace(/[^\s"'<>@]+@[^\s"'<>@]+/g, '[email]').slice(0, 600)
+      // Log why, without personal data: HubSpot's error types and messages, emails removed.
+      const errBody = (await hsRes.text()).replace(/[^\s"'<>@]+@[^\s"'<>@]+/g, '[email]').slice(0, 800)
       console.error(`[api/demo] HubSpot refused the ${attempt} submission:`, hsRes.status, errBody)
-      if (hsRes.status >= 500) break
+      if (hsRes.status >= 500 || hsRes.status === 404) break
     } catch (err) {
       console.error(`[api/demo] HubSpot ${attempt} submission error:`, err instanceof Error ? err.message : err)
       break

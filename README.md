@@ -10,7 +10,7 @@ The rebuild brief, content and campaign graphics are in [`handoff/`](handoff/). 
 - Design tokens in `src/styles/tokens.css`; shared primitives (`fg-*` classes) in `src/app/(app)/globals.css`; components in `src/components/ui/`. See them all at `/styleguide` (not served in production).
 - Fonts through `next/font`: Lora (headlines and the italic emerald phrase), Inter (text and figures), JetBrains Mono (labels and code).
 - Blog: Baseline Ready series as MDX in `content/blog/*.mdx`; the 13 earlier posts as typed blocks in `src/content/blog/*.ts`.
-- One form, Book a demo (`/demo`), posts to HubSpot from the server (`/api/demo`). Sandbox, Founding Partners and verification coverage requests open the same form with the request preselected (`/demo?intent=sandbox|partner|coverage`).
+- One form, Book a demo (`/demo`), posts to HubSpot from the server (`/api/demo`). Sandbox, Founding Partners and verification coverage requests open the same form with the request preselected (`/demo?intent=walkthrough|partner|sandbox`).
 - Hosted on Vercel. No database, no CMS (Payload was removed in December 2026).
 - Node 20.18.3 (`.nvmrc`).
 

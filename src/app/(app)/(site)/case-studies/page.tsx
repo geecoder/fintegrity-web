@@ -67,7 +67,7 @@ export default function CaseStudiesPage() {
           ))}
         </ol>
         <p className={styles.foot}>
-          Want to be the first real story? <Link className="fg-link" href="/founding-partners">Apply for a Founding Partner seat</Link>.
+          Want to be the first real story? <Link className="fg-link" href="/demo?intent=partner">Apply for a Founding Partner seat</Link>.
         </p>
       </Section>
     </>

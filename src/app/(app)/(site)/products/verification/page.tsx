@@ -63,7 +63,7 @@ export default function VerificationPage() {
             status="Verified · ready for decisions"
           />
         }
-        primary={{ href: '/demo', label: 'Book a demo' }}
+        primary={{ href: '/demo?intent=walkthrough', label: 'Book a demo' }}
         secondary={{ href: '#how-it-works', label: 'See it in the portal' }}
         location="verification-hero"
       />
@@ -169,8 +169,8 @@ export default function VerificationPage() {
       <CtaBand
         title={<>See a customer go from sign-up to <Em>verified</Em>.</>}
         body="Walk through a single check, a bulk upload and the record they leave."
-        primary={{ href: '/demo', label: 'Book a demo' }}
-        secondary={{ href: '/sandbox', label: 'Get sandbox access' }}
+        primary={{ href: '/demo?intent=walkthrough', label: 'Book a demo' }}
+        secondary={{ href: '/demo?intent=sandbox', label: 'Get sandbox access' }}
         location="verification-cta"
       />
     </>

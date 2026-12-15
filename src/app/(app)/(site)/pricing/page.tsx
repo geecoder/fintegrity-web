@@ -56,7 +56,7 @@ export default function PricingPage() {
             </p>
             <div className="fg-btn-row">
               <ButtonLink href="/demo?intent=quote" location="pricing-hero">Request a quote</ButtonLink>
-              <ButtonLink href="/sandbox" variant="secondary" location="pricing-hero">Try the sandbox first</ButtonLink>
+              <ButtonLink href="/demo?intent=sandbox" variant="secondary" location="pricing-hero">Try the sandbox first</ButtonLink>
             </div>
           </div>
           <div className={styles.quoted}>
@@ -89,7 +89,7 @@ export default function PricingPage() {
             </p>
             <div className="fg-btn-row">
               <ButtonLink href="/demo?intent=quote" location="pricing-steps">Request a quote</ButtonLink>
-              <ButtonLink href="/sandbox" variant="secondary" location="pricing-steps">Get sandbox access</ButtonLink>
+              <ButtonLink href="/demo?intent=sandbox" variant="secondary" location="pricing-steps">Get sandbox access</ButtonLink>
             </div>
           </div>
           <ol className={styles.steps}>

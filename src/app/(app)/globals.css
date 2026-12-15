@@ -198,11 +198,18 @@ html, body { overflow-x: clip; }
 .fg-form { display: grid; gap: 18px; }
 .fg-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 560px) { .fg-form-row { grid-template-columns: minmax(0, 1fr); } }
-.fg-field { display: grid; gap: 7px; }
+.fg-field { display: grid; gap: 7px; align-content: start; }
+.fg-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.fg-check { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 1px solid var(--fg-hair); border-radius: var(--fg-r-2); background: var(--fg-white); font-size: 15px; color: var(--fg-text); cursor: pointer; transition: border-color var(--fg-t-fast) var(--fg-ease), background var(--fg-t-fast) var(--fg-ease); }
+.fg-check input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--fg-emerald); }
+.fg-check:hover { border-color: var(--fg-rule); }
+.fg-check:has(input:checked) { border-color: var(--fg-emerald); background: var(--fg-emerald-wash); }
+.fg-check:has(input:focus-visible) { box-shadow: var(--fg-focus); }
+@media (max-width: 400px) { .fg-checks { grid-template-columns: minmax(0, 1fr); } }
 .fg-field-label { font-size: 14px; font-weight: 600; color: var(--fg-text); }
 .fg-field-hint { font-size: 13px; color: var(--fg-text-3); }
 .fg-input, .fg-select, .fg-textarea {
-  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: var(--fg-r-2);
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: var(--fg-r-2); box-sizing: border-box;
   border: 1px solid var(--fg-hair); background: var(--fg-white); color: var(--fg-ink);
   font: inherit; font-size: 16px; transition: border-color var(--fg-t-fast) var(--fg-ease), box-shadow var(--fg-t-fast) var(--fg-ease);
 }

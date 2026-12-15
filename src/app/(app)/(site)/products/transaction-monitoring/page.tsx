@@ -83,7 +83,7 @@ export default function TransactionMonitoringPage() {
         title={<>A decision before the <Em>money moves</Em>.</>}
         lead="Every transaction is checked against your rules before it settles, and comes back Clear, Flagged, Held for review or Blocked, with the record to prove it."
         art={<ProdTransactionMonitoring />}
-        primary={{ href: '/demo', label: 'Book a demo' }}
+        primary={{ href: '/demo?intent=walkthrough', label: 'Book a demo' }}
         secondary={{ href: '#portal', label: 'See it in the portal' }}
         location="tm-hero"
       />
@@ -213,7 +213,7 @@ export default function TransactionMonitoringPage() {
             <div><dt>Webhooks</dt><dd>{EVENTS.length} signed events, from a decision being made to a case changing state</dd></div>
           </dl>
           <div className={p.links}>
-            <ButtonLink href="/sandbox" location="tm-api">Get sandbox access</ButtonLink>
+            <ButtonLink href="/demo?intent=sandbox" location="tm-api">Get sandbox access</ButtonLink>
             <DocsLink location="tm-api">Read the full API reference</DocsLink>
           </div>
         </div>
@@ -230,8 +230,8 @@ export default function TransactionMonitoringPage() {
       <CtaBand
         title={<>See a decision on <Em>your own transactions</Em>.</>}
         body="Talk to the people who build it. Bring a payment flow and we will walk it through the rules."
-        primary={{ href: '/demo', label: 'Book a demo' }}
-        secondary={{ href: '/sandbox', label: 'Get sandbox access' }}
+        primary={{ href: '/demo?intent=walkthrough', label: 'Book a demo' }}
+        secondary={{ href: '/demo?intent=sandbox', label: 'Get sandbox access' }}
         location="tm-cta"
       />
     </>

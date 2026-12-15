@@ -57,7 +57,7 @@ export default function AmlScreeningPage() {
         title={<>Every possible match waits for <Em>a decision</Em>.</>}
         lead="Screen customers and counterparties against sanctions, PEP and adverse-media lists. Each possible match stays in one queue until a named person clears or escalates it."
         art={<ProdAmlScreening />}
-        primary={{ href: '/demo', label: 'Book a demo' }}
+        primary={{ href: '/demo?intent=walkthrough', label: 'Book a demo' }}
         secondary={{ href: '#portal', label: 'See it in the portal' }}
         location="aml-hero"
       />
@@ -130,8 +130,8 @@ export default function AmlScreeningPage() {
       <CtaBand
         title={<>See your own names <Em>screened</Em>.</>}
         body="Walk through the screening queue with the people who build it."
-        primary={{ href: '/demo', label: 'Book a demo' }}
-        secondary={{ href: '/sandbox', label: 'Get sandbox access' }}
+        primary={{ href: '/demo?intent=walkthrough', label: 'Book a demo' }}
+        secondary={{ href: '/demo?intent=sandbox', label: 'Get sandbox access' }}
         location="aml-cta"
       />
     </>

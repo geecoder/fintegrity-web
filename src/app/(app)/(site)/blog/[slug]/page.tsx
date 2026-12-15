@@ -263,7 +263,7 @@ function LegacyPostPage({ slug }: { slug: string }) {
         location={`blog-article-${slug}`}
         title={cta.title}
         body={cta.body}
-        primary={{ href: '/demo', label: 'Book a demo' }}
+        primary={{ href: '/demo?intent=walkthrough', label: 'Book a demo' }}
         secondary={{ href: '/products/transaction-monitoring#decision-api', label: 'API overview' }}
       />
     </>

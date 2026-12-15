@@ -24,8 +24,8 @@ const ROUTES = [
   { need: 'See the platform', how: 'A 30-minute walkthrough on transactions like yours.', href: '/demo?intent=walkthrough', cta: 'Book a demo' },
   { need: 'Get a price', how: 'A quote built on your volume and the products you need.', href: '/demo?intent=quote', cta: 'Request a quote' },
   { need: 'Pass a security review', how: 'The security pack and a call with your reviewer.', href: '/demo?intent=security', cta: 'Request security pack' },
-  { need: 'Try the API', how: 'Sandbox credentials for your engineers.', href: '/sandbox', cta: 'Request sandbox access' },
-  { need: 'Join the first cohort', how: 'Five seats, ninety days, founders on call.', href: '/founding-partners', cta: 'Apply as a Founding Partner' },
+  { need: 'Try the API', how: 'Sandbox credentials for your engineers.', href: '/demo?intent=sandbox', cta: 'Request sandbox access' },
+  { need: 'Join the first cohort', how: 'Five seats, ninety days, founders on call.', href: '/demo?intent=partner', cta: 'Apply as a Founding Partner' },
 ]
 
 export default function ContactPage() {

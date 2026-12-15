@@ -28,7 +28,7 @@ Each line is one question. Answer them inline, and someone will update the copy 
 4. ~~Customer lifecycle availability~~ Answered 14 Dec 2026: available today.
 5. Verification (D5): which Nigerian checks are on the final list? The API guide lists NIN, BVN and CAC. The schema also lists NIN_BASIC, NIN_L2, BVN_BASIC, PHONE, PASSPORT, DRIVERS_LICENCE, VOTERS_CARD, BANK_ACCOUNT, CAC_BASIC and TIN.
 6. Virtual NIN: the brief lists it, but the API reference does not. Is it supported?
-7. Verification outside Nigeria: the API schema already lists Ghana, Kenya and South Africa types, but the site offers a waitlist. Is the waitlist still right?
+7. ~~Verification outside Nigeria~~ Answered 15 Dec 2026: verification is supported in other African countries too. The waitlist became a "Check your countries" coverage form. **Still open:** the exact country list, if you want it published.
 8. AML screening: ~~which lists are covered~~ Answered 14 Dec 2026: local and global sanctions, PEP and adverse-media lists. **Still open:** how often each list is updated.
 9. ~~Rescreening~~ Answered 14 Dec 2026: clients can enable ongoing monitoring, which rescreens existing customers as lists change.
 10. `POST /v1/screenings` returns `ALLOW`/`REVIEW`/`BLOCK`, not the four transaction decisions. The site shows what the docs show. Is that the intended long-term contract, or will screenings move to CLEAR/FLAGGED/HELD_FOR_REVIEW/BLOCKED?

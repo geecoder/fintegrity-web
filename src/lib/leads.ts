@@ -48,7 +48,7 @@ export const LEAD_FORMS: Record<LeadFormKey, { env: string; pageName: string; fi
   },
   'verification-waitlist': {
     env: 'HUBSPOT_VERIFICATION_WAITLIST_FORM_ID',
-    pageName: 'Verification regions waitlist',
+    pageName: 'Verification coverage request',
     fields: [
       { name: 'email', hubspot: 'email', required: true, workEmail: true, max: 160 },
       { name: 'company', hubspot: 'company', required: true, max: 160 },

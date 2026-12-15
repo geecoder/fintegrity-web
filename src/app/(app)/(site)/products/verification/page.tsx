@@ -24,8 +24,8 @@ import p from '@/components/product/product.module.css'
 import s from './page.module.css'
 
 const PATH = '/products/verification'
-const TITLE = 'KYC and KYB Verification for Nigerian Fintechs'
-const DESCRIPTION = 'All KYC and KYB verifications, including NIN, BVN and CAC, at onboarding: one customer or a whole file, and keep every result on one customer record.'
+const TITLE = 'KYC and KYB Verification in Nigeria and Across Africa'
+const DESCRIPTION = 'All KYC and KYB verifications in Nigeria, including NIN, BVN and CAC, and in other African countries, at onboarding: one customer or a whole file, with every result on one customer record.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -43,7 +43,7 @@ export default function VerificationPage() {
         name="Fintegrity Verification"
         path={PATH}
         description={DESCRIPTION}
-        features={['All KYC and KYB verifications for Nigeria, including NIN, BVN and CAC (POST /v1/verifications)', 'Single checks from the portal', 'Bulk upload of a customer file', 'Detail matching against what the customer gave you', 'Searchable history of every check']}
+        features={['All KYC and KYB verifications for Nigeria, including NIN, BVN and CAC, and for other African countries (POST /v1/verifications)', 'Single checks from the portal', 'Bulk upload of a customer file', 'Detail matching against what the customer gave you', 'Searchable history of every check']}
       />
 
       {/* 1 · Hero */}
@@ -51,7 +51,7 @@ export default function VerificationPage() {
         surface="navy"
         product="Verification"
         title={<>Know who they are. <Em>Prove you checked.</Em></>}
-        lead="Run all your KYC and KYB checks, NIN, BVN and CAC among them, and keep every result on one customer record."
+        lead="Run all your KYC and KYB checks, in Nigeria and in other African countries, and keep every result on one customer record."
         art={
           <IdentityCard
             name="Amaka Eze" initials="AE" subtitle="Customer ending 3307 · Eze Provisions"
@@ -115,28 +115,29 @@ export default function VerificationPage() {
       <Section surface="navy" index="04" label="What is checked" texture>
         <div className={p.splitEven}>
           <div className={p.stack}>
-            <h2 className="fg-h2">Nigeria first. <Em>Tell us where next.</Em></h2>
-            {/* D5, confirmed by Genesis on 15 December 2026: all KYC and KYB verifications. */}
+            <h2 className="fg-h2">Nigeria, <Em>and across Africa.</Em></h2>
+            {/* D5, confirmed by Genesis on 15 December 2026: all KYC and KYB verifications, in Nigeria and in other African countries. */}
             <ul className={s.checks}>
-              <li><b>KYC</b><span>All identity verifications for individuals, including NIN and BVN.</span></li>
-              <li><b>KYB</b><span>All business verifications, including CAC registration by RC or BN number.</span></li>
+              <li><b>KYC</b><span>All identity verifications for individuals, including NIN and BVN in Nigeria.</span></li>
+              <li><b>KYB</b><span>All business verifications, including CAC registration by RC or BN number in Nigeria.</span></li>
+              <li><b>Beyond Nigeria</b><span>KYC and KYB checks in other African countries, so customers outside Nigeria onboard the same way.</span></li>
             </ul>
-            <p className={s.note}>Every KYC and KYB check runs through the same API and lands on the same customer record.</p>
+            <p className={s.note}>Every KYC and KYB check, in every country, runs through the same API and lands on the same customer record.</p>
           </div>
           <div className={s.waitlist}>
-            <h3 className="fg-h3">Operating outside Nigeria?</h3>
-            <p className="fg-body">Tell us where. We will let you know when checks for your countries are ready.</p>
+            <h3 className="fg-h3">Check your countries</h3>
+            <p className="fg-body">Tell us where your customers are. We will confirm which checks are available in each country.</p>
             <LeadForm
               form="verification-waitlist"
               event="Waitlist Joined"
               location="verification-waitlist"
-              submitLabel="Join the waitlist"
+              submitLabel="Check coverage"
               fields={[
                 { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email', required: true },
                 { name: 'company', label: 'Company', autoComplete: 'organization', required: true },
-                { name: 'countries', label: 'Countries you operate in', required: true, hint: 'For example: Ghana, Kenya' },
+                { name: 'countries', label: 'Countries your customers are in', required: true, hint: 'For example: Ghana, Kenya' },
               ]}
-              success={<p className="fg-body">Thank you. We will write when checks for your countries are ready.</p>}
+              success={<p className="fg-body">Thank you. We will write back with the checks available in your countries.</p>}
             />
           </div>
         </div>

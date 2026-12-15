@@ -78,7 +78,7 @@ export default function AboutPage() {
           <div className={styles.stack}>
             <h2 className="fg-h2">A Nigerian company, <Em>registered and on the record.</Em></h2>
             <p className="fg-body">
-              We build in Lagos for institutions supervised by the Central Bank of Nigeria. Nigeria first; other markets later.
+              We build in Lagos for institutions supervised by the Central Bank of Nigeria. Nigeria first, and our verification already reaches customers in other African countries.
             </p>
           </div>
           <FactRows

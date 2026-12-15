@@ -1,10 +1,10 @@
 import { SITE_URL, CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/config'
 import { COMPANY, FOUNDERS } from '@/lib/site'
 
-const confirmed = (v: string) => !v.includes('{{CONFIRM')
+const confirmed = (v: string) => !v.includes('{{' + 'CONFIRM')
 
 // Organization.name must match the canonical legal name on the Certificate of Incorporation.
-// Founders whose name or role is still a {{CONFIRM}} placeholder are left out until confirmed.
+// Founders whose name or role is still a CONFIRM placeholder are left out until confirmed.
 const founders = FOUNDERS.filter((f) => confirmed(f.name)).map((f) => ({
   '@type': 'Person',
   name: f.name,

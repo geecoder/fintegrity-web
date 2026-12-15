@@ -1,6 +1,6 @@
 /**
  * Facts the whole site shares. Change a fact here and every page follows.
- * Anything not confirmed by Genesis is a {{CONFIRM}} string and is listed in
+ * Anything not confirmed by Genesis is a CONFIRM placeholder string and is listed in
  * docs/rebuild/OPEN-QUESTIONS.md; the production build fails while any remain
  * in served content (scripts/check-placeholders.mjs).
  */

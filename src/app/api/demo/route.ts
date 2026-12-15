@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { isPersonalEmail, PERSONAL_EMAIL_ERROR } from '@/lib/email-validation'
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'] as const
 
-const INTENTS = ['walkthrough', 'quote', 'security', 'partner', 'sandbox', 'coverage']
+const INTENTS = ['walkthrough', 'partner', 'sandbox']
 
 // The HubSpot form's use_case values, as the original site sent them. Products with no
 // matching value (Verification) are kept in the message text instead.

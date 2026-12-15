@@ -127,7 +127,7 @@ export default function VerificationPage() {
           <div className={s.waitlist}>
             <h3 className="fg-h3">Check your countries</h3>
             <p className="fg-body">Tell us where your customers are. We will confirm which checks are available in each country.</p>
-            <div><ButtonLink href="/demo?intent=coverage" variant="secondary" location="verification-coverage">Check coverage</ButtonLink></div>
+            <div><ButtonLink href="/demo?intent=walkthrough" variant="secondary" location="verification-coverage">Check coverage</ButtonLink></div>
           </div>
         </div>
       </Section>

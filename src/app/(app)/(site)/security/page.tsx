@@ -96,7 +96,7 @@ export default function SecurityPage() {
       <CtaBand
         title={<>Ask for <Em>the security pack.</Em></>}
         body="For your security reviewer: the detail behind this page, and a call to go through it."
-        primary={{ href: '/demo?intent=security', label: 'Request security pack' }}
+        primary={{ href: '/demo?intent=walkthrough', label: 'Request security pack' }}
         secondary={{ href: '/contact', label: 'Other questions' }}
         location="security-cta"
         surface="white"

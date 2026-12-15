@@ -16,7 +16,7 @@
 import type { PostHog } from 'posthog-js'
 import type { ConsentPreferences } from './consent'
 
-const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY
+const KEY = process.env.NEXT_POSTHOG_KEY
 const UI_HOST = 'https://eu.posthog.com'
 
 let instance: PostHog | undefined

@@ -3,6 +3,10 @@ import type { NextConfig } from 'next'
 const config: NextConfig = {
   trailingSlash: false,
 
+  // PostHog's project key is set in Vercel as NEXT_POSTHOG_KEY. It is a public, browser-side key,
+  // so it is inlined into the client bundle at build time.
+  env: { NEXT_POSTHOG_KEY: process.env.NEXT_POSTHOG_KEY ?? process.env.NEXT_PUBLIC_POSTHOG_KEY ?? '' },
+
   // Inline CSS into the HTML so first paint is not blocked on stylesheet requests (mobile LCP).
   experimental: { inlineCss: true },
 

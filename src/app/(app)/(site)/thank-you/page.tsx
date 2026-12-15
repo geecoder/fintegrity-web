@@ -25,7 +25,7 @@ export default function ThankYouPage() {
         <h1 className="fg-h1">Request received. <Em>Now pick a time.</Em></h1>
         <p className="fg-body">
           Choose a slot that suits you and the call is booked. If none of the times work, write to{' '}
-          <a className="fg-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will find one. We reply to every request within 2 business days.
+          <a className="fg-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will find one.
         </p>
         <div className="fg-btn-row">
           <BookingLink source="thank-you-page" className="fg-btn fg-btn-primary">

@@ -14,7 +14,7 @@ interface CtaBandProps {
   showContact?: boolean
 }
 
-/** Genesis runs demo calls (D7, confirmed 14 December 2026). */
+/** Genesis runs demo calls (D7, confirmed 14 December 2026). No reply time is promised. */
 const HOST = FOUNDERS[0]
 
 /** Full-width closing call to action. */
@@ -34,7 +34,7 @@ export default function CtaBand({ title, body, primary, secondary, location, sur
             <p className={styles.contact}>
               <span className={styles.monogram} aria-hidden="true">{HOST.initials}</span>
               <span>
-                You speak with <strong>{HOST.name}</strong>, co-founder and CEO. We reply within 2 business days.
+                You speak with <strong>{HOST.name}</strong>, co-founder and CEO.
               </span>
             </p>
           )}

@@ -12,7 +12,7 @@ Answer each in one line (write the answer under the question, or tell Claude Cod
 | D4 | Founder bios, byline | Genesis is the series author; monograms, no photos. Confirmed: Genesis Enwenyeokwu, Co-founder & CEO; Daniel Adebeshin, Co-founder & CTO. Bios drafted 14 Dec 2026 (no invented history). |
 | D5 | "Live in production", product availability, real figures | Answered 14 Dec 2026: all four products live in production; Customer lifecycle available today. **Still open:** the final list of Nigerian verification checks. |
 | D6 | Starting price, currency | Pricing still says "quoted". Illustrative sample quote added 14 Dec 2026, in naira; billing currency still a placeholder. |
-| D7 | Demo response time, who runs the call | Answered 14 Dec 2026: Genesis runs demo calls; reply within 2 business days. |
+| D7 | Demo response time, who runs the call | Answered 14 Dec 2026: Genesis runs demo calls; no reply time is stated (removed 15 Dec 2026). |
 | D8 | Eight areas vs "12 requirements" | Old post left unchanged and flagged. Decide before approving any series article. |
 | D9 | Publish all ten at once or weekly | All ten are built and held behind the review gate; each goes live when its line is set to `reviewStatus: approved`. |
 | D10 | Keep the repo public? | **Flagged.** The handoff pack (campaign plan, audit, unpublished articles) is committed on `rebuild/2027`. If the repo stays public, pushing this branch publishes them. Recommend making the repo private before pushing. |
@@ -72,7 +72,7 @@ Each can be answered in one line. Until then the page shows a visible `{{CONFIRM
 6. Commercial terms (no licence fee during the pilot, founding-partner pricing afterwards) are deliberately NOT on the page. Confirm they stay off the public page.
 
 ## Demo and thank-you (`/demo`, `/thank-you`) — D7
-7. ~~What response time can we promise after a demo request?~~ Answered: within 2 business days.
+7. ~~What response time can we promise after a demo request?~~ Answered, then removed at Genesis's request (15 Dec 2026): the site states no reply time.
 8. ~~Who runs demo calls?~~ Answered: Genesis (Co-founder & CEO) runs them.
 9. Can the booking calendar be embedded? The current link (calendar.app.google short link) is shown as a "Pick a time" button that opens in a new tab. An embeddable Google appointment-schedule URL would let us show it in the page.
 10. Should HubSpot get two new contact properties, `demo_intent` and `monthly_volume_band`? The demo route now sends both (and also writes them into the challenge text so nothing is lost meanwhile).

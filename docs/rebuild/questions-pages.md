@@ -11,7 +11,7 @@ Each can be answered in one line. Until then the page shows a visible `{{CONFIRM
 6. Commercial terms (no licence fee during the pilot, founding-partner pricing afterwards) are deliberately NOT on the page. Confirm they stay off the public page.
 
 ## Demo and thank-you (`/demo`, `/thank-you`) — D7
-7. ~~What response time can we promise after a demo request?~~ Answered: within 2 business days.
+7. ~~What response time can we promise after a demo request?~~ Answered, then removed at Genesis's request (15 Dec 2026): the site states no reply time.
 8. ~~Who runs demo calls?~~ Answered: Genesis (Co-founder & CEO) runs them.
 9. Can the booking calendar be embedded? The current link (calendar.app.google short link) is shown as a "Pick a time" button that opens in a new tab. An embeddable Google appointment-schedule URL would let us show it in the page.
 10. Should HubSpot get two new contact properties, `demo_intent` and `monthly_volume_band`? The demo route now sends both (and also writes them into the challenge text so nothing is lost meanwhile).

@@ -59,7 +59,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
             </div>
             <div>
               <dt>What happens after you send this</dt>
-              <dd>You pick a time on the next page. We reply within 2 business days.</dd>
+              <dd>You pick a time on the next page.</dd>
             </div>
           </dl>
         </div>

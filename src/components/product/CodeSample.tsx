@@ -25,8 +25,8 @@ export function CodeBlock({ label, meta, code, tall }: CodeBlockProps) {
 }
 
 interface CodePairProps {
-  method: string
-  path: string
+  method?: string
+  path?: string
   request: string
   response: string
   status?: string
@@ -40,7 +40,7 @@ export default function CodePair({ method, path, request, response, status = '20
   return (
     <figure className={styles.figure}>
       <div className={`${styles.pair} ${stacked ? styles.stacked : ''}`}>
-        <CodeBlock label="Request" meta={`${method} ${path}`} code={request} tall />
+        <CodeBlock label="Request" meta={method && path ? `${method} ${path}` : undefined} code={request} tall />
         <CodeBlock label="Response" meta={status} code={response} tall />
       </div>
       {source && <figcaption className={styles.source}>{source}</figcaption>}

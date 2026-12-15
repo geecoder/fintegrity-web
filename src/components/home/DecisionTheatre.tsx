@@ -69,7 +69,7 @@ export default function DecisionTheatre({ location = 'home' }: { location?: stri
           </dl>
         </div>
         <div className={styles.code2}>
-          <CodeBlock label="Request" meta="POST /v1/transactions" code={json(s.request)} tall />
+          <CodeBlock label="Request" code={json(s.request)} tall />
           <CodeBlock label="Response" meta="200 OK" code={json(s.response)} tall />
         </div>
       </div>

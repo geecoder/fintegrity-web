@@ -136,7 +136,7 @@ const content: ArticleContent = {
     {
       type: 'p',
       text:
-        'The integration pattern is simple: before your payment handler executes a debit or credit, it calls `POST /v1/transactions` with the transaction context. The decision comes back synchronously. The handler acts on it.',
+        'The integration pattern is simple: before your payment handler executes a debit or credit, it sends the transaction context to Fintegrity. The decision comes back synchronously. The handler acts on it.',
     },
     { type: 'p', text: 'The handler has four paths:' },
     {

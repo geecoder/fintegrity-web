@@ -124,7 +124,7 @@ export default function CustomerLifecyclePage() {
             <DocsLink location="lifecycle-engineers" />
           </div>
           <div className={p.stack} style={{ width: '100%' }}>
-            <div style={{ width: '100%' }}><CodeBlock label="Request · customer object" meta="POST /v1/transactions" code={CUSTOMER} /></div>
+            <div style={{ width: '100%' }}><CodeBlock label="Request · customer object" code={CUSTOMER} /></div>
             <div style={{ width: '100%' }}><CodeBlock label="Response · alerts[0]" meta="200 OK" code={ALERT} /></div>
           </div>
         </div>

@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 }
 
 const STEPS = [
-  { title: 'Send the transaction', tag: 'POST /v1/transactions', body: 'Your payment system sends it before it settles, with the customer and the counterparty.' },
+  { title: 'Send the transaction', tag: 'before it settles', body: 'Your payment system sends it before it settles, with the customer and the counterparty.' },
   { title: 'Your rules run', tag: 'versioned rules', body: 'Rules, thresholds and actions per currency and customer segment, set by your compliance team without code changes.' },
   { title: 'One decision returns', tag: 'decision · action', body: 'When several rules fire, the strongest wins: Blocked, then Held for review, then Flagged, then Clear.' },
   { title: 'Analysts review', tag: 'alert updated', body: 'Alerts land in one queue. A held payment waits until a person clears or confirms it.' },
@@ -74,7 +74,7 @@ export default function TransactionMonitoringPage() {
         name="Fintegrity Transaction Monitoring"
         path={PATH}
         description={DESCRIPTION}
-        features={['Decision API: OAuth 2.0 client credentials and POST /v1/transactions', 'Instructions: complete, hold until cleared, reject', 'Idempotent retries with Idempotency-Key', 'Pre-settlement screening with POST /v1/transactions', 'Four decisions: Clear, Flagged, Held for review, Blocked', 'Rules and thresholds per currency stream and customer segment', 'Alert queue and case management', 'Signed webhooks for decisions, alerts and cases', 'Batch screening for settled transactions']}
+        features={['Decision API: OAuth 2.0 client credentials and one call per transaction', 'Instructions: complete, hold until cleared, reject', 'Idempotent retries with Idempotency-Key', 'Pre-settlement screening of every transaction', 'Four decisions: Clear, Flagged, Held for review, Blocked', 'Rules and thresholds per currency stream and customer segment', 'Alert queue and case management', 'Signed webhooks for decisions, alerts and cases', 'Batch screening for settled transactions']}
       />
 
       <ProductHero
@@ -176,14 +176,14 @@ export default function TransactionMonitoringPage() {
             {
               label: 'Authenticate', tag: 'POST /oauth/token',
               title: <>Exchange your credential for <Em>a token</Em>.</>,
-              body: <p>OAuth 2.0 client credentials. The token lasts an hour. The credential decides the environment: sandbox secrets start <code>fk_test_</code>, production secrets <code>fk_live_</code>.</p>,
+              body: <p>OAuth 2.0 client credentials. The token lasts an hour. The credential decides the environment: a sandbox credential works only in the sandbox, a production credential only in production.</p>,
               panel: <CodePair method="POST" path="/oauth/token" request={TOKEN_REQUEST} response={TOKEN_RESPONSE} stacked />,
             },
             {
-              label: 'Send the payment', tag: 'POST /v1/transactions',
+              label: 'Send the payment', tag: 'one call',
               title: <>Send it <Em>before it settles</Em>.</>,
               body: <><p>Three objects: <code>transaction</code>, <code>customer</code> and <code>counterparty</code>. Amounts are in naira, not kobo.</p><p>Retries with the same <code>Idempotency-Key</code> return the original result. The screening, its alerts and any case are recorded before the response returns.</p></>,
-              panel: <CodePair method="POST" path="/v1/transactions" request={TX_REQUEST_CURL} response={TX_RESPONSE_HELD} stacked source="The docs’ own example: a structuring rule holds an outbound NIP transfer in the sandbox." />,
+              panel: <CodePair request={TX_REQUEST_CURL} response={TX_RESPONSE_HELD} stacked source="The docs’ own example: a structuring rule holds an outbound NIP transfer in the sandbox." />,
             },
             {
               label: 'Act on the answer', tag: 'what to do next',
@@ -208,8 +208,8 @@ export default function TransactionMonitoringPage() {
         />
         <div className={p.envStrip}>
           <dl className={p.envList}>
-            <div><dt>Sandbox</dt><dd><code>{SANDBOX_HOST.replace('https://', '')}</code> · <code>fk_test_</code></dd></div>
-            <div><dt>Production</dt><dd><code>api.getfintegrity.com</code> · <code>fk_live_</code></dd></div>
+            <div><dt>Sandbox</dt><dd><code>{SANDBOX_HOST.replace('https://', '')}</code></dd></div>
+            <div><dt>Production</dt><dd><code>api.getfintegrity.com</code></dd></div>
             <div><dt>Webhooks</dt><dd>{EVENTS.length} signed events, from a decision being made to a case changing state</dd></div>
           </dl>
           <div className={p.links}>

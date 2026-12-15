@@ -145,7 +145,7 @@ export default function HomePage() {
               customer lifecycle. Start with one product and switch on the rest later, with no second integration.
             </p>
             <p className="fg-body">
-              In the payment path it is a single call: send the transaction with <code className={styles.inline}>POST /v1/transactions</code> before it settles, then act on the instruction that comes back: complete, hold or reject. Fintegrity decides and records; your system moves the money.
+              In the payment path it is a single call: send the transaction before it settles, then act on the instruction that comes back: complete, hold or reject. Fintegrity decides and records; your system moves the money.
             </p>
             <IntegrateOnce />
             <div className={styles.links}>
@@ -153,7 +153,7 @@ export default function HomePage() {
               <DocsLink location="home-engineers" />
             </div>
           </div>
-          <CodePair method="POST" path="/v1/transactions" request={TX_REQUEST_CURL} response={TX_RESPONSE_HELD} stacked source="From the published API reference. Sandbox host, NGN stream, amounts in naira." />
+          <CodePair request={TX_REQUEST_CURL} response={TX_RESPONSE_HELD} stacked source="From the published API reference. Sandbox host, NGN stream, amounts in naira." />
         </div>
       </Section>
 

@@ -10,8 +10,8 @@ import { COMPANY, FOUNDERS } from '@/lib/site'
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config'
 import styles from './page.module.css'
 
-const TITLE = 'About Fintegrity: founders and company'
-const DESCRIPTION = 'Fintegrity Technologies Limited (RC 9642721), Lagos. The founders, the company facts and the principles behind the decision and evidence layer.'
+const TITLE = 'About Fintegrity: founder and company'
+const DESCRIPTION = 'Fintegrity Technologies Limited (RC 9642721), Lagos. The founder, the company facts and the principles behind the decision and evidence layer.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -55,9 +55,9 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* ── 01 Founders ──────────────────────────────────────────────── */}
-      <Section surface="white" index="01" label="The founders">
-        <h2 className="fg-h2" style={{ marginBottom: 40, maxWidth: '20ch' }}>Two founders, <Em>in the room</Em> with every partner.</h2>
+      {/* ── 01 Founder ──────────────────────────────────────────────── */}
+      <Section surface="white" index="01" label="The founder">
+        <h2 className="fg-h2" style={{ marginBottom: 40, maxWidth: '20ch' }}>A founder <Em>in the room</Em> with every partner.</h2>
         <ul className={styles.founders}>
           {FOUNDERS.map((f) => (
             <li key={f.slug} className={styles.founder}>

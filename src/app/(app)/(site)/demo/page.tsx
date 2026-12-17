@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 const HEADLINES: Record<DemoIntent, { pre: string; em: string; lede: string }> = {
   walkthrough: { pre: 'See a decision on ', em: 'your own transactions.', lede: 'Tell us about your business and we will show you how Fintegrity decides, enforces and proves, against transactions shaped like yours.' },
-  partner: { pre: 'Talk to us about ', em: 'a Founding Partner seat.', lede: 'Five seats, ninety days, founders on call. Tell us about your institution and we will set up a fit call.' },
+  partner: { pre: 'Talk to us about ', em: 'a Founding Partner seat.', lede: 'Five seats, ninety days, the founder on call. Tell us about your institution and we will set up a fit call.' },
   sandbox: { pre: 'Sandbox access for ', em: 'your engineers.', lede: 'Tell us who you are and we will send sandbox credentials to your work email, with a link to the docs.' },
 }
 
@@ -30,7 +30,7 @@ const LABELS: Record<DemoIntent, string> = {
   walkthrough: 'Book a demo', partner: 'Founding Partners', sandbox: 'Sandbox access',
 }
 
-const CALL = `A 30-minute call with ${CEO.name}, our co-founder and CEO.`
+const CALL = `A 30-minute call with ${CEO.name}, our founder and CEO.`
 
 /** What happens next, in the visitor's terms, for each request type. */
 const FACTS: Record<DemoIntent, { k: string; v: string }[]> = {
@@ -40,7 +40,7 @@ const FACTS: Record<DemoIntent, { k: string; v: string }[]> = {
     { k: 'After you send this', v: 'You pick a time on the next page.' },
   ],
   partner: [
-    { k: 'The programme', v: 'Five seats, ninety days, with our founders working alongside your team to get Baseline Ready.' },
+    { k: 'The programme', v: 'Five seats, ninety days, with our founder working alongside your team to get Baseline Ready.' },
     { k: 'The fit call', v: `${CALL} We look at your licence, your deadline and your team.` },
     { k: 'After you send this', v: 'You pick a time for the fit call on the next page.' },
   ],
@@ -73,7 +73,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
             </dl>
             <div className={styles.host}>
               <span className={styles.mono} aria-hidden="true">GE</span>
-              <p>You speak with <b>{CEO.name}</b>, co-founder and CEO. Not a sales rep.</p>
+              <p>You speak with <b>{CEO.name}</b>, founder and CEO. Not a sales rep.</p>
             </div>
           </div>
           <div className={`fg-surface-white ${styles.formPanel}`}>

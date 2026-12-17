@@ -51,6 +51,7 @@
 .company dt { font-family: var(--fg-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-text-3); }
 .company dd { margin: 0; font-family: var(--fg-font-sans); font-weight: 800; font-size: 22px; letter-spacing: -0.01em; color: var(--fg-text); }
 .founders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--fg-text); }
+.founders:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
 .founder { display: grid; gap: 6px; align-content: start; padding: 28px 24px 8px 0; }
 .founder + .founder { padding-left: 24px; border-left: 1px solid var(--fg-hair); }
 .monogram { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--fg-navy); color: var(--fg-paper-ink); font-family: var(--fg-font-serif); font-weight: 600; font-size: 26px; margin-bottom: 10px; }

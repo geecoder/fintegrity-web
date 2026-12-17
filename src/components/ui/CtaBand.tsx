@@ -34,7 +34,7 @@ export default function CtaBand({ title, body, primary, secondary, location, sur
             <p className={styles.contact}>
               <span className={styles.monogram} aria-hidden="true">{HOST.initials}</span>
               <span>
-                You speak with <strong>{HOST.name}</strong>, co-founder and CEO.
+                You speak with <strong>{HOST.name}</strong>, founder and CEO.
               </span>
             </p>
           )}

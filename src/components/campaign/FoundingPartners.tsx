@@ -79,7 +79,7 @@ export function SeatsBoard() {
 export function TradeLedger() {
   const get = [
     'Verification, AML screening, transaction monitoring and customer lifecycle in one portal',
-    'An integration session with the founders',
+    'An integration session with our team',
     'A working session every week for 90 days',
     'A direct say in what is built next',
     'A map of your current setup against the eight capability areas in the Standards (a technology map, not compliance advice)',
@@ -127,7 +127,7 @@ export function NinetyDays() {
       <ol className={styles.phases}>
         <li className={styles.phase}>
           <span className={styles.phaseDays}>1 to 14</span>
-          <p className={styles.phaseBody}><strong>Connect.</strong> You get sandbox keys and one integration session with our founders. By the end of the fortnight your first transactions are flowing through Fintegrity.</p>
+          <p className={styles.phaseBody}><strong>Connect.</strong> You get sandbox keys and one integration session with our team. By the end of the fortnight your first transactions are flowing through Fintegrity.</p>
         </li>
         <li className={styles.phase}>
           <span className={styles.phaseDays}>15 to 60</span>

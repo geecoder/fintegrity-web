@@ -5,7 +5,8 @@
 .stack { display: grid; gap: 20px; align-content: start; }
 @media (max-width: 860px) { .heroGrid, .twoCol { grid-template-columns: minmax(0, 1fr); } }
 
-.founders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fg-gutter); }
+.founders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--fg-gutter); }
+.founders:has(> :only-child) { grid-template-columns: minmax(0, 760px); }
 .founder { display: flex; gap: 24px; align-items: flex-start; padding-top: 24px; border-top: 2px solid var(--fg-text); }
 .founderText { display: grid; gap: 10px; min-width: 0; }
 @media (max-width: 760px) { .founders { grid-template-columns: minmax(0, 1fr); } .founder { flex-direction: column; } }

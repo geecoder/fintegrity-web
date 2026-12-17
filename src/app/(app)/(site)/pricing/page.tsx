@@ -26,7 +26,7 @@ const HOST = FOUNDERS[0]
 /** D6, decided 15 December 2026: no published or sample prices; visitors ask for a quote. */
 const STEPS = [
   { title: 'Tell us how you run', body: 'Your monthly transaction volume, the products you need, how many people work cases, and when you want to go live. Rough numbers are fine.' },
-  { title: 'One conversation', body: `A 30-minute call with ${HOST.name}, our co-founder and CEO. We walk through your payment flows and where the checks need to sit.` },
+  { title: 'One conversation', body: `A 30-minute call with ${HOST.name}, our founder and CEO. We walk through your payment flows and where the checks need to sit.` },
   { title: 'A quote you can follow', body: 'A written quote built on what you told us, with every line explained, so your finance and compliance teams can check it.' },
 ]
 

@@ -14,12 +14,12 @@ import PlayWhenVisible from '@/components/motion/PlayWhenVisible'
 export const revalidate = 3600
 
 // Programme dates as written in handoff/content/founding-partners-campaign.md.
-// Proposals until Genesis and Daniel confirm them (docs/rebuild/questions-pages.md).
+// Proposals until Genesis confirms them (docs/rebuild/questions-pages.md).
 const CLOSES = '2027-02-26'
 const STARTS = '2027-03-15'
 
 const TITLE = 'Founding Partners: five seats, ninety days'
-const DESCRIPTION = 'Five CBN-regulated institutions get Baseline Ready on Fintegrity over ninety days, with our founders working alongside their team.'
+const DESCRIPTION = 'Five CBN-regulated institutions get Baseline Ready on Fintegrity over ninety days, with our founder working alongside their team.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -41,7 +41,7 @@ export default function FoundingPartnersPage() {
           <div className={styles.heroText}>
             <p className="fg-eyebrow"><span className="fg-eyebrow-dot" aria-hidden="true" />Founding Partners · 2027</p>
             <h1 className="fg-display">Five seats. <Em>Ninety days.</Em></h1>
-            <p className="fg-lead">Get Baseline Ready on our platform, with our founders on call.</p>
+            <p className="fg-lead">Get Baseline Ready on our platform, with our founder on call.</p>
             <div className="fg-btn-row">
               <ButtonLink href="/demo?intent=partner" location="founding-partners-hero">Apply for a seat</ButtonLink>
               <ButtonLink href="#exchange" variant="secondary" location="founding-partners-hero">See the exchange</ButtonLink>
